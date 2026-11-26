@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-13",
+  "passed": true,
+  "independentChecks": 226,
+  "baseAndClientChecks": 16,
+  "mysqlAndRealBrowserChecks": 187,
+  "newExportDatabaseCases": 16,
+  "newExportBrowserCases": 6,
+  "extraReceivingStoreReportRegression": 1,
+  "h5RegressionChecks": 23,
+  "finalRepeatedExportCases": 16,
+  "repeatedCasesAddedToTotal": false,
+  "workspaceCheck": "passed",
+  "typecheckApiWeappH5Build": "passed",
+  "finalTestTypecheck": "passed",
+  "nativeComponentsVerified": 7,
+  "nativePageCount": 36,
+  "databaseMigrationsApplied": 11,
+  "newExportTables": 2,
+  "modelCount": 60,
+  "populated10To11UpgradeProbe": "passed separately",
+  "backup": {
+    "path": ".cache/backups/before-iter13-20261124.sql",
+    "bytes": 96685,
+    "mode": "0600",
+    "sha256": "f7824140974b557e220bc56a84870a08d3f1f9c4aebbb824af9ec76435ba760a"
+  },
+  "developmentPurgeSmoke": {
+    "expiredTasks": 0,
+    "removed": 0,
+    "failed": 0
+  },
+  "isolatedRealExpiredFileCleanup": "passed; actual file/snapshot/ticket removed and active task preserved",
+  "screenshots": 12,
+  "designDetectorFindings": 0,
+  "formats": [
+    "XLSX",
+    "CSV UTF-8 BOM"
+  ],
+  "fileSheetCount": 8,
+  "sourceAndPreviewContainProductionData": false,
+  "limitations": [
+    "real WeChat/legal texts and phone validation pending",
+    "private static preview has no reachable production backend",
+    "bounded synchronous export: 20000 rows / 8MB snapshot / 10MB file; no background queue",
+    "24h download lifetime and 5min ticket configurable; physical cleanup requires purge command; production scheduler not configured",
+    "private local file storage, multi-instance shared storage and production load validation in ITER-14",
+    "activity cursor key is process-local, old cursors require refresh after restart",
+    "existing administrative audits show current member name from saved actor ID, not an invented historical name snapshot",
+    "downloaded copies cannot be remotely revoked",
+    "ITER-09 deferred; ITER-14 not started"
+  ]
+}

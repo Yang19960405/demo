@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-11",
+  "passed": true,
+  "independentChecks": 184,
+  "baseAndClientChecks": 16,
+  "mysqlAndRealBrowserChecks": 145,
+  "newClosingDatabaseCases": 29,
+  "newClosingBrowserCases": 8,
+  "h5RegressionChecks": 23,
+  "workspaceCheck": "passed",
+  "typecheckApiWeappH5Build": "passed",
+  "nativeComponentsVerified": 7,
+  "nativePageCount": 31,
+  "databaseMigrationsApplied": 9,
+  "newClosingTables": 6,
+  "modelCount": 58,
+  "populated8To9UpgradeProbe": "passed separately; not added to 184",
+  "backup": {
+    "path": ".cache/backups/before-iter11-20261124.sql",
+    "bytes": 85587,
+    "mode": "0600",
+    "sha256": "15336c91e82a4a51b75c2f8f292c1f3b1f868d1ab3eef7a8c721db53ca08d413"
+  },
+  "noProductionBusinessSeed": true,
+  "screenshots": 11,
+  "designDetectorFindings": 0,
+  "limitations": [
+    "real WeChat/legal texts and phone validation pending",
+    "private static preview has no reachable production backend",
+    "historical inventory correction requires last effective movement; cash and settlement dependencies must be resolved first",
+    "DETAIL sale supports reversal, corrected details must be recorded in an open period",
+    "payroll completeness uses current active roster; employment dates are not inferred",
+    "legacy locked periods without snapshots are not presented as fully verified",
+    "ITER-09 first release deferred; ITER-12 not started"
+  ]
+}

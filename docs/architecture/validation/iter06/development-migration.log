@@ -1,0 +1,21 @@
+$ pnpm --filter @store-ledger/api db:migrate
+$ node --env-file=../../.env node_modules/prisma/build/index.js migrate deploy --config prisma.config.ts
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "store_ledger" at "127.0.0.1:3306"
+
+5 migrations found in prisma/migrations
+
+Applying migration `202611240001_documents_workflow`
+Applying migration `202611240002_inventory_payables`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611240001_documents_workflow/
+    └─ migration.sql
+  └─ 202611240002_inventory_payables/
+    └─ migration.sql
+
+All migrations have been successfully applied.

@@ -1,0 +1,45 @@
+{
+  "status": "target_not_met",
+  "syntheticOnly": true,
+  "stores": 30,
+  "salesPostingRows": 1000000,
+  "salesDetailLines": 1000000,
+  "dateRange": {
+    "start": "2025-11-01",
+    "end": "2026-10-31"
+  },
+  "concurrentReadRequests": 50,
+  "waves": 3,
+  "requests": 150,
+  "listRequests": 147,
+  "monthlyReportRequests": 3,
+  "listP95Ms": 953,
+  "monthlyReportP95Ms": 45005,
+  "failures": [
+    {
+      "kind": "monthly-report",
+      "status": 0
+    },
+    {
+      "kind": "monthly-report",
+      "status": 0
+    },
+    {
+      "kind": "monthly-report",
+      "status": 0
+    }
+  ],
+  "targets": {
+    "listP95Ms": 1000,
+    "monthlyReportP95Ms": 3000
+  },
+  "seedSeconds": 777,
+  "environment": {
+    "runtime": "v24.19.0",
+    "api": "local Nest test process + Prisma real MySQL, no cache",
+    "pool": 10,
+    "mysqlBufferPool": "1073741824",
+    "limitations": "3月报样本；隔离MySQL 1GiB buffer pool/2GiB内存限制；不代表生产硬件或真实门店分布"
+  },
+  "monthlyProfitSqlReference": "79552.20"
+}

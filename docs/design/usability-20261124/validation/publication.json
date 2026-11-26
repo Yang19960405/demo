@@ -1,0 +1,11 @@
+{
+  "siteId": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3",
+  "sourceCommit": "026e7de68bd6f21913385faae443f2915c50f44b",
+  "deployment": "appgdep_6b0506cf057c819192af5176efe50d19",
+  "version": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3~appgver_46fc994dbcbc8191b82be9bc898dadba",
+  "status": "succeeded",
+  "url": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site",
+  "review": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site/review/usability/index.html",
+  "audience": "existing owner only; unchanged",
+  "archive": "/workspace/shared/store-ledger-usability-preview.tar.gz"
+}

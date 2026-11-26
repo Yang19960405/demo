@@ -1,0 +1,20 @@
+{
+  "scope": "ITER-02 current workspace regression",
+  "date": "2026-11-23",
+  "unitAndClient": 15,
+  "isolatedMysqlAndCrossStack": 24,
+  "h5": 23,
+  "total": 62,
+  "typecheck": "passed",
+  "apiBuild": "passed",
+  "wechatBuild": "passed",
+  "h5Build": "passed",
+  "developmentDatabaseChanged": false,
+  "mainRepositoryCommittedOrPushed": false,
+  "unverified": [
+    "real WeChat code exchange",
+    "WeChat iPhone and Android device verification",
+    "later business payroll/files/exports end-to-end authorization",
+    "production deployment"
+  ]
+}

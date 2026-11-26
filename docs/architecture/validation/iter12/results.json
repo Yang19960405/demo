@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-12",
+  "passed": true,
+  "independentChecks": 203,
+  "baseAndClientChecks": 16,
+  "mysqlAndRealBrowserChecks": 164,
+  "newReportDatabaseCases": 14,
+  "newReportBrowserCases": 5,
+  "h5RegressionChecks": 23,
+  "finalRepeatedBrowserCases": 5,
+  "repeatedCasesAddedToTotal": false,
+  "workspaceCheck": "passed",
+  "typecheckApiWeappH5Build": "passed",
+  "nativeComponentsVerified": 7,
+  "nativePageCount": 33,
+  "modelCount": 58,
+  "databaseMigrationsApplied": 10,
+  "newTables": 0,
+  "newIndexes": 3,
+  "populated9To10UpgradeProbe": "passed separately",
+  "backup": {
+    "path": ".cache/backups/before-iter12-20261124.sql",
+    "bytes": 96182,
+    "mode": "0600",
+    "sha256": "aefb330d767ed76f31f443070b03e2a892d881dc4832923e02b3d0d7d585a12b"
+  },
+  "screenshots": 9,
+  "designDetectorFindings": 0,
+  "reference": {
+    "netSales": "900.00",
+    "consumption": "280.00",
+    "grossProfit": "620.00",
+    "expenses": "180.00",
+    "contractFees": "54.00",
+    "profit": "386.00",
+    "expectedSettlement": "846.00",
+    "stockValue": "280.00"
+  },
+  "limitations": [
+    "real WeChat and phone pending",
+    "private static preview has no production backend",
+    "bounded synchronous report, 366 days / 200 authorized stores / 20000 facts per table-store; production load validation pending",
+    "current facts and valid closing metadata, original frozen snapshots remain in ITER-11 history",
+    "unassigned product refunds not arbitrarily allocated; quantity not inferred",
+    "ITER-09 deferred; continue authorized ITER-13; do not start ITER-14"
+  ]
+}

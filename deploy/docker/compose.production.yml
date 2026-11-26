@@ -1,0 +1,91 @@
+name: store-ledger
+services:
+ mysql:
+  image: mysql:8.4@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+  restart: unless-stopped
+  command: ["--innodb-buffer-pool-size=${MYSQL_BUFFER_POOL_SIZE:-1G}", "--max-connections=100"]
+  mem_limit: 2g
+  environment:
+   MYSQL_DATABASE: store_ledger
+   MYSQL_USER: ledger
+   MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
+   MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+   TZ: Asia/Shanghai
+  secrets: [mysql_password, mysql_root_password]
+  volumes: [mysql-data:/var/lib/mysql]
+  networks: [database]
+  healthcheck:
+   test: [CMD-SHELL, 'MYSQL_PWD=$$(cat /run/secrets/mysql_password) mysql -u ledger store_ledger -Nse "SELECT 1"']
+   interval: 10s
+   timeout: 5s
+   retries: 12
+ migrate:
+  image: ${MIGRATE_IMAGE:?Set immutable MIGRATE_IMAGE}
+  env_file: ${API_ENV_FILE:?Set private API_ENV_FILE}
+  networks: [database]
+  depends_on:
+   mysql: {condition: service_healthy}
+  restart: 'no'
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+ api:
+  image: ${API_IMAGE:?Set immutable API_IMAGE}
+  restart: unless-stopped
+  init: true
+  env_file: ${API_ENV_FILE:?Set private API_ENV_FILE}
+  environment:
+   NODE_ENV: production
+   HOST: 0.0.0.0
+   PORT: 3000
+   FILE_STORAGE_ROOT: /data/private
+   DATABASE_RSA_PUBLIC_KEY_FILE: /run/db-auth/public-key.pem
+   TRUST_PROXY_CIDRS: ${PROXY_SUBNET:-172.30.14.0/24}
+  volumes: [private-files:/data/private, db-auth:/run/db-auth:ro]
+  networks: [proxy, database, outbound]
+  depends_on:
+   migrate: {condition: service_completed_successfully}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  stop_grace_period: 30s
+  mem_limit: 1g
+ web:
+  image: ${WEB_IMAGE:?Set immutable WEB_IMAGE}
+  restart: unless-stopped
+  environment:
+   LEDGER_PUBLIC_HOST: ${PUBLIC_HOST:?Set production hostname}
+   LEDGER_PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set https origin}
+   LEDGER_API_UPSTREAM: api:3000
+  ports: ['${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-80}:8088','${HTTPS_BIND:-127.0.0.1}:${HTTPS_PORT:-443}:8443']
+  healthcheck:
+   test: [CMD, wget, '-Y', 'off', '-q', '-O', /dev/null, 'http://127.0.0.1:8088/__live']
+   interval: 10s
+   timeout: 3s
+   retries: 3
+  volumes: [tls:/tls:ro]
+  networks: [proxy, edge]
+  depends_on:
+   api: {condition: service_healthy}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+secrets:
+ mysql_password: {file: '${SECRETS_DIR:?Set private SECRETS_DIR}/mysql-password'}
+ mysql_root_password: {file: '${SECRETS_DIR:?Set private SECRETS_DIR}/mysql-root-password'}
+volumes:
+ mysql-data:
+ private-files:
+ db-auth:
+ tls:
+networks:
+ proxy:
+  internal: true
+  ipam:
+   config: [{subnet: '${PROXY_SUBNET:-172.30.14.0/24}'}]
+ database: {internal: true}
+ outbound: {}
+ edge: {}

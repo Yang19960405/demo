@@ -1,0 +1,24 @@
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req, Res } from '@nestjs/common';
+import { z } from 'zod';
+import { accountOpeningSchema, idSchema, marketCashSchema, reconciliationPreviewSchema, reconciliationSchema, supplierRefundSchema } from '@store-ledger/contracts';
+import { bearer, envelope, parse } from '../access/http.js';
+import type { AccessRequest, AccessResponse } from '../access/http.js';
+import { FinanceService } from './service.js';
+const id = (value: string) => parse(idSchema, value);
+const query = z.strictObject({ cursor: idSchema.optional() });
+@Controller('orgs/:orgId/stores/:storeId/finance')
+export class FinanceController {
+  constructor(@Inject(FinanceService) private readonly service: FinanceService) {}
+  @Get('overview') async overview(@Param('orgId') org: string, @Param('storeId') store: string, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.overview(bearer(req), id(org), id(store)), res); }
+  @Get('sources') async sources(@Param('orgId') org: string, @Param('storeId') store: string, @Query() q: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.sources(bearer(req), id(org), id(store), parse(query, q).cursor), res); }
+  @Get('settlements') async settlements(@Param('orgId') org: string, @Param('storeId') store: string, @Query() q: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.settlements(bearer(req), id(org), id(store), parse(query, q).cursor), res); }
+  @Get('settlements/:id') async settlement(@Param('orgId') org: string, @Param('storeId') store: string, @Param('id') value: string, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.settlement(bearer(req), id(org), id(store), id(value)), res); }
+  @Post('preview') @HttpCode(200) async preview(@Param('orgId') org: string, @Param('storeId') store: string, @Body() body: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.preview(bearer(req), id(org), id(store), parse(reconciliationPreviewSchema, body)), res); }
+  @Post('settlements') @HttpCode(200) async reconcile(@Param('orgId') org: string, @Param('storeId') store: string, @Body() body: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.reconcile(bearer(req), id(org), id(store), parse(reconciliationSchema, body)), res); }
+  @Post('cash-preview') @HttpCode(200) async cashPreview(@Param('orgId') org: string, @Param('storeId') store: string, @Body() body: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.cashPreview(bearer(req), id(org), id(store), parse(marketCashSchema, body)), res); }
+  @Post('cash') @HttpCode(200) async cash(@Param('orgId') org: string, @Param('storeId') store: string, @Body() body: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.cash(bearer(req), id(org), id(store), parse(marketCashSchema, body)), res); }
+  @Post('payables/:id/refunds') @HttpCode(200) async refund(@Param('orgId') org: string, @Param('storeId') store: string, @Param('id') value: string, @Body() body: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.refund(bearer(req), id(org), id(store), id(value), parse(supplierRefundSchema, body)), res); }
+  @Get('accounts') async accounts(@Param('orgId') org: string, @Param('storeId') store: string, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.accounts(bearer(req), id(org), id(store)), res); }
+  @Post('accounts/:id/opening') @HttpCode(200) async opening(@Param('orgId') org: string, @Param('storeId') store: string, @Param('id') value: string, @Body() body: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { return envelope(await this.service.opening(bearer(req), id(org), id(store), id(value), parse(accountOpeningSchema, body)), res); }
+  @Get('accounts/:id/ledger') async ledger(@Param('orgId') org: string, @Param('storeId') store: string, @Param('id') value: string, @Query() q: unknown, @Req() req: AccessRequest, @Res({ passthrough: true }) res: AccessResponse) { const input = parse(z.strictObject({ cursor: z.string().regex(/^[0-9a-f-]{36}:(PURCHASE_PAYMENT|EXPENSE_PAYMENT|MARKET_CASH|SUPPLIER_REFUND|CASH_CORRECTION|ACCOUNT_CORRECTION)$/).optional() }), q); return envelope(await this.service.ledger(bearer(req), id(org), id(store), id(value), input.cursor), res); }
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-24",
+  "source": "current Taro + real NestJS/MySQL, synthetic fixtures, only WeChat exchange DI",
+  "steps": [
+    {
+      "file": "01-home.png",
+      "description": "选店之后还要在权限/管理入口中找到采购",
+      "height": 1267
+    },
+    {
+      "file": "02-filled.png",
+      "description": "核心输入混在付款/配置/备注/票据/审计之间，提交按钮不可直接用",
+      "height": 2307
+    },
+    {
+      "file": "03-saved.png",
+      "description": "先保存，再提交，需要知道草稿与提交的区别",
+      "height": 2329
+    },
+    {
+      "file": "04-submit-confirm.png",
+      "description": "提交按钮之后仍要再确认一次",
+      "height": 2329
+    },
+    {
+      "file": "05-review.png",
+      "description": "本人有权记账仍进入第二轮复核画面",
+      "height": 1161
+    },
+    {
+      "file": "06-post-confirm.png",
+      "description": "入账按钮之后再次弹窗确认",
+      "height": 1161
+    },
+    {
+      "file": "07-done.png",
+      "description": "完成后缺少继续记下一笔的直接入口",
+      "height": 934
+    }
+  ],
+  "completionActionsAfterInput": 5,
+  "buttonClicksFromStoreHome": 13
+}

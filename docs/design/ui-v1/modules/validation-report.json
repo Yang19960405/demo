@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-23",
+  "status": "passed",
+  "scope": "Static design partition verification only. No business or device tests executed.",
+  "screenCount": 99,
+  "moduleCount": 11,
+  "uniqueOwnership": true,
+  "totalSplitPdfPages": 110,
+  "archiveEntries": 374,
+  "portableArchiveMarkdownLinksChecked": 841,
+  "repositoryMarkdownLinksChecked": 1762,
+  "assetHashes": "module ZIP PNG/SVG match canonical originals",
+  "archiveCRC": "all packages checked",
+  "businessSourceFiles": [],
+  "modules": [
+    {
+      "id": "M00",
+      "name": "公共组件、入口与状态",
+      "screens": 20,
+      "pdfPages": 21,
+      "zipEntries": 67,
+      "zipBytes": 3162181
+    },
+    {
+      "id": "M01",
+      "name": "登录、门店与权限",
+      "screens": 8,
+      "pdfPages": 9,
+      "zipEntries": 31,
+      "zipBytes": 1419162
+    },
+    {
+      "id": "M02",
+      "name": "商品、原料与灵活配置",
+      "screens": 8,
+      "pdfPages": 9,
+      "zipEntries": 31,
+      "zipBytes": 1404058
+    },
+    {
+      "id": "M03",
+      "name": "采购、收货与退货",
+      "screens": 6,
+      "pdfPages": 7,
+      "zipEntries": 25,
+      "zipBytes": 1252145
+    },
+    {
+      "id": "M04",
+      "name": "销售、营业额与退款",
+      "screens": 6,
+      "pdfPages": 7,
+      "zipEntries": 25,
+      "zipBytes": 1274848
+    },
+    {
+      "id": "M05",
+      "name": "库存、领用与盘点",
+      "screens": 11,
+      "pdfPages": 12,
+      "zipEntries": 40,
+      "zipBytes": 2217949
+    },
+    {
+      "id": "M06",
+      "name": "费用、工资与宿舍",
+      "screens": 9,
+      "pdfPages": 10,
+      "zipEntries": 34,
+      "zipBytes": 1783062
+    },
+    {
+      "id": "M07",
+      "name": "扣费规则、收付款与结算",
+      "screens": 11,
+      "pdfPages": 12,
+      "zipEntries": 40,
+      "zipBytes": 2212177
+    },
+    {
+      "id": "M08",
+      "name": "复核、日月结与更正",
+      "screens": 7,
+      "pdfPages": 8,
+      "zipEntries": 28,
+      "zipBytes": 1384800
+    },
+    {
+      "id": "M09",
+      "name": "老板股东概览与报表",
+      "screens": 9,
+      "pdfPages": 10,
+      "zipEntries": 34,
+      "zipBytes": 1975805
+    },
+    {
+      "id": "M10",
+      "name": "票据、草稿、审计与导出",
+      "screens": 4,
+      "pdfPages": 5,
+      "zipEntries": 19,
+      "zipBytes": 621982
+    }
+  ],
+  "errors": []
+}

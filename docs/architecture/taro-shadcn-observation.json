@@ -1,0 +1,33 @@
+{
+  "package": "taro-shadcn",
+  "observedOn": "2026-11-23",
+  "version": "0.0.6",
+  "published": "2026-03-30T04:30:21.134Z",
+  "distTags": {
+    "latest": "0.0.6"
+  },
+  "license": "MIT",
+  "engines": null,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/louisyoungx/taro-shadcn.git"
+  },
+  "peerDependencies": null,
+  "status": "rejected: actual implementation repository does not exceed the user-required 3000 GitHub stars",
+  "upstream": "https://github.com/louisyoungx/taro-shadcn",
+  "fileBlobObservations": {
+    "README.md": "760af295539a57c49b2a059f080a157d14be3a58",
+    "packages/docs/package.json": "eef5b8568b1c0d27ef85834f79a812a07988d9ad",
+    "packages/docs/src/components/ui/input.tsx": "0e20398c545901f226747adc22310b0d0c87fee5",
+    "packages/docs/src/components/ui/drawer.tsx": "a8ed68e36146cabb3c4caf80595fa792e7e7c20b"
+  },
+  "upstreamExampleDependencies": {
+    "taro": "4.1.9",
+    "react": "^18.0.0",
+    "tailwindcss": "^4.1.18",
+    "weapp-tailwindcss": "^4.10.3"
+  },
+  "verificationScope": "Read documentation, input/drawer source excerpts and package metadata; no full audit, dependency install, CLI execution or build.",
+  "rejectionDate": "2026-11-23",
+  "starThresholdExclusive": 3000
+}

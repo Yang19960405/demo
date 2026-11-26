@@ -1,0 +1,20 @@
+.foundation {
+  display: flex; flex-direction: column; gap: var(--space-medium);
+  padding: var(--space-large); padding-bottom: calc(var(--space-large) + env(safe-area-inset-bottom));
+  &__title { margin-top: var(--space-section); font-size: var(--font-title); font-weight: 600; }
+  &__intro { color: var(--color-secondary); margin-bottom: var(--space-large); }
+  &__card { display: flex; flex-direction: column; gap: var(--space-regular); padding: var(--space-large);
+    border-radius: var(--radius-card); background: var(--color-purchase); }
+  &__heading { font-weight: 600; }
+  &__description { font-size: var(--font-body); }
+  &__button { display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: var(--button-height); margin: var(--space-small) 0 0; padding: var(--space-small) var(--space-regular);
+    color: var(--color-onAction); background: var(--color-action); border-radius: var(--radius-input);
+    font-size: var(--font-body); font-weight: 600; line-height: var(--line-height);
+    &::after { border: 0; }
+    &--pressed { background: var(--color-actionPressed); }
+    &--disabled { color: var(--color-secondary); background: var(--color-muted); }
+  }
+  &__status { font-size: var(--font-secondary); }
+  &__status--error { color: var(--color-error); }
+}

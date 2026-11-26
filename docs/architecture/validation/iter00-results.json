@@ -1,0 +1,260 @@
+{
+  "iteration": "ITER-00",
+  "date": "2026-11-23",
+  "status": "architecture-validation-completed-with-explicit-follow-ups",
+  "environment": {
+    "node": "v24.19.0",
+    "pnpm": "11.25.0",
+    "dockerServer": "28.4.0",
+    "probeRoot": "/tmp/store-ledger-iter00",
+    "project": "/workspace/demo"
+  },
+  "scope": "Architecture walkthroughs, independent decimal reference calculations and disposable infrastructure probes; not T01-T40 business tests or WeChat device tests.",
+  "passedChecks": 23,
+  "blockedChecks": 1,
+  "checks": [
+    {
+      "name": "nestjs12-http-bootstrap",
+      "status": "passed",
+      "details": {
+        "node": "24.19.0",
+        "nestjs": "12.6.0",
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "typescript6-esm-decorators-di",
+      "status": "passed",
+      "details": {
+        "typescript": "6.0.3",
+        "module": "NodeNext/ESM",
+        "result": "DI value resolved and context closed"
+      }
+    },
+    {
+      "name": "taro433-react18-weapp-build",
+      "status": "passed",
+      "details": {
+        "taro": "4.3.3",
+        "react": "18.3.1",
+        "build": "minimal non-business page"
+      }
+    },
+    {
+      "name": "design390-px-to-rpx",
+      "status": "passed",
+      "details": {
+        "sourceValues": {
+          "margin": 20,
+          "radius": 16,
+          "font": 16,
+          "height": 54
+        },
+        "compiled": {
+          "margin": "38.46154rpx",
+          "border-radius": "30.76923rpx",
+          "font-size": "30.76923rpx",
+          "height": "103.84615rpx"
+        },
+        "border1pxPreserved": true
+      }
+    },
+    {
+      "name": "fixed1px-not-rescaled",
+      "status": "passed",
+      "details": {
+        "source": "1px",
+        "compiled": "1px",
+        "onePxTransform": false
+      }
+    },
+    {
+      "name": "vant-native-component-build",
+      "status": "passed",
+      "details": {
+        "version": "1.11.7",
+        "scope": "compile and copied dependencies only; no WeChat runtime test"
+      }
+    },
+    {
+      "name": "vant-copied-component-references",
+      "status": "passed",
+      "details": {
+        "nativeComponentsChecked": 4
+      }
+    },
+    {
+      "name": "theme-css-variable-output",
+      "status": "passed",
+      "details": {
+        "scope": "WXSS contains own and native theme variables; visual inheritance not device-tested"
+      }
+    },
+    {
+      "name": "mysql84-connect",
+      "status": "passed",
+      "details": {
+        "version": "8.4.13",
+        "timeZone": "+00:00"
+      }
+    },
+    {
+      "name": "mysql-strict-mode",
+      "status": "passed",
+      "details": {
+        "strict": true
+      }
+    },
+    {
+      "name": "decimal-sql-serialization",
+      "status": "passed",
+      "details": {
+        "amount": "0.30",
+        "type": "string"
+      }
+    },
+    {
+      "name": "mysql-transaction-rollback",
+      "status": "passed",
+      "details": {
+        "value": "100.00"
+      }
+    },
+    {
+      "name": "mysql-concurrent-conditional-update",
+      "status": "passed",
+      "details": {
+        "affectedRows": [
+          0,
+          1
+        ],
+        "value": "20.00"
+      }
+    },
+    {
+      "name": "mysql-composite-tenant-foreign-key",
+      "status": "passed",
+      "details": {
+        "crossOrgRejected": true
+      }
+    },
+    {
+      "name": "mysql-unique-operation-key",
+      "status": "passed",
+      "details": {
+        "duplicateRejected": true
+      }
+    },
+    {
+      "name": "prisma-mariadb-adapter-query",
+      "status": "passed",
+      "details": {
+        "amount": "0.30",
+        "driverOnly": true,
+        "generatedClientTested": false
+      }
+    },
+    {
+      "name": "prisma-mariadb-adapter-rollback",
+      "status": "passed",
+      "details": {
+        "value": "20.00",
+        "driverOnly": true
+      }
+    },
+    {
+      "name": "decimaljs-exact-sum",
+      "status": "passed",
+      "details": {
+        "amount": "0.30"
+      }
+    },
+    {
+      "name": "reference-purchase-stock-payable",
+      "status": "passed",
+      "details": {
+        "opening": "200.00",
+        "receipt": "360.00",
+        "stockAfterReceipt": "560.00",
+        "avgUnitCost": "11.20000000",
+        "usageCost": "280.00",
+        "remainingQty": "25.000000",
+        "remainingValue": "280.00",
+        "payableBeforePayment": "360.00",
+        "payableAfterPayment": "0.00",
+        "paymentCreatesNoExtraExpense": true
+      }
+    },
+    {
+      "name": "reference-sales-fees-profit",
+      "status": "passed",
+      "details": {
+        "net": "900.00",
+        "fee": "54.00",
+        "receivable": "846.00",
+        "grossProfit": "620.00",
+        "profit": "386.00",
+        "cashReceiptDoesNotCreateRevenueAgain": true,
+        "fee6pctIsExample": true
+      }
+    },
+    {
+      "name": "reference-authorized-aggregation",
+      "status": "passed",
+      "details": {
+        "authorizedStores": [
+          "A",
+          "B"
+        ],
+        "revenue": "22260.00",
+        "profit": "5475.00",
+        "excludedStore": "C",
+        "salaryDetailsMustRemainRestricted": true,
+        "scope": "reference dataset projection, not real authorization middleware"
+      }
+    },
+    {
+      "name": "prisma-cli-validate-generate",
+      "status": "blocked",
+      "details": {
+        "reason": "Official schema-engine checksum endpoint returned HTTP 403",
+        "cli": "7.10.1",
+        "client": "7.10.1",
+        "adapter": "7.10.1",
+        "validatePassed": false,
+        "generateExecuted": false,
+        "generatedClientTested": false,
+        "checksumBypassed": false,
+        "followUp": "AR-01 / ITER-01 before business schema"
+      }
+    },
+    {
+      "name": "repository-no-business-code",
+      "status": "passed",
+      "details": {
+        "businessSourceFiles": [],
+        "rootFrameworkDependenciesAdded": false
+      }
+    },
+    {
+      "name": "temporary-container-and-secrets-cleaned",
+      "status": "passed",
+      "details": {
+        "ownedContainerRemoved": true,
+        "anonymousProbeVolumesRemoved": true,
+        "privateCredentialFilesRemoved": true,
+        "mysqlImageDigest": [
+          "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902"
+        ]
+      }
+    }
+  ],
+  "unexecuted": [
+    "Generated Prisma Client queries and real business migrations",
+    "WeChat login, device runtime, keyboard and native component visual/event behavior",
+    "Business API permission, inventory/closing transaction integration, T01-T40",
+    "Production deployment, backup restore and performance targets"
+  ],
+  "evidenceArchiveSha256": "74824a81c3b1aeb896d4f8b838250e300419d1d5f1291fc019dadbe41517ef72",
+  "secretsArchived": false
+}

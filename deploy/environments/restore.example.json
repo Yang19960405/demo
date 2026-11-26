@@ -1,0 +1,9 @@
+{
+  "mysql_container": "store-ledger-restore-mysql-1",
+  "container_port": 3306,
+  "database_url": "",
+  "files_root": "/srv/store-ledger/restore-new-private",
+  "archive": "/secure/backups/reviewed-backup.slbackup",
+  "expected_sha256": "",
+  "backup_private_key": "/secure/offline-backup-private-key.pem"
+}

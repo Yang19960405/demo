@@ -1,0 +1,12 @@
+{
+  "appid": "wx7ea90fa74b4b01c8",
+  "configMatchesBuild": true,
+  "weappBuild": "passed",
+  "archive": "/workspace/shared/store-ledger-wechat-preview.zip",
+  "files": 31,
+  "archiveSha256": "cca4633a30183ad9ec83f07f00af62786c30f75601706a9fbf575b09a89966e5",
+  "qrcodeGenerated": false,
+  "wechatUploadPerformed": false,
+  "appSecretConfigured": false,
+  "realDeviceVerified": false
+}

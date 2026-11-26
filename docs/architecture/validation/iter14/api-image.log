@@ -1,0 +1,118 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.56kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.6s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#5 DONE 0.0s
+
+#6 [context prisma_engine] load .dockerignore
+#6 transferring prisma_engine: 2B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 629B done
+#7 DONE 0.0s
+
+#8 [toolchain 1/7] FROM docker.io/library/ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+#8 DONE 0.0s
+
+#9 [node 1/1] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#9 DONE 0.0s
+
+#10 [context prisma_engine] load from client
+#10 transferring prisma_engine: 47B done
+#10 DONE 0.0s
+
+#11 [internal] load build context
+#11 transferring context: 9.43kB 0.0s done
+#11 DONE 0.1s
+
+#12 [toolchain 7/7] WORKDIR /work
+#12 CACHED
+
+#13 [dependencies 5/7] COPY packages/design-tokens/package.json ./packages/design-tokens/package.json
+#13 CACHED
+
+#14 [toolchain 6/7] RUN --mount=type=secret,id=proxy_ca     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; npm install --global pnpm@11.25.0
+#14 CACHED
+
+#15 [api-build 2/6] COPY database ./database
+#15 CACHED
+
+#16 [api-build 5/6] RUN --mount=type=secret,id=proxy_ca --mount=from=prisma_engine,target=/engine,readonly     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     if [ -f /engine/schema-engine-d1b3f377 ]; then cp /engine/schema-engine-d1b3f377 /opt/prisma/schema-engine; elif [ -f /engine/schema-engine ]; then cp /engine/schema-engine /opt/prisma/schema-engine; fi; test -f /opt/prisma/schema-engine || { echo 'Provide the verified Linux Prisma 7.10.1 schema engine build context' >&2; exit 1; }; chmod 755 /opt/prisma/schema-engine; export PRISMA_SCHEMA_ENGINE_BINARY=/opt/prisma/schema-engine; case "$(/opt/prisma/schema-engine --version)" in *d1b3f377ca835d73fd50954a5e22128b9ebdd6b8*) ;; *) echo 'Prisma engine version mismatch' >&2; exit 1;; esac;     pnpm --filter @store-ledger/api build
+#16 CACHED
+
+#17 [dependencies 2/7] COPY apps/api/package.json ./apps/api/package.json
+#17 CACHED
+
+#18 [common 2/2] RUN pnpm build:packages
+#18 CACHED
+
+#19 [toolchain 2/7] COPY --from=node /usr/local/bin/node /usr/local/bin/node
+#19 CACHED
+
+#20 [api-build 3/6] COPY scripts/generate-prisma.mjs ./scripts/generate-prisma.mjs
+#20 CACHED
+
+#21 [api-build 1/6] COPY apps/api ./apps/api
+#21 CACHED
+
+#22 [dependencies 3/7] COPY apps/miniapp/package.json ./apps/miniapp/package.json
+#22 CACHED
+
+#23 [api-build 4/6] RUN mkdir -p /opt/prisma
+#23 CACHED
+
+#24 [dependencies 7/7] RUN --mount=type=secret,id=proxy_ca --mount=type=cache,id=ledger-pnpm,target=/root/.local/share/pnpm/store     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; pnpm install --frozen-lockfile
+#24 CACHED
+
+#25 [toolchain 5/7] RUN --mount=type=secret,id=proxy_ca     apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3t64 libzstd1 zlib1g libstdc++6 && rm -rf /var/lib/apt/lists/*
+#25 CACHED
+
+#26 [dependencies 1/7] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc tsconfig.base.json ./
+#26 CACHED
+
+#27 [common 1/2] COPY packages ./packages
+#27 CACHED
+
+#28 [dependencies 4/7] COPY packages/contracts/package.json ./packages/contracts/package.json
+#28 CACHED
+
+#29 [toolchain 3/7] COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+#29 CACHED
+
+#30 [toolchain 4/7] RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+#30 CACHED
+
+#31 [dependencies 6/7] COPY packages/theme/package.json ./packages/theme/package.json
+#31 CACHED
+
+#32 [api-build 6/6] RUN --mount=type=secret,id=proxy_ca --mount=type=cache,id=ledger-pnpm,target=/root/.local/share/pnpm/store     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     pnpm --filter @store-ledger/api deploy --legacy --prod /release/api && pnpm --filter @store-ledger/api deploy --legacy /release/migrate
+#32 CACHED
+
+#33 [api 1/3] WORKDIR /app
+#33 CACHED
+
+#34 [api 2/3] COPY --from=api-build --chown=node:node /release/api ./
+#34 DONE 6.4s
+
+#35 [api 3/3] RUN mkdir -p /data/private && chown node:node /data/private && chmod 700 /data/private
+#35 DONE 4.2s
+
+#36 exporting to image
+#36 exporting layers
+#36 exporting layers 3.8s done
+#36 writing image sha256:92af3c037c1339110794c720a610125f6cb7d7bf4e523ddd4477950cb5274d59 done
+#36 naming to docker.io/library/store-ledger-iter14-api:verified done
+#36 DONE 3.8s

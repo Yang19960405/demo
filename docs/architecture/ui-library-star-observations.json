@@ -1,0 +1,62 @@
+{
+  "observedOn": "2026-11-23",
+  "rule": "Actual UI implementation repository must have stargazers_count > 3000; parent/brand/other framework counts do not transfer.",
+  "source": "GitHub repository pages with rounded star displays; GitHub repository search stars:>3000 confirms threshold matches. Direct REST metadata was unavailable (403), so no exact API counts are claimed.",
+  "repositories": [
+    {
+      "repository": "jd-opensource/taro-ui",
+      "url": "https://github.com/jd-opensource/taro-ui",
+      "starsDisplay": "4.7k",
+      "aboveThreshold": true,
+      "assessment": "React/Taro候选；Taro4兼容仍需验证"
+    },
+    {
+      "repository": "youzan/vant-weapp",
+      "url": "https://github.com/youzan/vant-weapp",
+      "starsDisplay": "18.5k",
+      "aboveThreshold": true,
+      "assessment": "原生小程序候选；接入Taro需适配"
+    },
+    {
+      "repository": "Tencent/tdesign-miniprogram",
+      "url": "https://github.com/Tencent/tdesign-miniprogram",
+      "starsDisplay": "1.8k",
+      "aboveThreshold": false,
+      "assessment": "低于门槛，排除"
+    },
+    {
+      "repository": "jdf2e/nutui-react",
+      "url": "https://github.com/jdf2e/nutui-react",
+      "starsDisplay": "1.2k",
+      "aboveThreshold": false,
+      "assessment": "低于门槛，且用户已否定"
+    },
+    {
+      "repository": "louisyoungx/taro-shadcn",
+      "url": "https://github.com/louisyoungx/taro-shadcn",
+      "starsDisplay": "16",
+      "aboveThreshold": false,
+      "assessment": "低于门槛，撤回候选"
+    }
+  ],
+  "searches": [
+    {
+      "query": "shadcn taro stars:>3000",
+      "results": 0
+    },
+    {
+      "query": "shadcn miniprogram stars:>3000",
+      "results": 0
+    },
+    {
+      "query": "shadcn weapp stars:>3000",
+      "results": 0
+    },
+    {
+      "query": "shadcn 小程序 stars:>3000",
+      "results": 0
+    }
+  ],
+  "searchLimit": "No qualifying shadcn mini-program implementation found in these searches; not proof that none exists.",
+  "status": "Research only; no library installed or newly selected."
+}

@@ -1,0 +1,16 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Explicit install-script policy. Native build checks are permitted; notices and
+# Prisma's blocked native engine download are deliberately not run at install.
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  '@tarojs/binding': true
+  '@tarojs/cli': true
+  esbuild: true
+  '@prisma/engines': false
+  prisma: false
+  core-js: false
+  core-js-pure: false

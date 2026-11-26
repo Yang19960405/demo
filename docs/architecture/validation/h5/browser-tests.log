@@ -1,0 +1,13 @@
+$ playwright test
+
+Running 5 tests using 1 worker
+
+(node:35294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/h5-preview.spec.ts:4:7 › renders usable H5 and reaches the real API at 320px (1.2s)
+  ✓  2 tests/e2e/h5-preview.spec.ts:4:7 › renders usable H5 and reaches the real API at 390px (653ms)
+  ✓  3 tests/e2e/h5-preview.spec.ts:4:7 › renders usable H5 and reaches the real API at 1280px (602ms)
+  ✓  4 tests/e2e/h5-preview.spec.ts:23:5 › failed connection keeps a clear retry action and then recovers (702ms)
+  ✓  5 tests/e2e/h5-preview.spec.ts:34:5 › keyboard activation exposes loading and prevents further activation until complete (547ms)
+
+  5 passed (5.0s)

@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-08",
+  "passed": true,
+  "independentChecks": 127,
+  "baseAndClientChecks": 16,
+  "mysqlAndRealBrowserChecks": 88,
+  "newExpensesDatabaseCases": 11,
+  "newExpensesBrowserCases": 6,
+  "h5RegressionChecks": 23,
+  "preliminaryTargetedBrowserCases": 6,
+  "repeatCasesAddedToTotal": false,
+  "workspaceCheck": "passed",
+  "typecheckApiWeappH5Build": "passed",
+  "databaseMigrationsApplied": 7,
+  "modelCount": 45,
+  "newExpensesTables": 7,
+  "nativeComponentsVerified": 7,
+  "noProductionBusinessSeed": true,
+  "backup": {
+    "path": ".cache/backups/before-iter08-20261124.sql",
+    "bytes": 62475,
+    "mode": "0600",
+    "sha256": "611966cc352cf734492aefcac229c37e81f2a6c0e6e9a3fbadef00967ccddecc"
+  },
+  "samples": {
+    "payroll": {
+      "amount": "3000.00",
+      "weights": [
+        "60",
+        "40"
+      ],
+      "allocations": [
+        "1800.00",
+        "1200.00"
+      ]
+    },
+    "rounding": {
+      "amount": "100.00",
+      "allocations": [
+        "33.33",
+        "33.33",
+        "33.34"
+      ]
+    },
+    "estimateToActual": {
+      "estimate": "900.00",
+      "reversal": "-900.00",
+      "actual": "960.00",
+      "cumulative": "960.00"
+    },
+    "partialPayment": {
+      "expense": "260.00",
+      "paid": "100.00",
+      "outstanding": "160.00",
+      "recognizedCost": "260.00"
+    }
+  },
+  "screenshots": 11,
+  "designDetectorFindings": 0,
+  "deferred": [
+    "ITER-09 first release deferred; not DONE"
+  ],
+  "limitations": [
+    "real WeChat credentials/legal texts and iPhone/Android validation pending",
+    "private static preview contains compiled H5 and real screenshots; no reachable production backend",
+    "full reconciliation and supermarket settlement in ITER-10, controlled closing/corrections in ITER-11",
+    "no attendance, automatic payroll, tax filing or real money transfer"
+  ]
+}

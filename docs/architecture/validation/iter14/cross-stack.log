@@ -1,0 +1,264 @@
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/theme build: Done
+packages/contracts build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 654ms
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter13_test_cc3357438295" at "127.0.0.1:3306"
+
+Migration 202611230001_auth_init marked as applied.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter13_test_cc3357438295" at "127.0.0.1:3306"
+
+11 migrations found in prisma/migrations
+
+Applying migration `202611230002_access_stores`
+Applying migration `202611230003_catalog_rules`
+Applying migration `202611240001_documents_workflow`
+Applying migration `202611240002_inventory_payables`
+Applying migration `202611240003_sales_receivables`
+Applying migration `202611240004_expenses_payroll`
+Applying migration `202611240005_finance_settlements`
+Applying migration `202611240006_closing_corrections`
+Applying migration `202611240007_report_indexes`
+Applying migration `202611240008_exports_trace`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230002_access_stores/
+    └─ migration.sql
+  └─ 202611230003_catalog_rules/
+    └─ migration.sql
+  └─ 202611240001_documents_workflow/
+    └─ migration.sql
+  └─ 202611240002_inventory_payables/
+    └─ migration.sql
+  └─ 202611240003_sales_receivables/
+    └─ migration.sql
+  └─ 202611240004_expenses_payroll/
+    └─ migration.sql
+  └─ 202611240005_finance_settlements/
+    └─ migration.sql
+  └─ 202611240006_closing_corrections/
+    └─ migration.sql
+  └─ 202611240007_report_indexes/
+    └─ migration.sql
+  └─ 202611240008_exports_trace/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Populated ITER-01 to ITER-02 migration preserves rows and backfills OWNER/STAFF/calendar correctly.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ real Taro UI → NestJS → isolated MySQL: create store, invite shareholder, join and revoke (8875.728434ms)
+✔ organization/store scope: anonymous, forged organization and unassigned store fail closed (1420.039293ms)
+✔ fixed roles enforce read-only shareholders and reject management by manager/staff (1450.975938ms)
+✔ cross-organization member/store IDs and injected fields cannot expand permissions (600.570789ms)
+✔ permissions are per-store: payroll and exports require independent explicit grants and field whitelist (570.760251ms)
+✔ member changes take effect with existing tokens and optimistic version rejects stale updates (757.598114ms)
+✔ membership suspension blocks old tokens and cannot be bypassed by joining again (455.242783ms)
+✔ owner/self protection prevents loss of the only administrator (250.390975ms)
+✔ disabled stores keep authorized history read-only and reject pending invite redemption (501.713581ms)
+✔ store creation is idempotent, grants only creator, and paginates without duplicates (461.228555ms)
+✔ calendar changes are future-effective and historical rule resolution is stable (371.404808ms)
+✔ invitation retries never persist/reveal the raw code again; revoke blocks redemption (475.511259ms)
+✔ invitation issuer invalidation prevents grants from being consumed later (527.397075ms)
+✔ revocation waits for an in-flight protected transaction, then fences later writes (590.827418ms)
+✔ first-login concurrency produces one case-sensitive identity and only token digests at rest (974.578949ms)
+✔ consent, schema, code replay and unauthenticated requests fail closed (221.754759ms)
+✔ one invitation admits one concurrent user; retry is idempotent and grants only assigned stores (540.295734ms)
+✔ invalid, expired and revoked invitations do not create membership or consume an invitation (301.772594ms)
+✔ a member cannot promote their role by redeeming another invitation (360.504239ms)
+✔ refresh rotates credentials; replay revokes the family and the revocation survives the error (395.716613ms)
+✔ concurrent reuse of one refresh credential cannot mint two active sessions (260.753344ms)
+✔ logout revokes current credentials, including expired access; account disabling blocks access (186.921805ms)
+✔ membership suspension removes organization/store context immediately (354.621825ms)
+✔ login throttling returns Retry-After without exchanging rejected input (105.612694ms)
+✔ real UI and MySQL: configure a unit/material then preview and save a configurable fee rule (8951.946092ms)
+✔ catalog mutations require current configured store permission; supplier contacts are filtered for shareholders (672.762532ms)
+✔ unit creation is idempotent; duplicate names, different request payloads and stale versions fail atomically (523.712675ms)
+✔ material and product remain separate; conversion and immutable base units preserve historical snapshots (470.865549ms)
+✔ invalid zero factors, cross-org units and missing base factor cannot create partial items (284.230134ms)
+✔ categories enforce two levels and reject cycles or disabling a parent with active children (355.424726ms)
+✔ custom field changes preserve prior type/options and never accept scripts as a field type (370.503304ms)
+✔ fee preview uses exact decimals, supports configurable bases and rounds once per supplied settlement period (312.989408ms)
+✔ concurrent overlapping fee rules serialize; channels remain independent and replacement preserves prior rate (464.524481ms)
+✔ real UI sets store-specific requirements, distinguishes missing sales, and explicitly closes a no-trading day (6990.459101ms)
+✔ owner corrects a summary in one final action from its source, keeping the original and showing the replacement (6370.352884ms)
+✔ staff hands a correction to another authorized reviewer and self-review policy remains enforced (7812.24238ms)
+✔ monthly close stores a snapshot, controlled reopen preserves history and prevents ordinary historical entry (5332.504869ms)
+✔ invalid inventory replacement keeps fields and original facts; a corrected retry posts reversal and replacement together (5194.224086ms)
+✔ uncertain day-close response retries same command safely; small screens retain clear visible final action (4862.728673ms)
+✔ shareholder reads frozen closing aggregates while wage corrections and account amounts remain protected (6113.373169ms)
+✔ an unnecessary author draft can be cancelled from the real editor and no longer blocks closing (5666.316864ms)
+✔ daily missing sales cannot be called zero; explicit no-trading needs reason, and real zero sales is complete (3146.892876ms)
+✔ daily no-consumption is an explicit declaration and cannot conceal a recorded usage (672.078943ms)
+✔ pending private drafts block closing; author can cancel with reason, no accounting rows are created and another user cannot cancel (1544.570745ms)
+✔ day lock fences ordinary create, save, submit, private attachment and real cash writes across financial modules (2094.031606ms)
+✔ concurrent daily confirmations post one immutable snapshot; stale source fingerprints require re-reading and exact replay is safe (771.363115ms)
+✔ monthly missing-day checks cannot be bypassed and an open-period receivable need not be received to close a complete month (1504.42064ms)
+✔ monthly unverified settlement and unknown cash opening block verification, but known outstanding liabilities do not (2535.785773ms)
+✔ unresolved estimates, actual payroll and configured fixed expense requirements remain independent monthly blockers (1262.903989ms)
+✔ controlled reopening invalidates affected later snapshots, preserves previous contents and still rejects ordinary historical writes (1425.856687ms)
+✔ sales correction atomically reverses and re-records the right summary using the original fee rule (833.87504ms)
+✔ refund correction restores the original sale refundable amount without deleting the wrong refund (1066.401776ms)
+✔ settled sales must resolve their settlement dependency before correction; live actual cash cannot be silently undone (522.915986ms)
+✔ ordinary expense correction posts only the delta, preserves snapshots, and double approval cannot repeat accounting (941.751486ms)
+✔ correcting actual-after-estimate restores its source and then replaces it once without losing the 900/960/980 relationship (1203.036738ms)
+✔ paid wage/expense cannot be reversed until the mistaken payment is explicitly corrected; wage privacy covers correction list and detail (1314.432926ms)
+✔ inventory correction reverses latest weighted movement and re-records original lines atomically (1099.833176ms)
+✔ inventory with a later effective movement is safely refused, and invalid replacement rolls original reversal back (1219.043169ms)
+✔ purchase-return correction restores credited quantities and payable without repeating cash (1325.597781ms)
+✔ market cash and settlement reversals restore receivable, cost and reconcilable sources while retaining originals (1440.88532ms)
+✔ account opening correction appends balance difference instead of rewriting opening or inventing operating receipts (652.761142ms)
+✔ stale corrections and current-day locks roll back every source and require new authorization (739.402017ms)
+✔ self approval policy and revoked/current role permissions are enforced for correction and close commands (694.553171ms)
+✔ reopened historical sale can be corrected under restricted permission and reclosed with a newer immutable snapshot (2457.03066ms)
+✔ historical snapshot cash values are masked after wage access is removed, even through direct history (1381.064563ms)
+✔ authorized owner finishes correction once; invalid replacement rolls back the original record and newly requested case (1135.880455ms)
+✔ bad inventory replacement leaves original quantity/value and no half-applied correction (892.586915ms)
+✔ cross-store wage correction is fenced by every target day and cannot partly reverse the source (815.742584ms)
+✔ daily closed snapshot remains frozen when later monthly expenses become known (1238.275906ms)
+✔ paid purchase is a live financial dependency and cannot be silently reallocated by a document correction (1873.796834ms)
+✔ cloud drafts are author/store isolated; creation is idempotent and shareholder cannot read unfinished records (1662.823562ms)
+✔ save replays safely, rejects stale edits and captures historical item/unit and custom field definitions (1049.03538ms)
+✔ submit/return/edit respects versions, mandatory reason, review role and owner self-review policy (2828.494369ms)
+✔ closed periods fence changes and failed writes leave no command/audit or financial rows (540.506125ms)
+✔ private attachment bytes are real, idempotent and scoped to document; draft denied to shareholder then readable after posting (1015.655666ms)
+✔ real general expense: add custom category, save once, partial actual payment does not add cost (8492.916006ms)
+✔ real estimate → actual UI confirms 900 then reverses and records 960, total never 1860 (8403.000827ms)
+✔ salary 3000 splits 60/40; shareholder sees 1800 aggregate and cannot open individual record (12076.514591ms)
+✔ staff records general cost once, owner reviews once, with explicit one-step handoff (8807.164471ms)
+✔ receipt auto-save preserves file on upload failure; uncertain final response retries once; small screens keep action visible (5944.325497ms)
+✔ employee management is real, optional fields stay optional, and paid-at-post amount is shown to the reviewer (4592.499375ms)
+✔ 900 estimate replaced by 960 actual reverses cost and old payable exactly once (3132.754341ms)
+✔ payroll 3000 splits 60/40 and shareholders see only authorized aggregate, never document/attachments/audit/balance or employee (1336.964161ms)
+✔ three-store rounding preserves 100; tiny four-store amount never creates negative allocations (828.119397ms)
+✔ same employee/month payroll races cannot duplicate costs and exact replay is idempotent (1373.00168ms)
+✔ cross-store ordinary cost projection does not expose full source to a narrow grant and staff cannot allocate across stores (698.595298ms)
+✔ closed allocation target month causes complete rollback, including document, payroll cycle and finance (549.949801ms)
+✔ cross-period actual records current adjustment and keeps old closed cost facts intact (951.756113ms)
+✔ partial actual expense payment clears liability only and duplicate/larger/stale payments cannot repeat costs (922.203868ms)
+✔ invalid payment rolls expense/postings back; estimates cannot record real payment (1283.457658ms)
+✔ monthly cost and derived daily display agree and do not create duplicate source rows (498.323891ms)
+✔ category/employee snapshots and required fields remain historical; employee mutation permissions and versions hold (963.986517ms)
+✔ real report-to-Excel flow carries scope once and downloads a real private XLSX with exact reference amount (8821.219992ms)
+✔ CSV weak-network creation retains format and command, retries one task, and fits 320/390/1280 screens (6642.520602ms)
+✔ shareholder needs export separately and authorized aggregate export never exposes a personal wage source (7837.621359ms)
+✔ real trace follows original, reversal and replacement with actual approval history and store activity (4897.728288ms)
+✔ receipt opens from a protected trace using real bytes and preserves existing H5 multipart upload contract (4250.078737ms)
+✔ failed file generation retries the original snapshot; expired task cannot open a stale file (6262.725351ms)
+✔ actual XLSX file retains exact 620/386/846 reference, eight sheets, no formulas and authenticated no-store download (4531.049101ms)
+✔ CSV BOM and formula-injection protection handle hostile category names, leading whitespace, commas, notes and negative refunds (1470.451252ms)
+✔ export grant is separate from viewing, ownership and organization prevent direct file/status/ticket bypass (2918.127329ms)
+✔ granting export without payroll retains aggregate wages but never individual IDs, names, notes or restricted funds (1498.520648ms)
+✔ revoked export and revoked personal payroll invalidate already-issued download tickets and task listing (1324.850279ms)
+✔ ticket expiry, file expiry, wrong ticket and cross-task tickets cannot retrieve a private object (1522.488628ms)
+✔ same command and concurrent repeated requests create one task, different arguments conflict and no accounting row is added (2815.619965ms)
+✔ stale report is rejected before snapshot; completed file stays frozen when later costs are recorded (4409.071425ms)
+✔ generation failure remains an actionable FAILED task and retry uses original snapshot instead of recalculating new facts (3292.387257ms)
+✔ missing or tampered file returns 503; explicit regeneration restores the same snapshot without duplicate task (2667.261003ms)
+✔ shared payroll lacking other-store export grant is exported only as local aggregate, never the original source (1334.978032ms)
+✔ expiry cleanup removes only expired referenced objects, snapshot and tickets while retaining metadata and audits (836.986019ms)
+✔ trace links original, signed reversal and correct replacement with actual approval audit, but payroll source remains forbidden (1240.576113ms)
+✔ private receipt trace uses the same source authorization and bytes, not a public object URL (640.878899ms)
+✔ activity paginates over more than 101 same-time events without skipping, hides private wage/drafts, and uses opaque scoped cursors (1162.250103ms)
+✔ receiving-store export uses the correct original source scope and preserves exact allocation instead of returning 404 or full-source cost (1299.756804ms)
+✔ real UI reconciles 54 expected / 55 actual, displays reason, records partial receipt in one action and derives account balance (9753.734471ms)
+✔ real custom deduction can be added inline and its snapshot contributes only incremental settlement expense (4780.067801ms)
+✔ one actual receipt is allocated to multiple source settlements with server calculated total visible before confirmation (4794.769485ms)
+✔ supplier refund UI registers only the actual returned money and keeps original inventory trace intact (4041.101268ms)
+✔ uncertain confirmation response keeps input and retries the same transaction once, with visible final action at 320/390/1280 (4761.10446ms)
+✔ shareholder sees authorized settlement summaries but cannot operate, and salary payments are hidden from account balances and ledger (10605.41328ms)
+✔ 54 expected versus 55 actual previews 1 adjustment and confirms cost once, keeping sales rule and receivable immutable (2085.991412ms)
+✔ partial actual receipts only clear settlement, exact replay is safe, stale and excessive receipts leave cash unchanged (5249.749628ms)
+✔ one real receipt allocates across multiple settlements with exact sum and rolls all allocations back on one invalid line (4869.96443ms)
+✔ concurrent reconciliation cannot consume the same source twice and altered replay is refused (2181.908366ms)
+✔ after reconciling a detail source, later sale/refund reconciles only the unconsumed delta (2179.831391ms)
+✔ cross-period reconciliation posts the adjustment in an open month and never rewrites a closed sales month (1558.741604ms)
+✔ negative cross-period refund settles as money paid back, wrong direction fails and the original closed receivable stays intact (1289.208691ms)
+✔ missing confirmation/reason, invalid account and excessive initial receipt all roll reconciliation and adjustment back (1187.891308ms)
+✔ closed periods and unauthorized readers block new reconciliation/cash/opening before any side effect (1440.933095ms)
+✔ actual supplier refund clears only existing refund receivable, preserves stock/cost, and cannot over-refund or replay differently (1394.579165ms)
+✔ unknown opening never becomes zero balance; explicit opening and later money derive balance, account rename preserves historic cash snapshot (1157.212969ms)
+✔ wage cash entries and derived account totals are hidden without payroll grants, including direct ledger access (857.611314ms)
+✔ cash ledger pagination never drops or duplicates entries and totals remain exact across all pages (5524.922488ms)
+✔ other deductions use configurable historical names and only their incremental cost appears once in expense and daily views (976.31434ms)
+✔ owner records a purchase in four button presses from home, with inline summary and one final action (14386.527872ms)
+✔ staff hands over once and reviewer posts once, while own review remains forbidden (9569.383286ms)
+✔ upload saves dirty input automatically; failed upload keeps the saved version and retry does not duplicate files (6769.349819ms)
+✔ multiple suppliers require a choice; required extras stay visible and cancellation, empty feedback and small screens work (6889.948206ms)
+✔ one-tap owner completion is atomic and concurrent retries post stock/payable/audits once (1936.485133ms)
+✔ staff/manager only hand over; policy still blocks owner self approval and another reviewer can post (3553.722769ms)
+✔ failed immediate posting rolls back saved fields, submission, stock, money and audit together (727.813292ms)
+✔ one-tap completion preserves optimistic versions, required fields and closed period fences (1279.632098ms)
+✔ real mobile UI: opening → purchase with private receipt → consume → inventory → actual partial payment (18499.694156ms)
+✔ real UI preserves draft on version conflict, reloads current record, and fits small screens (6748.291411ms)
+✔ real return UI chooses original receipt lines and posts supplier credit with traceable stock movement (6608.003905ms)
+✔ sample ledger: opening 200 plus receipt 360, consume 280, inventory 25/280; later payments only clear payable (3362.568698ms)
+✔ fully paid return records refund receivable, not cash receipt, with original disabled item/unit snapshot (2640.709703ms)
+✔ return uses current weighted inventory value and original supplier credit; variance is explicit (1844.714214ms)
+✔ concurrent consumption cannot produce negative stock and failed posting leaves no partial command/audit (1809.388265ms)
+✔ invalid actual payment rolls receipt, payable, purchase lines and status back together (1634.756609ms)
+✔ historical inserts and duplicate opening are refused; full consumption clears final cent (3644.716237ms)
+✔ concurrent partial payments serialize, reject stale/overpaid amounts and cannot repeat inventory costs (996.939421ms)
+✔ purchase conversion is exact and server previews do not write; unsupported fractional base quantities are rejected (1298.70152ms)
+✔ real report overview shows reference profit and one-tap signed sales source with original receipt access (12164.450639ms)
+✔ daily, categories, product unknown quantities and cutoff inventory use clear mobile cards (7342.103326ms)
+✔ all-store comparison can filter one store without switching the entry workspace (5844.752313ms)
+✔ shareholder sees wage total but no personal source or restricted cash details in real drilldown (6877.847719ms)
+✔ missing values differ from zero and mobile filters retain input on failed validation without overflow (3951.284008ms)
+✔ reference ledger: 620 gross profit, 386 operating profit, 846 settlement and 280 cutoff inventory without purchase/payment double cost (4366.652577ms)
+✔ missing sales remains unknown and explicit zero is a known zero; no-data expenses and quantity flags remain distinct (929.598277ms)
+✔ monthly expense daily tail cents match whole-month and subrange, not document posting day (1178.685559ms)
+✔ as-of stock excludes later moves and is never summed over daily balances (1151.784439ms)
+✔ detail product quantities can be unknown, summary revenue and unassigned refunds stay separate; historical names survive edits (1205.156868ms)
+✔ authorized stores aggregate and compare exactly; explicit unauthorized or foreign stores fail rather than silently disappear (896.531889ms)
+✔ wage aggregate is allowed while individual names, IDs, notes and cash-derived totals cannot leak through drilldown (1209.431251ms)
+✔ stable report token fences stale or revoked drilldown and cursor pages have no duplicate or missing facts (11345.801469ms)
+✔ settlement fee delta and correction are recognized once, actual receipt never repeats operating income (2032.997749ms)
+✔ estimate to actual and later document correction keep exact net cost in categories, metrics and drilldown (2565.756675ms)
+✔ reversals are signed facts and reopening never marks an old close as currently verified (847.222691ms)
+✔ invalid ranges, future dates and duplicate store selectors are rejected without creating any period or report facts (672.330708ms)
+✔ only valid monthly closing certifies derived daily-cost reports; controlled reopen invalidates current certification while preserving version links (7657.491079ms)
+✔ single-store wage detail grant cannot expose a shared payroll source requiring other-store authorization (1397.944478ms)
+✔ all-store and receiving-store shared costs sum exactly while source-only details stay protected (2570.932834ms)
+✔ real H5 owner: one amount → inline fee → post → original refund → 900/54/846 summary and receivable (10421.74979ms)
+✔ real detail UI supports amount-only plus optional quantity pricing and a single final action (6660.870914ms)
+✔ staff hands over sales once; authorized other reviewer sees fee and posts, shareholder stays read-only (10214.504315ms)
+✔ uncertain response retains input and retries same command once; 320/390/1280 layouts keep final action visible (7978.483858ms)
+✔ sales receipt automatically saves input and keeps failed file retry visible without requiring a note (6227.36823ms)
+✔ 1000 sale minus 100 refund gives 900 net, configured 6% costs 54, receivable 846, no stock or cash movement (1390.864268ms)
+✔ same-day SUMMARY cannot repeat or mix DETAIL; concurrent final actions serialize and roll back losers (1396.329705ms)
+✔ DETAIL supports amount-only and exact quantity pricing, multiple entries, historical PRODUCT snapshots and no material substitution (936.363575ms)
+✔ concurrent refunds cannot exceed original; idempotent finish cannot duplicate posting or cents (1280.156628ms)
+✔ GROSS base refunds do not reverse configured charge and missing rules roll back all financial and workflow writes (1118.104851ms)
+✔ MONTHLY rounds cumulative basis once; full refunds absorb the last cent (2503.119499ms)
+✔ cross-month refund uses original snapshot and current open-period adjustment, preserving closed original receivable (2373.793719ms)
+✔ policy, roles, required custom fields and closed current periods remain enforced (2892.223607ms)
+✔ zero sales is explicit, source/store access is scoped and refunds require source, reason and a valid date (2498.698284ms)
+ℹ tests 187
+ℹ suites 0
+ℹ pass 187
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205781.529671
+ITER13 isolated MySQL integration passed.
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。

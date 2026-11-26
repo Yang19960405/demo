@@ -1,0 +1,53 @@
+$ node scripts/test-auth-database.mjs
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 89ms
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter01_test_cf1d59261e07" at "127.0.0.1:3306"
+
+1 migration found in prisma/migrations
+
+Applying migration `202611230001_auth_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230001_auth_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ first-login concurrency produces one case-sensitive identity and only token digests at rest (378.517335ms)
+✔ consent, schema, code replay and unauthenticated requests fail closed (81.536327ms)
+✔ one invitation admits one concurrent user; retry is idempotent and grants only assigned stores (159.998662ms)
+✔ invalid, expired and revoked invitations do not create membership or consume an invitation (102.105852ms)
+✔ a member cannot promote their role by redeeming another invitation (104.338412ms)
+✔ refresh rotates credentials; replay revokes the family and the revocation survives the error (95.464254ms)
+✔ concurrent reuse of one refresh credential cannot mint two active sessions (57.334528ms)
+✔ logout revokes current credentials, including expired access; account disabling blocks access (77.523268ms)
+✔ membership suspension removes organization/store context immediately (77.267577ms)
+✔ login throttling returns Retry-After without exchanging rejected input (57.63138ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1841.242495
+ITER-01 isolated MySQL integration passed.
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。

@@ -1,0 +1,174 @@
+{
+  "status": "target_not_met",
+  "syntheticOnly": true,
+  "stores": 30,
+  "salesPostingRows": 1000000,
+  "salesDetailLines": 1000000,
+  "concurrentReadRequests": 50,
+  "waves": 3,
+  "requests": 150,
+  "listRequests": 147,
+  "monthlyReportRequests": 3,
+  "listP95Ms": 1997,
+  "monthlyReportP95Ms": 22564,
+  "failures": [],
+  "targets": {
+    "listP95Ms": 1000,
+    "monthlyReportP95Ms": 3000
+  },
+  "monthlyProfitSqlReference": "79552.20",
+  "environment": {
+    "runtime": "v24.19.0",
+    "pool": 10,
+    "mysqlBufferPoolBytes": 1073741824,
+    "mysqlMemoryLimitBytes": 2147483648,
+    "api": "local Nest/Prisma with diagnostic query timings",
+    "limitations": "49列表+1跨店月报×3轮，样本少，云环境同时有构建/隔离回归，不代表生产硬件"
+  },
+  "queryProfile": [
+    {
+      "operation": "Session.findUnique",
+      "queries": 300,
+      "totalMs": 65362,
+      "maxMs": 912
+    },
+    {
+      "operation": "Document.findMany",
+      "queries": 384,
+      "totalMs": 33992,
+      "maxMs": 1338
+    },
+    {
+      "operation": "SalesPosting.findMany",
+      "queries": 90,
+      "totalMs": 17770,
+      "maxMs": 721
+    },
+    {
+      "operation": "StockMovement.findMany",
+      "queries": 90,
+      "totalMs": 17766,
+      "maxMs": 721
+    },
+    {
+      "operation": "ExpenseAllocation.findMany",
+      "queries": 90,
+      "totalMs": 17765,
+      "maxMs": 721
+    },
+    {
+      "operation": "SettlementAdjustment.findMany",
+      "queries": 90,
+      "totalMs": 17764,
+      "maxMs": 721
+    },
+    {
+      "operation": "CorrectionEntry.findMany",
+      "queries": 90,
+      "totalMs": 17764,
+      "maxMs": 721
+    },
+    {
+      "operation": "ClosingDay.findMany",
+      "queries": 90,
+      "totalMs": 17763,
+      "maxMs": 721
+    },
+    {
+      "operation": "StorePeriod.findMany",
+      "queries": 90,
+      "totalMs": 17762,
+      "maxMs": 721
+    },
+    {
+      "operation": "ClosingRecord.findMany",
+      "queries": 90,
+      "totalMs": 17760,
+      "maxMs": 721
+    },
+    {
+      "operation": "Document.count",
+      "queries": 90,
+      "totalMs": 17756,
+      "maxMs": 721
+    },
+    {
+      "operation": "CorrectionCase.count",
+      "queries": 90,
+      "totalMs": 17755,
+      "maxMs": 721
+    },
+    {
+      "operation": "ExpenseCharge.findMany",
+      "queries": 90,
+      "totalMs": 17754,
+      "maxMs": 721
+    },
+    {
+      "operation": "FundsAccount.findMany",
+      "queries": 90,
+      "totalMs": 17754,
+      "maxMs": 721
+    },
+    {
+      "operation": "ClosingPolicy.findUnique",
+      "queries": 90,
+      "totalMs": 12108,
+      "maxMs": 628
+    },
+    {
+      "operation": "StoreCalendarRule.findFirst",
+      "queries": 294,
+      "totalMs": 10254,
+      "maxMs": 339
+    },
+    {
+      "operation": "MembershipStore.count",
+      "queries": 147,
+      "totalMs": 5125,
+      "maxMs": 339
+    },
+    {
+      "operation": "PrivateAttachment.findMany",
+      "queries": 147,
+      "totalMs": 4725,
+      "maxMs": 319
+    },
+    {
+      "operation": "Membership.findUnique",
+      "queries": 150,
+      "totalMs": 3217,
+      "maxMs": 268
+    },
+    {
+      "operation": "Store.findFirst",
+      "queries": 147,
+      "totalMs": 2012,
+      "maxMs": 297
+    },
+    {
+      "operation": "MembershipStore.findUnique",
+      "queries": 147,
+      "totalMs": 1877,
+      "maxMs": 311
+    },
+    {
+      "operation": "StoreCalendarRule.findMany",
+      "queries": 3,
+      "totalMs": 86,
+      "maxMs": 34
+    },
+    {
+      "operation": "MembershipStore.groupBy",
+      "queries": 3,
+      "totalMs": 86,
+      "maxMs": 34
+    },
+    {
+      "operation": "MembershipStore.findMany",
+      "queries": 3,
+      "totalMs": 70,
+      "maxMs": 38
+    }
+  ]
+}

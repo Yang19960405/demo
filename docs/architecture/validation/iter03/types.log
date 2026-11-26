@@ -1,0 +1,2 @@
+$ pnpm theme:generate && tsc -p tsconfig.json --noEmit
+$ node scripts/generate-theme.mjs

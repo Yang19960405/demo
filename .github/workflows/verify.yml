@@ -1,0 +1,34 @@
+name: Verify source (no deployment)
+on:
+ pull_request:
+ push:
+  branches: [main, master]
+ workflow_dispatch:
+permissions:
+ contents: read
+jobs:
+ verify:
+  runs-on: ubuntu-24.04
+  timeout-minutes: 30
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-node@v4
+     with:
+      node-version: '24'
+   - run: npm install --global pnpm@11.25.0
+   - run: pnpm install --frozen-lockfile
+   - name: Create isolated development credentials
+     run: |
+      node --input-type=module <<'JS'
+      import {writeFileSync} from 'node:fs';
+      import {randomBytes} from 'node:crypto';
+      const password=randomBytes(24).toString('hex'),root=randomBytes(24).toString('hex');
+      writeFileSync('.env',`NODE_ENV=development\nHOST=127.0.0.1\nPORT=3000\nMYSQL_PORT=3306\nMYSQL_DATABASE=store_ledger\nMYSQL_USER=store_ledger\nMYSQL_PASSWORD=${password}\nMYSQL_ROOT_PASSWORD=${root}\nDATABASE_URL=mysql://store_ledger:${password}@127.0.0.1:3306/store_ledger\n`,{mode:0o600});
+      JS
+   - run: pnpm db:up
+   - run: pnpm check
+   - run: pnpm test:exports
+   # Browser and container/backup/performance rehearsals have explicit operator commands;
+   # no production secrets, no publishing, no pretending those jobs ran on GitHub yet.
+   - if: always()
+     run: pnpm db:stop

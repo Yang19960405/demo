@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "encryption": "CMS AES-256-GCM / RSA-OAEP-SHA256",
+  "archiveBytes": 37805,
+  "fileCount": 2,
+  "backupSeconds": 1.08,
+  "restoreSeconds": 1.641,
+  "financialReference": {
+    "originalProfit": "386.00",
+    "sourceAfterNewExpense": "376.00",
+    "restoredProfit": "386.00"
+  },
+  "checks": [
+    "wrong hash, wrong key and modified authenticated ciphertext leave empty database",
+    "refuses nonempty target",
+    "new destination only",
+    "SQL and private objects verified",
+    "old sessions revoked and tickets removed",
+    "restored normal login/permissions/report/receipt",
+    "source later entry preserved"
+  ],
+  "sourceUntouched": true
+}

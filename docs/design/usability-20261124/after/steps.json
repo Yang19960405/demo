@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-24",
+  "source": "real Taro H5 + NestJS + isolated MySQL; synthetic fixtures; WeChat gateway DI only",
+  "case": "one supplier, one unit, owner self-review permitted; no payment/optional fields",
+  "buttonClicksFromHome": 4,
+  "completionActionsAfterInput": 1,
+  "keyboardInputs": 2,
+  "roles": "staff hands over in one action, authorized other reviewer posts in one action"
+}

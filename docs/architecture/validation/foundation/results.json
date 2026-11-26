@@ -1,0 +1,56 @@
+{
+  "scope": "ITER-00 formal workspace foundation; not business/auth/UI-device acceptance",
+  "date": "2026-11-23",
+  "checks": [
+    {
+      "name": "pnpm install --frozen-lockfile",
+      "status": "passed"
+    },
+    {
+      "name": "pnpm check",
+      "status": "passed",
+      "tests": 4,
+      "includes": [
+        "strict typecheck",
+        "HTTP/configuration tests",
+        "theme/boundary tests",
+        "shared packages + API + weapp build"
+      ]
+    },
+    {
+      "name": "real MySQL HTTP integration",
+      "status": "passed",
+      "tests": 1
+    },
+    {
+      "name": "compiled API main / readiness / SIGTERM shutdown",
+      "status": "passed"
+    },
+    {
+      "name": "database adapter command / SELECT 1",
+      "status": "passed"
+    },
+    {
+      "name": "weapp output / theme units / native navigation",
+      "status": "passed"
+    },
+    {
+      "name": "isolated Compose resources and private config cleanup",
+      "status": "passed"
+    },
+    {
+      "name": "Prisma CLI validate",
+      "status": "blocked",
+      "reason": "official native schema-engine checksum download HTTP 403"
+    },
+    {
+      "name": "Prisma Client generation and migrations",
+      "status": "not_executed",
+      "reason": "AR-01 download blocker; no business models in ITER-00"
+    },
+    {
+      "name": "WeChat devtools / real devices / business T01-T40 / deployment",
+      "status": "not_executed"
+    }
+  ]
+}

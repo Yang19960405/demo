@@ -1,0 +1,176 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.56kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 DONE 0.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#5 DONE 0.0s
+
+#6 [context prisma_engine] load .dockerignore
+#6 transferring prisma_engine: 2B 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 629B 0.1s done
+#7 DONE 0.1s
+
+#8 [node 1/1] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#8 DONE 0.0s
+
+#9 [toolchain 1/7] FROM docker.io/library/ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+#9 DONE 0.0s
+
+#10 [context prisma_engine] load from client
+#10 transferring prisma_engine: 47B 0.0s done
+#10 DONE 0.0s
+
+#11 [internal] load build context
+#11 transferring context: 27.48kB 0.1s done
+#11 DONE 0.2s
+
+#12 [toolchain 2/7] COPY --from=node /usr/local/bin/node /usr/local/bin/node
+#12 CACHED
+
+#13 [dependencies 7/7] RUN --mount=type=secret,id=proxy_ca --mount=type=cache,id=ledger-pnpm,target=/root/.local/share/pnpm/store     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; pnpm install --frozen-lockfile
+#13 CACHED
+
+#14 [toolchain 4/7] RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+#14 CACHED
+
+#15 [dependencies 1/7] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc tsconfig.base.json ./
+#15 CACHED
+
+#16 [toolchain 5/7] RUN --mount=type=secret,id=proxy_ca     apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3t64 libzstd1 zlib1g libstdc++6 && rm -rf /var/lib/apt/lists/*
+#16 CACHED
+
+#17 [toolchain 6/7] RUN --mount=type=secret,id=proxy_ca     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; npm install --global pnpm@11.25.0
+#17 CACHED
+
+#18 [toolchain 7/7] WORKDIR /work
+#18 CACHED
+
+#19 [dependencies 2/7] COPY apps/api/package.json ./apps/api/package.json
+#19 CACHED
+
+#20 [dependencies 5/7] COPY packages/design-tokens/package.json ./packages/design-tokens/package.json
+#20 CACHED
+
+#21 [dependencies 3/7] COPY apps/miniapp/package.json ./apps/miniapp/package.json
+#21 CACHED
+
+#22 [common 1/2] COPY packages ./packages
+#22 CACHED
+
+#23 [toolchain 3/7] COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+#23 CACHED
+
+#24 [dependencies 4/7] COPY packages/contracts/package.json ./packages/contracts/package.json
+#24 CACHED
+
+#25 [dependencies 6/7] COPY packages/theme/package.json ./packages/theme/package.json
+#25 CACHED
+
+#26 [common 2/2] RUN pnpm build:packages
+#26 CACHED
+
+#27 [api-build 1/6] COPY apps/api ./apps/api
+#27 DONE 22.6s
+
+#28 [api-build 2/6] COPY database ./database
+#28 DONE 18.0s
+
+#29 [api-build 3/6] COPY scripts/generate-prisma.mjs ./scripts/generate-prisma.mjs
+#29 DONE 18.3s
+
+#30 [api-build 4/6] RUN mkdir -p /opt/prisma
+#30 DONE 32.7s
+
+#31 [api-build 5/6] RUN --mount=type=secret,id=proxy_ca --mount=from=prisma_engine,target=/engine,readonly     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     if [ -f /engine/schema-engine-d1b3f377 ]; then cp /engine/schema-engine-d1b3f377 /opt/prisma/schema-engine; elif [ -f /engine/schema-engine ]; then cp /engine/schema-engine /opt/prisma/schema-engine; fi; test -f /opt/prisma/schema-engine || { echo 'Provide the verified Linux Prisma 7.10.1 schema engine build context' >&2; exit 1; }; chmod 755 /opt/prisma/schema-engine; export PRISMA_SCHEMA_ENGINE_BINARY=/opt/prisma/schema-engine; case "$(/opt/prisma/schema-engine --version)" in *d1b3f377ca835d73fd50954a5e22128b9ebdd6b8*) ;; *) echo 'Prisma engine version mismatch' >&2; exit 1;; esac;     pnpm --filter @store-ledger/api build
+#31 31.83 $ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+#31 33.78 Loaded Prisma config from prisma.config.ts.
+#31 33.78 
+#31 33.89 Prisma schema loaded from ../../database/schema/schema.prisma.
+#31 35.60 
+#31 35.60 ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 1.05s
+#31 35.60 
+#31 DONE 45.3s
+
+#32 [api-build 6/6] RUN --mount=type=secret,id=proxy_ca --mount=type=cache,id=ledger-pnpm,target=/root/.local/share/pnpm/store     if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     pnpm --filter @store-ledger/api deploy --legacy --prod /release/api && pnpm --filter @store-ledger/api deploy --legacy /release/migrate
+#32 26.54 [WARN] Shared workspace lockfile detected but configuration forces legacy deploy implementation.
+#32 26.64 Packages are copied from the content-addressable store to the virtual store.
+#32 26.64   Content-addressable store is at: /root/.local/share/pnpm/store/v11
+#32 26.64   Virtual store is at:             ../release/api/node_modules/.pnpm
+#32 26.69 ✓ Lockfile passes supply-chain policies (verified 7m ago)
+#32 26.73 Progress: resolved 1, reused 0, downloaded 0, added 0
+#32 27.74 Progress: resolved 33, reused 0, downloaded 0, added 0
+#32 28.74 Progress: resolved 34, reused 0, downloaded 0, added 0
+#32 29.74 Progress: resolved 38, reused 0, downloaded 0, added 0
+#32 30.77 Progress: resolved 40, reused 0, downloaded 0, added 0
+#32 31.84 Progress: resolved 41, reused 0, downloaded 0, added 0
+#32 32.92 Progress: resolved 79, reused 0, downloaded 0, added 0
+#32 33.93 Progress: resolved 223, reused 0, downloaded 0, added 0
+#32 35.25 Progress: resolved 227, reused 0, downloaded 0, added 0
+#32 36.29 Progress: resolved 426, reused 0, downloaded 0, added 0
+#32 37.39 Progress: resolved 711, reused 0, downloaded 0, added 0
+#32 38.43 Progress: resolved 731, reused 0, downloaded 0, added 0
+#32 39.58 Progress: resolved 732, reused 0, downloaded 0, added 0
+#32 40.95 Progress: resolved 735, reused 0, downloaded 0, added 0
+#32 41.96 Progress: resolved 808, reused 0, downloaded 0, added 0
+#32 42.96 Progress: resolved 1284, reused 0, downloaded 0, added 0
+#32 44.01 Progress: resolved 1487, reused 0, downloaded 0, added 0
+#32 45.71 [WARN] 18 deprecated subdependencies found: @humanwhocodes/config-array@0.11.14, @humanwhocodes/object-schema@2.0.3, @swc/register@0.1.10, @types/minimatch@6.0.0, @types/sass@1.45.0, acorn-import-assertions@1.9.0, eslint@8.41.0, fstream@1.0.12, glob@10.2.6, glob@10.5.0, glob@7.2.3, inflight@1.0.6, lodash.isequal@4.5.0, rimraf@2.7.1, rimraf@3.0.2, uuid@8.3.2, webpack-chain@6.5.1, whatwg-encoding@3.1.1
+#32 45.71 Progress: resolved 1487, reused 0, downloaded 0, added 0, done
+#32 45.78 .                                        | +398 ++++++++++++++++++++++++++++++++
+#32 49.42 [WARN] Shared workspace lockfile detected but configuration forces legacy deploy implementation.
+#32 49.48 Packages are copied from the content-addressable store to the virtual store.
+#32 49.48   Content-addressable store is at: /root/.local/share/pnpm/store/v11
+#32 49.48   Virtual store is at:             ../release/migrate/node_modules/.pnpm
+#32 49.48 ✓ Lockfile passes supply-chain policies (verified 8m ago)
+#32 49.52 Progress: resolved 1, reused 0, downloaded 0, added 0
+#32 50.52 Progress: resolved 39, reused 0, downloaded 0, added 0
+#32 51.57 Progress: resolved 87, reused 0, downloaded 0, added 0
+#32 52.70 Progress: resolved 225, reused 0, downloaded 0, added 0
+#32 53.84 Progress: resolved 399, reused 0, downloaded 0, added 0
+#32 54.85 Progress: resolved 635, reused 0, downloaded 0, added 0
+#32 55.98 Progress: resolved 735, reused 0, downloaded 0, added 0
+#32 56.98 Progress: resolved 1144, reused 0, downloaded 0, added 0
+#32 57.99 Progress: resolved 1487, reused 0, downloaded 0, added 0
+#32 59.95 [WARN] 18 deprecated subdependencies found: @humanwhocodes/config-array@0.11.14, @humanwhocodes/object-schema@2.0.3, @swc/register@0.1.10, @types/minimatch@6.0.0, @types/sass@1.45.0, acorn-import-assertions@1.9.0, eslint@8.41.0, fstream@1.0.12, glob@10.2.6, glob@10.5.0, glob@7.2.3, inflight@1.0.6, lodash.isequal@4.5.0, rimraf@2.7.1, rimraf@3.0.2, uuid@8.3.2, webpack-chain@6.5.1, whatwg-encoding@3.1.1
+#32 59.95 Progress: resolved 1487, reused 0, downloaded 0, added 0, done
+#32 60.24 .                                        | +404 ++++++++++++++++++++++++++++++++
+#32 DONE 65.3s
+
+#33 [migrate 1/5] WORKDIR /work/apps/api
+#33 CACHED
+
+#34 [migrate 2/5] COPY --from=api-build --chown=1000:1000 /release/migrate ./
+#34 DONE 7.8s
+
+#35 [migrate 3/5] COPY --from=api-build --chown=1000:1000 /work/database /work/database
+#35 DONE 5.8s
+
+#36 [migrate 4/5] COPY --from=api-build /opt/prisma /opt/prisma
+#36 DONE 10.1s
+
+#37 [migrate 5/5] COPY --chown=1000:1000 --chmod=644 deploy/docker/migrate.mjs ./migrate.mjs
+#37 DONE 9.1s
+
+#38 exporting to image
+#38 exporting layers
+#38 exporting layers 12.8s done
+#38 writing image sha256:36048870f5d9d9e590bade0954fb8f6837e05752465c0ce17acf970874fa4bc7 done
+#38 naming to docker.io/library/store-ledger-iter14-migrate:verified done
+#38 DONE 12.8s

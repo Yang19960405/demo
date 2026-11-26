@@ -1,0 +1,1072 @@
+generator client {
+  provider = "prisma-client"
+  output = "../../apps/api/src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "js"
+}
+datasource db {
+  provider = "mysql"
+}
+enum ActiveState {
+  ACTIVE
+  DISABLED
+}
+enum MembershipRole {
+  OWNER
+  MANAGER
+  STAFF
+  SHAREHOLDER
+}
+model User {
+  exports ExportTask[]
+  id String @id @db.Char(36)
+  displayName String? @map("display_name") @db.VarChar(80)
+  status ActiveState @default(ACTIVE)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  identities WechatIdentity[]
+  memberships Membership[]
+  sessions Session[]
+  usedInvitations Invitation[]
+  authoredDocuments Document[]
+  @@map("users")
+}
+model WechatIdentity {
+  id String @id @db.Char(36)
+  userId String @map("user_id") @db.Char(36)
+  appId String @map("app_id") @db.VarChar(64)
+  openId String @map("open_id") @db.VarChar(128)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  @@unique([appId, openId])
+  @@index([userId])
+  @@map("wechat_identities")
+}
+model Organization {
+  exports ExportTask[]
+  id String @id @db.Char(36)
+  name String @db.VarChar(100)
+  status ActiveState @default(ACTIVE)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  stores Store[]
+  memberships Membership[]
+  invitations Invitation[]
+  accessAudits AccessAudit[]
+  units CatalogUnit[]
+  items CatalogItem[]
+  suppliers Supplier[]
+  expenseCategories ExpenseCategory[]
+  fields FieldDefinition[]
+  catalogRevisions CatalogRevision[]
+  workflowPolicy WorkflowPolicy?
+  @@map("organizations")
+  employees Employee[]
+}
+model Store {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  name String @db.VarChar(100)
+  status ActiveState @default(ACTIVE)
+  location String @default("") @db.VarChar(200)
+  managerName String @default("") @map("manager_name") @db.VarChar(80)
+  version Int @default(1)
+  creationKey String? @map("creation_key") @db.Char(36)
+  requestDigest String? @map("request_digest") @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  members MembershipStore[]
+  invitations InvitationStore[]
+  calendarRules StoreCalendarRule[]
+  feeRules FeeRule[]
+  documents Document[]
+  periods StorePeriod[]
+  stocks StockBalance[]
+  stockMovements StockMovement[]
+  accounts FundsAccount[]
+  payables Payable[]
+  @@unique([orgId, id])
+  @@unique([orgId, creationKey])
+  @@map("stores")
+  closingPolicy ClosingPolicy?
+  closingDays ClosingDay[]
+  closingRecords ClosingRecord[]
+  corrections CorrectionCase[]
+  marketSettlements MarketSettlement[]
+  salesSources SalesSource[]
+  salesFeeGroups SalesFeeGroup[]
+  employeeStores EmployeeStore[]
+  expenseAllocations ExpenseAllocation[]
+}
+enum CatalogItemKind {
+  MATERIAL
+  PRODUCT
+}
+enum FieldValueType {
+  TEXT
+  NUMBER
+  DATE
+  CHOICE
+}
+enum BusinessDocumentType {
+  PURCHASE
+  SALES
+  EXPENSE
+}
+enum FeeBase {
+  NET_SALES
+  GROSS_SALES
+}
+enum FeePeriod {
+  DAILY
+  MONTHLY
+}
+model CatalogUnit {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  name String @db.VarChar(20)
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  creationKey String @map("creation_key") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  baseItems CatalogItem[]
+  conversions ItemUnit[]
+  @@unique([orgId, id])
+  @@unique([orgId, name])
+  @@unique([orgId, creationKey])
+  @@map("catalog_units")
+}
+model CatalogItem {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  kind CatalogItemKind
+  name String @db.VarChar(100)
+  baseUnitId String @map("base_unit_id") @db.Char(36)
+  referencePrice Decimal? @map("reference_price") @db.Decimal(24,8)
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  creationKey String @map("creation_key") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  baseUnit CatalogUnit @relation(fields: [orgId, baseUnitId], references: [orgId, id], onDelete: Restrict, onUpdate: Restrict)
+  units ItemUnit[]
+  stocks StockBalance[]
+  movements StockMovement[]
+  purchaseLines PurchaseLine[]
+  @@unique([orgId, id])
+  @@unique([orgId, kind, name])
+  @@unique([orgId, creationKey])
+  @@map("catalog_items")
+}
+model ItemUnit {
+  orgId String @map("org_id") @db.Char(36)
+  itemId String @map("item_id") @db.Char(36)
+  unitId String @map("unit_id") @db.Char(36)
+  factor Decimal @db.Decimal(20,8)
+  item CatalogItem @relation(fields: [orgId, itemId], references: [orgId, id], onDelete: Restrict)
+  unit CatalogUnit @relation(fields: [orgId, unitId], references: [orgId, id], onDelete: Restrict, onUpdate: Restrict)
+  @@id([itemId, unitId])
+  @@index([orgId, unitId])
+  @@map("item_units")
+}
+model Supplier {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  name String @db.VarChar(100)
+  contactName String @map("contact_name") @db.VarChar(80)
+  phone String @db.VarChar(40)
+  note String @db.VarChar(500)
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  creationKey String @map("creation_key") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  payables Payable[]
+  @@unique([orgId, id])
+  @@unique([orgId, name])
+  @@unique([orgId, creationKey])
+  @@map("suppliers")
+}
+model ExpenseCategory {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  name String @db.VarChar(60)
+  parentId String? @map("parent_id") @db.Char(36)
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  creationKey String @map("creation_key") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  parent ExpenseCategory? @relation("ExpenseHierarchy", fields: [orgId, parentId], references: [orgId, id], onDelete: Restrict, onUpdate: Restrict)
+  children ExpenseCategory[] @relation("ExpenseHierarchy")
+  @@unique([orgId, id])
+  @@unique([orgId, name])
+  @@unique([orgId, creationKey])
+  @@map("expense_categories")
+}
+model FieldDefinition {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  name String @db.VarChar(60)
+  documentType BusinessDocumentType @map("document_type")
+  valueType FieldValueType @map("value_type")
+  required Boolean
+  sortOrder Int @map("sort_order")
+  choices Json
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  creationKey String @map("creation_key") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  @@unique([orgId, id])
+  @@unique([orgId, documentType, name])
+  @@unique([orgId, creationKey])
+  @@map("field_definitions")
+}
+model CatalogRevision {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  entityType String @map("entity_type") @db.VarChar(24)
+  entityId String @map("entity_id") @db.Char(36)
+  version Int
+  actorUserId String @map("actor_user_id") @db.Char(36)
+  snapshot Json
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  @@unique([orgId, entityType, entityId, version])
+  @@map("catalog_revisions")
+}
+model FeeRule {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  channel String @db.VarChar(60)
+  base FeeBase
+  rate Decimal @db.Decimal(10,8)
+  period FeePeriod
+  startsOn DateTime @map("starts_on") @db.Date
+  endsBefore DateTime? @map("ends_before") @db.Date
+  version Int @default(1)
+  creationKey String @map("creation_key") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  @@unique([orgId, id])
+  @@unique([orgId, creationKey])
+  @@index([orgId, storeId, channel, startsOn])
+  @@map("fee_rules")
+}
+model Membership {
+  exports ExportTask[]
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  userId String @map("user_id") @db.Char(36)
+  role MembershipRole
+  memberName String @default("") @map("member_name") @db.VarChar(80)
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  stores MembershipStore[]
+  issuedInvitations Invitation[] @relation("InvitationIssuer")
+  @@unique([orgId, userId])
+  @@unique([orgId, id])
+  @@index([userId])
+  @@map("memberships")
+}
+model MembershipStore {
+  orgId String @map("org_id") @db.Char(36)
+  membershipId String @map("membership_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  canViewPayrollDetails Boolean @default(false) @map("can_view_payroll_details")
+  canExport Boolean @default(false) @map("can_export")
+  membership Membership @relation(fields: [orgId, membershipId], references: [orgId, id], onDelete: Cascade)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  @@id([membershipId, storeId])
+  @@index([orgId, storeId])
+  @@map("membership_stores")
+}
+model Invitation {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  codeDigest String @unique @map("code_digest") @db.Char(64)
+  role MembershipRole
+  memberName String @default("") @map("member_name") @db.VarChar(80)
+  version Int @default(1)
+  creationKey String? @map("creation_key") @db.Char(36)
+  requestDigest String? @map("request_digest") @db.Char(64)
+  createdByMembershipId String? @map("created_by_membership_id") @db.Char(36)
+  expiresAt DateTime @map("expires_at") @db.DateTime(3)
+  revokedAt DateTime? @map("revoked_at") @db.DateTime(3)
+  usedAt DateTime? @map("used_at") @db.DateTime(3)
+  usedByUserId String? @map("used_by_user_id") @db.Char(36)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  usedBy User? @relation(fields: [usedByUserId], references: [id], onDelete: Restrict)
+  createdBy Membership? @relation("InvitationIssuer", fields: [orgId, createdByMembershipId], references: [orgId, id], onDelete: Restrict, onUpdate: Restrict)
+  stores InvitationStore[]
+  @@unique([orgId, id])
+  @@unique([orgId, creationKey])
+  @@index([expiresAt])
+  @@map("invitations")
+}
+model InvitationStore {
+  orgId String @map("org_id") @db.Char(36)
+  invitationId String @map("invitation_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  canViewPayrollDetails Boolean @default(false) @map("can_view_payroll_details")
+  canExport Boolean @default(false) @map("can_export")
+  invitation Invitation @relation(fields: [orgId, invitationId], references: [orgId, id], onDelete: Cascade)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  @@id([invitationId, storeId])
+  @@index([orgId, storeId])
+  @@map("invitation_stores")
+}
+model StoreCalendarRule {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  version Int
+  businessDayStartMinutes Int @map("business_day_start_minutes")
+  effectiveAt DateTime @map("effective_at") @db.DateTime(3)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  @@unique([storeId, version])
+  @@index([orgId, storeId, effectiveAt])
+  @@map("store_calendar_rules")
+}
+model AccessAudit {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  actorUserId String @map("actor_user_id") @db.Char(36)
+  actorMembershipId String @map("actor_membership_id") @db.Char(36)
+  action String @db.VarChar(40)
+  targetType String @map("target_type") @db.VarChar(24)
+  targetId String @map("target_id") @db.Char(36)
+  before Json?
+  after Json
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  @@index([orgId, createdAt])
+  @@map("access_audits")
+}
+model Session {
+  id String @id @db.Char(36)
+  userId String @map("user_id") @db.Char(36)
+  accessDigest String @unique @map("access_digest") @db.Char(64)
+  accessExpiresAt DateTime @map("access_expires_at") @db.DateTime(3)
+  absoluteExpiresAt DateTime @map("absolute_expires_at") @db.DateTime(3)
+  revokedAt DateTime? @map("revoked_at") @db.DateTime(3)
+  termsVersion String @map("terms_version") @db.VarChar(64)
+  privacyVersion String @map("privacy_version") @db.VarChar(64)
+  consentedAt DateTime @map("consented_at") @db.DateTime(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  refreshCredentials RefreshCredential[]
+  @@index([userId, revokedAt])
+  @@index([absoluteExpiresAt])
+  @@map("sessions")
+}
+model RefreshCredential {
+  digest String @id @db.Char(64)
+  sessionId String @map("session_id") @db.Char(36)
+  expiresAt DateTime @map("expires_at") @db.DateTime(3)
+  usedAt DateTime? @map("used_at") @db.DateTime(3)
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("refresh_credentials")
+}
+model LoginCodeUse {
+  digest String @id @db.Char(64)
+  expiresAt DateTime @map("expires_at") @db.DateTime(3)
+  @@index([expiresAt])
+  @@map("login_code_uses")
+}
+
+enum DocumentType {
+  EXPENSE
+  PAYROLL
+  SALE
+  SALE_REFUND
+  PURCHASE
+  STOCK_OPENING
+  CONSUMPTION
+  PURCHASE_RETURN
+}
+enum DocumentStatus {
+  CANCELLED
+  DRAFT
+  SUBMITTED
+  RETURNED
+  POSTED
+}
+model WorkflowPolicy {
+  orgId String @id @map("org_id") @db.Char(36)
+  allowOwnerSelfReview Boolean @default(true) @map("allow_owner_self_review")
+  version Int @default(1)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  @@map("workflow_policies")
+}
+model StorePeriod {
+  correctionOnly Boolean @default(false) @map("correction_only")
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  month String @db.Char(7)
+  closed Boolean @default(false)
+  version Int @default(1)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  @@id([storeId, month])
+  @@map("store_periods")
+}
+model Document {
+  reversalOfId String? @unique @map("reversal_of_id") @db.Char(36)
+  correctionCaseId String? @map("correction_case_id") @db.Char(36)
+  reversalOf Document? @relation("DocumentReversal",fields:[orgId,storeId,reversalOfId],references:[orgId,storeId,id],onDelete:Restrict,onUpdate:Restrict)
+  reversedBy Document? @relation("DocumentReversal")
+  @@unique([orgId,storeId,reversalOfId])
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  authorUserId String @map("author_user_id") @db.Char(36)
+  type DocumentType
+  status DocumentStatus @default(DRAFT)
+  version Int @default(1)
+  businessDate DateTime? @map("business_date") @db.Date
+  total Decimal @default(0) @db.Decimal(18,2)
+  payload Json
+  calendarSnapshot Json? @map("calendar_snapshot")
+  returnReason String @default("") @map("return_reason") @db.VarChar(500)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  postedAt DateTime? @map("posted_at") @db.DateTime(3)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  author User @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
+  commands DocumentCommand[]
+  audits DocumentAudit[]
+  files PrivateAttachment[]
+  stockMovements StockMovement[]
+  purchaseLines PurchaseLine[]
+  payables Payable[]
+  credits PayableCredit[]
+  @@unique([orgId, storeId, id])
+  @@index([orgId, storeId, status, id])
+  @@index([authorUserId, status])
+  @@index([orgId,storeId,businessDate,id])
+  @@map("documents")
+  salesPosting SalesPosting? @relation("SalesDocument")
+  salesRefunds SalesPosting[] @relation("RefundSource")
+  expenseCharge ExpenseCharge?
+  expenseAllocations ExpenseAllocation[]
+  expenseBalance ExpenseBalance?
+  payrollCycles PayrollCycle[]
+}
+model DocumentCommand {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  documentId String @map("document_id") @db.Char(36)
+  requestId String @map("request_id") @db.Char(36)
+  digest String @db.Char(64)
+  action String @db.VarChar(20)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  @@unique([orgId, requestId])
+  @@map("document_commands")
+}
+model DocumentAudit {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  documentId String @map("document_id") @db.Char(36)
+  actorUserId String @map("actor_user_id") @db.Char(36)
+  actorName String @default("微信成员") @map("actor_name") @db.VarChar(80)
+  action String @db.VarChar(20)
+  fromStatus DocumentStatus @map("from_status")
+  toStatus DocumentStatus @map("to_status")
+  version Int
+  reason String @db.VarChar(500)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  @@index([orgId, storeId, documentId, createdAt])
+  @@map("document_audits")
+}
+model PrivateAttachment {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  documentId String @map("document_id") @db.Char(36)
+  objectKey String @unique @map("object_key") @db.Char(36)
+  name String @db.VarChar(120)
+  mime String @db.VarChar(32)
+  bytes Int
+  sha256 String @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  @@index([orgId, storeId, documentId])
+  @@map("private_attachments")
+}
+
+model StockBalance {
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  itemId String @map("item_id") @db.Char(36)
+  quantity Decimal @default(0) @db.Decimal(20,6)
+  value Decimal @default(0) @db.Decimal(18,2)
+  version Int @default(1)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  item CatalogItem @relation(fields: [orgId, itemId], references: [orgId, id], onDelete: Restrict)
+  @@id([storeId, itemId])
+  @@index([orgId, storeId, itemId])
+  @@map("stock_balances")
+}
+model StockMovement {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  itemId String @map("item_id") @db.Char(36)
+  documentId String @map("document_id") @db.Char(36)
+  lineId String @map("line_id") @db.Char(36)
+  businessDate DateTime @map("business_date") @db.Date
+  type DocumentType
+  quantityDelta Decimal @map("quantity_delta") @db.Decimal(20,6)
+  valueDelta Decimal @map("value_delta") @db.Decimal(18,2)
+  returnVariance Decimal @default(0) @map("return_variance") @db.Decimal(18,2)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  item CatalogItem @relation(fields: [orgId, itemId], references: [orgId, id], onDelete: Restrict)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  @@unique([documentId, lineId])
+  @@index([orgId, storeId, itemId, businessDate])
+  @@index([orgId,storeId,businessDate,id])
+  @@map("stock_movements")
+}
+model PurchaseLine {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  documentId String @map("document_id") @db.Char(36)
+  lineKey String @map("line_key") @db.Char(36)
+  itemId String @map("item_id") @db.Char(36)
+  unitId String @map("unit_id") @db.Char(36)
+  snapshot Json
+  quantity Decimal @db.Decimal(20,6)
+  baseQuantity Decimal @map("base_quantity") @db.Decimal(20,6)
+  unitPrice Decimal @map("unit_price") @db.Decimal(24,8)
+  amount Decimal @db.Decimal(18,2)
+  returnedBase Decimal @default(0) @map("returned_base") @db.Decimal(20,6)
+  returnedCredit Decimal @default(0) @map("returned_credit") @db.Decimal(18,2)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  item CatalogItem @relation(fields: [orgId, itemId], references: [orgId, id], onDelete: Restrict)
+  @@unique([documentId, lineKey])
+  @@index([orgId, storeId, documentId])
+  @@map("purchase_lines")
+}
+model FundsAccount {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  name String @db.VarChar(60)
+  status ActiveState @default(ACTIVE)
+  version Int @default(1)
+  requestId String @map("request_id") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  payments Payment[]
+  @@unique([orgId, storeId, id])
+  @@unique([storeId, name])
+  @@unique([orgId, requestId])
+  @@map("funds_accounts")
+  expensePayments ExpensePayment[]
+  corrections CorrectionEntry[]
+  opening AccountOpening?
+  marketCash MarketCash[]
+  supplierRefunds SupplierRefund[]
+}
+model Payable {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  documentId String @unique @map("document_id") @db.Char(36)
+  supplierId String @map("supplier_id") @db.Char(36)
+  originalAmount Decimal @map("original_amount") @db.Decimal(18,2)
+  balance Decimal @db.Decimal(18,2)
+  version Int @default(1)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  store Store @relation(fields: [orgId, storeId], references: [orgId, id], onDelete: Restrict)
+  supplier Supplier @relation(fields: [orgId, supplierId], references: [orgId, id], onDelete: Restrict)
+  payments Payment[]
+  credits PayableCredit[]
+  @@unique([orgId, storeId, id])
+  @@index([orgId, storeId, id])
+  refunds SupplierRefund[]
+  @@map("payables")
+}
+model Payment {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  payableId String @map("payable_id") @db.Char(36)
+  accountId String @map("account_id") @db.Char(36)
+  amount Decimal @db.Decimal(18,2)
+  businessDate DateTime @map("business_date") @db.Date
+  requestId String @map("request_id") @db.Char(36)
+  requestDigest String @map("request_digest") @db.Char(64)
+  note String @db.VarChar(500)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  payable Payable @relation(fields: [orgId, storeId, payableId], references: [orgId, storeId, id], onDelete: Restrict)
+  account FundsAccount @relation(fields: [orgId, storeId, accountId], references: [orgId, storeId, id], onDelete: Restrict)
+  @@unique([orgId, requestId])
+  @@index([orgId, storeId, payableId])
+  @@map("payments")
+ accountName String @default("") @map("account_name") @db.VarChar(60)
+ @@index([orgId,storeId,accountId,businessDate])
+}
+model PayableCredit {
+  correctionCaseId String? @map("correction_case_id") @db.Char(36)
+  correction CorrectionCase? @relation(fields:[orgId,storeId,correctionCaseId],references:[orgId,storeId,id],onDelete:Restrict,onUpdate:Restrict)
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  payableId String @map("payable_id") @db.Char(36)
+  documentId String @unique @map("document_id") @db.Char(36)
+  amount Decimal @db.Decimal(18,2)
+  payable Payable @relation(fields: [orgId, storeId, payableId], references: [orgId, storeId, id], onDelete: Restrict)
+  document Document @relation(fields: [orgId, storeId, documentId], references: [orgId, storeId, id], onDelete: Restrict)
+  @@map("payable_credits")
+}
+
+model SalesFeeGroup {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  channel String @db.VarChar(60)
+  ruleId String @map("rule_id") @db.Char(36)
+  periodKey String @map("period_key") @db.VarChar(10)
+  snapshot Json
+  gross Decimal @default(0) @db.Decimal(18,2)
+  refunds Decimal @default(0) @db.Decimal(18,2)
+  charge Decimal @default(0) @db.Decimal(18,2)
+  store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+  sources SalesSource[]
+  receivables SalesReceivable[]
+  @@unique([orgId,storeId,id])
+  @@unique([storeId,channel,ruleId,periodKey])
+  @@map("sales_fee_groups")
+}
+model SalesSource {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  businessDate DateTime @map("business_date") @db.Date
+  channel String @db.VarChar(60)
+  mode String @db.VarChar(10)
+  groupId String @map("group_id") @db.Char(36)
+  store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+  group SalesFeeGroup @relation(fields:[orgId,storeId,groupId],references:[orgId,storeId,id],onDelete:Restrict)
+  postings SalesPosting[]
+  @@unique([orgId,storeId,id])
+  @@unique([storeId,businessDate,channel])
+  @@map("sales_sources")
+}
+model SalesReceivable {
+  id String @id @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  groupId String @map("group_id") @db.Char(36)
+  bookingMonth String @map("booking_month") @db.Char(7)
+  gross Decimal @default(0) @db.Decimal(18,2)
+  refunds Decimal @default(0) @db.Decimal(18,2)
+  fee Decimal @default(0) @db.Decimal(18,2)
+  expected Decimal @default(0) @db.Decimal(18,2)
+  version Int @default(1)
+  group SalesFeeGroup @relation(fields:[orgId,storeId,groupId],references:[orgId,storeId,id],onDelete:Restrict)
+  postings SalesPosting[]
+  @@unique([orgId,storeId,id])
+  @@unique([groupId,bookingMonth])
+  settlementLines MarketSettlementLine[]
+  @@map("sales_receivables")
+}
+model SalesPosting {
+  documentId String @id @map("document_id") @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  storeId String @map("store_id") @db.Char(36)
+  sourceId String @map("source_id") @db.Char(36)
+  sourceDocumentId String? @map("source_document_id") @db.Char(36)
+  receivableId String @map("receivable_id") @db.Char(36)
+  businessDate DateTime @map("business_date") @db.Date
+  gross Decimal @default(0) @db.Decimal(18,2)
+  refunds Decimal @default(0) @db.Decimal(18,2)
+  fee Decimal @db.Decimal(18,2)
+  expected Decimal @db.Decimal(18,2)
+  snapshot Json
+  document Document @relation("SalesDocument",fields:[orgId,storeId,documentId],references:[orgId,storeId,id],onDelete:Restrict)
+  original Document? @relation("RefundSource",fields:[orgId,storeId,sourceDocumentId],references:[orgId,storeId,id],onDelete:Restrict)
+  source SalesSource @relation(fields:[orgId,storeId,sourceId],references:[orgId,storeId,id],onDelete:Restrict)
+  receivable SalesReceivable @relation(fields:[orgId,storeId,receivableId],references:[orgId,storeId,id],onDelete:Restrict)
+  @@index([orgId,storeId,businessDate,documentId])
+  @@index([sourceDocumentId])
+  @@unique([orgId,storeId,documentId])
+  @@map("sales_postings")
+}
+
+model Employee {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ name String @db.VarChar(80)
+ status ActiveState @default(ACTIVE)
+ version Int @default(1)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ organization Organization @relation(fields:[orgId],references:[id],onDelete:Restrict)
+ stores EmployeeStore[]
+ cycles PayrollCycle[]
+ @@unique([orgId,id])
+ @@unique([orgId,requestId])
+ @@map("employees")
+}
+model EmployeeStore {
+ orgId String @map("org_id") @db.Char(36)
+ employeeId String @map("employee_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ employee Employee @relation(fields:[orgId,employeeId],references:[orgId,id],onDelete:Restrict)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ @@id([employeeId,storeId])
+ @@map("employee_stores")
+}
+model ExpenseCharge {
+ cancelled Boolean @default(false)
+ documentId String @id @map("document_id") @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ kind DocumentType
+ stage String @db.VarChar(10)
+ serviceMonth String @map("service_month") @db.Char(7)
+ amount Decimal @db.Decimal(18,2)
+ estimateId String? @map("estimate_id") @db.Char(36)
+ document Document @relation(fields:[orgId,storeId,documentId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@unique([orgId,storeId,documentId])
+ @@index([estimateId])
+ @@index([orgId,storeId,serviceMonth])
+ @@map("expense_charges")
+}
+model ExpenseAllocation {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ sourceStoreId String @map("source_store_id") @db.Char(36)
+ documentId String @map("document_id") @db.Char(36)
+ serviceMonth String @map("service_month") @db.Char(7)
+ recognizedMonth String @map("recognized_month") @db.Char(7)
+ kind DocumentType
+ stage String @db.VarChar(10)
+ categoryName String @map("category_name") @db.VarChar(60)
+ amount Decimal @db.Decimal(18,2)
+ reversal Boolean @default(false)
+ document Document @relation(fields:[orgId,sourceStoreId,documentId],references:[orgId,storeId,id],onDelete:Restrict)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ @@unique([documentId,storeId,reversal])
+ @@index([orgId,storeId,recognizedMonth,id])
+ @@map("expense_allocations")
+}
+model ExpenseBalance {
+ documentId String @id @map("document_id") @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ amount Decimal @db.Decimal(18,2)
+ paid Decimal @default(0) @db.Decimal(18,2)
+ balance Decimal @db.Decimal(18,2)
+ superseded Boolean @default(false)
+ version Int @default(1)
+ document Document @relation(fields:[orgId,storeId,documentId],references:[orgId,storeId,id],onDelete:Restrict)
+ payments ExpensePayment[]
+ @@unique([orgId,storeId,documentId])
+ @@map("expense_balances")
+}
+model ExpensePayment {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ documentId String @map("document_id") @db.Char(36)
+ accountId String @map("account_id") @db.Char(36)
+ amount Decimal @db.Decimal(18,2)
+ businessDate DateTime @map("business_date") @db.Date
+ note String @db.VarChar(500)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ balance ExpenseBalance @relation(fields:[orgId,storeId,documentId],references:[orgId,storeId,documentId],onDelete:Restrict)
+ account FundsAccount @relation(fields:[orgId,storeId,accountId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@unique([orgId,requestId])
+ @@map("expense_payments")
+ accountName String @default("") @map("account_name") @db.VarChar(60)
+ @@index([orgId,storeId,accountId,businessDate])
+}
+model PayrollCycle {
+ cancelled Boolean @default(false)
+ orgId String @map("org_id") @db.Char(36)
+ employeeId String @map("employee_id") @db.Char(36)
+ serviceMonth String @map("service_month") @db.Char(7)
+ storeId String @map("store_id") @db.Char(36)
+ documentId String @unique @map("document_id") @db.Char(36)
+ employee Employee @relation(fields:[orgId,employeeId],references:[orgId,id],onDelete:Restrict)
+ document Document @relation(fields:[orgId,storeId,documentId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@id([orgId,employeeId,serviceMonth])
+ @@map("payroll_cycles")
+}
+
+model AccountOpening {
+ accountId String @id @map("account_id") @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ amount Decimal @db.Decimal(18,2)
+ businessDate DateTime @map("business_date") @db.Date
+ reason String @db.VarChar(500)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ account FundsAccount @relation(fields:[orgId,storeId,accountId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@unique([orgId,requestId])
+ @@unique([orgId,storeId,accountId])
+ @@map("account_openings")
+}
+model MarketSettlement {
+ cancelled Boolean @default(false)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ businessDate DateTime @map("business_date") @db.Date
+ expected Decimal @db.Decimal(18,2)
+ expectedFee Decimal @map("expected_fee") @db.Decimal(18,2)
+ actualFee Decimal @map("actual_fee") @db.Decimal(18,2)
+ adjustment Decimal @db.Decimal(18,2)
+ finalExpected Decimal @map("final_expected") @db.Decimal(18,2)
+ received Decimal @default(0) @db.Decimal(18,2)
+ balance Decimal @db.Decimal(18,2)
+ snapshot Json
+ reason String @db.VarChar(500)
+ version Int @default(1)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ lines MarketSettlementLine[]
+ cash MarketCashAllocation[]
+ cost SettlementAdjustment?
+ @@unique([orgId,storeId,id])
+ @@unique([orgId,requestId])
+ @@index([orgId,storeId,businessDate,id])
+ @@map("market_settlements")
+}
+model MarketSettlementLine {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ settlementId String @map("settlement_id") @db.Char(36)
+ receivableId String @map("receivable_id") @db.Char(36)
+ sourceVersion Int @map("source_version")
+ gross Decimal @db.Decimal(18,2)
+ refunds Decimal @db.Decimal(18,2)
+ fee Decimal @db.Decimal(18,2)
+ expected Decimal @db.Decimal(18,2)
+ settlement MarketSettlement @relation(fields:[orgId,storeId,settlementId],references:[orgId,storeId,id],onDelete:Restrict)
+ receivable SalesReceivable @relation(fields:[orgId,storeId,receivableId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@unique([settlementId,receivableId])
+ @@index([orgId,storeId,receivableId])
+ @@map("market_settlement_lines")
+}
+model SettlementAdjustment {
+ settlementId String @id @map("settlement_id") @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ businessDate DateTime @map("business_date") @db.Date
+ amount Decimal @db.Decimal(18,2)
+ details Json
+ reason String @db.VarChar(500)
+ settlement MarketSettlement @relation(fields:[orgId,storeId,settlementId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@index([orgId,storeId,businessDate])
+ @@unique([orgId,storeId,settlementId])
+ @@map("settlement_adjustments")
+}
+model MarketCash {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ accountId String @map("account_id") @db.Char(36)
+ accountName String @map("account_name") @db.VarChar(60)
+ amount Decimal @db.Decimal(18,2)
+ businessDate DateTime @map("business_date") @db.Date
+ note String @db.VarChar(500)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ account FundsAccount @relation(fields:[orgId,storeId,accountId],references:[orgId,storeId,id],onDelete:Restrict)
+ allocations MarketCashAllocation[]
+ @@unique([orgId,storeId,id])
+ @@unique([orgId,requestId])
+ @@index([orgId,storeId,accountId,businessDate])
+ @@map("market_cash")
+}
+model MarketCashAllocation {
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ cashId String @map("cash_id") @db.Char(36)
+ settlementId String @map("settlement_id") @db.Char(36)
+ amount Decimal @db.Decimal(18,2)
+ cash MarketCash @relation(fields:[orgId,storeId,cashId],references:[orgId,storeId,id],onDelete:Restrict)
+ settlement MarketSettlement @relation(fields:[orgId,storeId,settlementId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@id([cashId,settlementId])
+ @@index([orgId,storeId,settlementId])
+ @@map("market_cash_allocations")
+}
+model SupplierRefund {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ payableId String @map("payable_id") @db.Char(36)
+ accountId String @map("account_id") @db.Char(36)
+ accountName String @map("account_name") @db.VarChar(60)
+ amount Decimal @db.Decimal(18,2)
+ businessDate DateTime @map("business_date") @db.Date
+ note String @db.VarChar(500)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ payable Payable @relation(fields:[orgId,storeId,payableId],references:[orgId,storeId,id],onDelete:Restrict)
+ account FundsAccount @relation(fields:[orgId,storeId,accountId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@unique([orgId,requestId])
+ @@index([orgId,storeId,accountId,businessDate])
+ @@map("supplier_refunds")
+}
+
+model ClosingPolicy {
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @id @map("store_id") @db.Char(36)
+ enabledFrom DateTime @map("enabled_from") @db.Date
+ weekdays Json
+ requireConsumption Boolean @map("require_consumption")
+ payrollRequired Boolean @map("payroll_required")
+ monthlyCategoryIds Json @map("monthly_category_ids")
+ version Int @default(1)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ @@unique([orgId,storeId])
+ @@map("closing_policies")
+}
+model ClosingDay {
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ businessDate DateTime @map("business_date") @db.Date
+ closed Boolean @default(false)
+ correctionOnly Boolean @default(false) @map("correction_only")
+ version Int @default(1)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ @@id([storeId,businessDate])
+ @@index([orgId,storeId,businessDate])
+ @@map("closing_days")
+}
+model ClosingRecord {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ grain String @db.VarChar(5)
+ periodKey String @map("period_key") @db.VarChar(10)
+ version Int
+ action String @db.VarChar(6)
+ reason String @db.VarChar(500)
+ snapshot Json
+ digest String @db.Char(64)
+ actorName String @map("actor_name") @db.VarChar(80)
+ createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ @@unique([storeId,grain,periodKey,version])
+ @@index([orgId,storeId,grain,periodKey])
+ @@map("closing_records")
+}
+model ClosingCommand {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ requestId String @map("request_id") @db.Char(36)
+ action String @db.VarChar(24)
+ requestDigest String @map("request_digest") @db.Char(64)
+ resultId String @map("result_id") @db.Char(36)
+ @@unique([orgId,requestId])
+ @@map("closing_commands")
+}
+model CorrectionCase {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ kind String @db.VarChar(24)
+ sourceId String @map("source_id") @db.Char(36)
+ sourceDocumentId String? @map("source_document_id") @db.Char(36)
+ status String @default("PENDING") @db.VarChar(10)
+ version Int @default(1)
+ businessDate DateTime @map("business_date") @db.Date
+ createdBy String @map("created_by") @db.Char(36)
+ reason String @db.VarChar(500)
+ decisionReason String @default("") @map("decision_reason") @db.VarChar(500)
+ input Json
+ preview Json
+ fingerprint String @db.Char(64)
+ replacementDocumentId String? @map("replacement_document_id") @db.Char(36)
+ reversalDocumentId String? @map("reversal_document_id") @db.Char(36)
+ effectKey String? @unique @map("effect_key") @db.VarChar(80)
+ createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+ store Store @relation(fields:[orgId,storeId],references:[orgId,id],onDelete:Restrict)
+ credits PayableCredit[]
+ entries CorrectionEntry[]
+ @@unique([orgId,storeId,id])
+ @@index([orgId,storeId,status,id])
+ @@map("correction_cases")
+}
+model CorrectionEntry {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ storeId String @map("store_id") @db.Char(36)
+ caseId String @map("case_id") @db.Char(36)
+ accountId String? @map("account_id") @db.Char(36)
+ accountName String @default("") @map("account_name") @db.VarChar(60)
+ businessDate DateTime @map("business_date") @db.Date
+ cashAmount Decimal @default(0) @map("cash_amount") @db.Decimal(18,2)
+ balanceAmount Decimal @default(0) @map("balance_amount") @db.Decimal(18,2)
+ costAmount Decimal @default(0) @map("cost_amount") @db.Decimal(18,2)
+ details Json
+ correction CorrectionCase @relation(fields:[orgId,storeId,caseId],references:[orgId,storeId,id],onDelete:Restrict)
+ account FundsAccount? @relation(fields:[orgId,storeId,accountId],references:[orgId,storeId,id],onDelete:Restrict)
+ @@index([orgId,storeId,businessDate])
+ @@index([orgId,storeId,accountId,businessDate])
+ @@map("correction_entries")
+}
+
+model ExportTask {
+ id String @id @db.Char(36)
+ orgId String @map("org_id") @db.Char(36)
+ creatorId String @map("creator_id") @db.Char(36)
+ creatorMembershipId String @map("creator_membership_id") @db.Char(36)
+ requestId String @map("request_id") @db.Char(36)
+ requestDigest String @map("request_digest") @db.Char(64)
+ format String @db.VarChar(4)
+ status String @default("PENDING") @db.VarChar(10)
+ criteria Json
+ requirements Json
+ snapshot Json?
+ snapshotDigest String @map("snapshot_digest") @db.Char(64)
+ objectKey String? @unique @map("object_key") @db.VarChar(80)
+ sha256 String? @db.Char(64)
+ bytes Int @default(0)
+ rowCount Int @default(0) @map("row_count")
+ error String @default("") @db.VarChar(200)
+ lastRetryId String? @map("last_retry_id") @db.Char(36)
+ createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+ completedAt DateTime? @map("completed_at") @db.DateTime(3)
+ expiresAt DateTime @map("expires_at") @db.DateTime(3)
+ organization Organization @relation(fields:[orgId],references:[id],onDelete:Restrict)
+ creator User @relation(fields:[creatorId],references:[id],onDelete:Restrict)
+ membership Membership @relation(fields:[orgId,creatorMembershipId],references:[orgId,id],onDelete:Restrict)
+ tickets ExportDownloadTicket[]
+ @@unique([orgId,requestId])
+ @@index([orgId,creatorId,id])
+ @@index([expiresAt,status])
+ @@map("export_tasks")
+}
+model ExportDownloadTicket {
+ id String @id @db.Char(36)
+ taskId String @map("task_id") @db.Char(36)
+ tokenDigest String @unique @map("token_digest") @db.Char(64)
+ expiresAt DateTime @map("expires_at") @db.DateTime(3)
+ createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+ task ExportTask @relation(fields:[taskId],references:[id],onDelete:Restrict)
+ @@index([expiresAt])
+ @@map("export_download_tickets")
+}

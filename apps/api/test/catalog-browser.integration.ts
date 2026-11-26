@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+async function capture(page:Page,name:string){await page.reload();await expect(page.locator('.access-page')).toBeVisible();await expect(page.getByText('正在读取，请稍候…',{exact:true})).toHaveCount(0);const viewport=page.viewportSize()!;const height=await page.locator('.access-page').last().evaluate(e=>Math.ceil(e.getBoundingClientRect().height)+24);await page.setViewportSize({width:viewport.width,height:Math.max(viewport.height,height)});await page.screenshot({path:'../../docs/architecture/validation/iter04/'+name+'.png',fullPage:true});await page.setViewportSize(viewport);}
+import { businessFixture } from './support/business-fixture.js';
+test('real UI and MySQL: configure a unit/material then preview and save a configurable fee rule', async t => {
+  const f = await businessFixture(t);
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+  const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true }); t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await context.addInitScript(({ tokens, userId, orgId, storeId }) => {
+    localStorage.setItem('store-ledger:auth:v1', JSON.stringify({ data: tokens }));
+    localStorage.setItem('store-ledger:selection:v1:' + userId, JSON.stringify({ data: { orgId, storeId } }));
+  }, { tokens: f.owner.tokens, userId: f.owner.context.user.id, orgId: f.org.orgId, storeId: f.org.storeId });
+  const page = await context.newPage(), origin = process.env.H5_PREVIEW_URL ?? 'http://127.0.0.1:5173';
+  await page.route('**/api/v1/**', async route => { const u = new URL(route.request().url()); const response = await route.fetch({ url: f.base + u.pathname + u.search }); await route.fulfill({ response }); });
+  await page.goto(`${origin}/#/pages/catalog-edit/index?orgId=${f.org.orgId}&kind=units`);
+  await page.getByLabel('名称（必填）').fill('千克'); await page.getByRole('button', { name: '保存资料', exact: true }).click(); await expect(page).toHaveURL(/&id=/);
+  const unit = await f.db.catalogUnit.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '千克' } });
+  await page.goto(`${origin}/#/pages/catalog-edit/index?orgId=${f.org.orgId}&kind=MATERIAL`);
+  await page.getByLabel('名称（必填）').fill('联调原料'); await page.getByRole('button', { name: /^基本单位/ }).click();
+  await page.getByRole('button', { name: '千克', exact: true }).click(); await page.getByRole('button', { name: '确定选择', exact: true }).click();
+  await page.getByRole('button', { name: '保存资料', exact: true }).click(); await expect(page).toHaveURL(/&id=/);
+  const material = await f.db.catalogItem.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '联调原料' } }); assert.equal(material.baseUnitId, unit.id);await capture(page,'material-editor-mobile');
+  await page.goto(`${origin}/#/pages/catalog-edit/index?orgId=${f.org.orgId}&kind=suppliers`);
+  await page.getByLabel('名称（必填）').fill('联调供应商'); await page.getByLabel('联系人（选填）').fill('测试联系人');
+  await page.getByRole('button', { name: '保存资料', exact: true }).click(); await expect(page).toHaveURL(/&id=/);
+  assert.equal((await f.db.supplier.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '联调供应商' } })).contactName, '测试联系人');
+  await page.goto(`${origin}/#/pages/catalog-edit/index?orgId=${f.org.orgId}&kind=categories`);
+  await page.getByLabel('名称（必填）').fill('联调杂费'); await page.getByRole('button', { name: '保存资料', exact: true }).click(); await expect(page).toHaveURL(/&id=/);
+  assert.equal((await f.db.expenseCategory.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '联调杂费' } })).parentId, null);
+  await page.goto(`${origin}/#/pages/catalog-edit/index?orgId=${f.org.orgId}&kind=fields`);
+  await page.getByLabel('名称（必填）').fill('联调包装状态'); await page.getByRole('button', { name: /^填写类型/ }).click();
+  await page.getByRole('button', { name: '单选', exact: true }).click(); await page.getByRole('button', { name: '确定选择', exact: true }).click();
+  await page.getByLabel('选项，用逗号隔开').fill('完好，需检查'); await page.getByRole('checkbox', { name: '这一项必须填', exact: true }).check();
+  await page.getByRole('button', { name: '保存资料', exact: true }).click(); await expect(page).toHaveURL(/&id=/);
+  const field = await f.db.fieldDefinition.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '联调包装状态' } }); assert.equal(field.required, true); assert.deepEqual(field.choices, ['完好', '需检查']);await expect(page).toHaveURL(new RegExp('&id='+field.id));await capture(page,'custom-field-mobile');
+  await page.goto(`${origin}/#/pages/fee-rules/index?orgId=${f.org.orgId}`);
+  await page.getByRole('button', { name: '新增生效规则', exact: true }).click();
+  await page.getByLabel('适用渠道').fill('联调超市'); await page.getByLabel('扣几个点（%）').fill('6'); await page.getByLabel('从哪天开始？').fill('2030-01-01');
+  await page.getByLabel('退款前销售额（元）').fill('1000'); await page.getByLabel('退款金额（元）').fill('100');
+  await page.getByRole('button', { name: '查看试算结果', exact: true }).click(); await expect(page.getByText('应扣：54.00元', { exact: true })).toBeVisible();
+  await expect(page.getByText('应结算：846.00元', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '保存新规则', exact: true }).click(); await expect(page.getByRole('button', { name: '新增生效规则', exact: true })).toBeVisible();
+  const rule = await f.db.feeRule.findFirstOrThrow({ where: { orgId: f.org.orgId, storeId: f.org.storeId, channel: '联调超市' } }); assert.equal(rule.rate.toFixed(8), '0.06000000');await capture(page,'fee-rules-mobile');
+});

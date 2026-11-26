@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-10",
+  "passed": true,
+  "independentChecks": 147,
+  "baseAndClientChecks": 16,
+  "mysqlAndRealBrowserChecks": 108,
+  "newFinanceDatabaseCases": 14,
+  "newFinanceBrowserCases": 6,
+  "h5RegressionChecks": 23,
+  "workspaceCheck": "passed",
+  "typecheckApiWeappH5Build": "passed",
+  "nativeComponentsVerified": 7,
+  "databaseMigrationsApplied": 8,
+  "newFinanceTables": 7,
+  "modelCount": 52,
+  "populated7To8UpgradeProbe": "passed separately; not added to 147 test count",
+  "backup": {
+    "path": ".cache/backups/before-iter10-20261124.sql",
+    "bytes": 73511,
+    "mode": "0600",
+    "sha256": "f911cc1db34529a9459208c856f08b3d2b49134b1aca3dbbd8ec807ba35cd2a4"
+  },
+  "noProductionBusinessSeed": true,
+  "screenshots": 9,
+  "designDetectorFindings": 0,
+  "samples": {
+    "market": {
+      "gross": "1000.00",
+      "refunds": "100.00",
+      "net": "900.00",
+      "configuredPercentage": "6",
+      "expectedFee": "54.00",
+      "actualFee": "55.00",
+      "feeDifference": "1.00",
+      "finalExpected": "845.00",
+      "received": "500.00",
+      "outstanding": "345.00"
+    },
+    "supplierRefund": {
+      "expected": "100.00",
+      "received": "70.00",
+      "outstanding": "30.00"
+    },
+    "account": {
+      "opening": "100.00",
+      "actualInflow": "500.00",
+      "recordedBalance": "600.00"
+    }
+  },
+  "limitations": [
+    "real WeChat/legal texts and phone validation pending",
+    "private static preview is compiled H5 and real screenshots; no reachable production backend",
+    "recorded account balance is not a real-time bank balance; no unknown-source advances, bank sync or real transfer",
+    "current control balances are not historical closing snapshots; closing/corrections in ITER-11 and reports in ITER-12",
+    "ITER-09 first release deferred, not DONE"
+  ]
+}

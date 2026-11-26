@@ -1,0 +1,237 @@
+{
+  "observedOn": "2026-11-23",
+  "status": "Historical package publication observations; NutUI recommendation superseded by user shadcn/ui choice. No dependencies installed.",
+  "packages": [
+    {
+      "package": "@nutui/nutui-react-taro",
+      "latest": "4.0.0",
+      "distTags": {
+        "alpha": "2.0.0-alpha.18",
+        "latest-2": "2.7.14",
+        "patch": "3.0.11-patch.0",
+        "cpp3.0.18": "3.0.18-cpp",
+        "beta": "4.0.0-beta.14",
+        "latest": "4.0.0"
+      },
+      "published": "2026-11-20T12:26:41.064Z",
+      "peerDependencies": {
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0"
+      },
+      "dependencies": {
+        "classnames": "^2.5.1",
+        "@swc/helpers": "^0.5.23",
+        "lottie-react": "^2.4.2",
+        "@babel/runtime": "^7.29.7",
+        "async-validator": "^4.2.5",
+        "react-fast-compare": "^3.2.2",
+        "@nutui/icons-react-taro": "4.1.0",
+        "@nutui/lottie-miniprogram": "^1.0.2"
+      },
+      "deprecated": null,
+      "repository": {
+        "url": "git+https://github.com/jdf2e/nutui-react.git",
+        "type": "git"
+      },
+      "license": "MIT",
+      "engines": null
+    },
+    {
+      "package": "@nutui/nutui-react",
+      "latest": "4.0.0",
+      "distTags": {
+        "alpha": "2.0.0-alpha.18",
+        "latest-2": "2.7.14",
+        "patch": "3.0.11-patch.0",
+        "latest": "4.0.0",
+        "beta": "3.1.1-beta.3"
+      },
+      "published": "2026-11-20T12:25:09.654Z",
+      "peerDependencies": {
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0"
+      },
+      "dependencies": {
+        "classnames": "^2.5.1",
+        "@swc/helpers": "^0.5.23",
+        "lottie-react": "^2.4.2",
+        "@babel/runtime": "^7.29.7",
+        "async-validator": "^4.2.5",
+        "@react-spring/web": "~9.6.1",
+        "@nutui/icons-react": "4.1.0",
+        "@use-gesture/react": "10.2.20",
+        "react-fast-compare": "^3.2.2",
+        "react-transition-group": "^4.4.5"
+      },
+      "deprecated": null,
+      "repository": {
+        "url": "git+https://github.com/jdf2e/nutui-react.git",
+        "type": "git"
+      },
+      "license": "MIT",
+      "engines": null
+    },
+    {
+      "package": "@tarojs/taro",
+      "latest": "4.3.3",
+      "distTags": {
+        "experimental": "0.0.0-experimental.2",
+        "1.x": "1.3.46",
+        "3.0": "3.0.29",
+        "2.x": "2.2.22",
+        "nightly": "3.6.24-nightly.10",
+        "next": "4.0.2",
+        "canary": "4.0.7-canary.6",
+        "test": "4.0.9-alpha.8",
+        "v3-beta": "3.6.40-beta.1",
+        "v3-latest": "3.6.40",
+        "beta": "4.3.3-beta.1",
+        "alpha": "4.3.4-alpha.1",
+        "latest": "4.3.3"
+      },
+      "published": "2026-11-13T11:21:50.501Z",
+      "peerDependencies": {
+        "vue": "^3",
+        "rollup": "^3",
+        "postcss": "^8",
+        "webpack": "^5",
+        "@types/react": "^18",
+        "webpack-chain": "^6",
+        "@tarojs/helper": "4.3.3",
+        "@tarojs/shared": "4.3.3",
+        "@tarojs/components": "4.3.3",
+        "webpack-dev-server": "^4",
+        "html-webpack-plugin": "^5"
+      },
+      "dependencies": {
+        "@tarojs/api": "4.3.3",
+        "@tarojs/runtime": "4.3.3",
+        "@types/postcss-url": "^10.0.4"
+      },
+      "deprecated": null,
+      "repository": {
+        "url": "git+https://github.com/NervJS/taro.git",
+        "type": "git"
+      },
+      "license": "MIT",
+      "engines": {
+        "node": ">= 18"
+      }
+    },
+    {
+      "package": "react",
+      "latest": "19.3.1",
+      "distTags": {
+        "beta": "19.0.0-beta-26f2496093-20240514",
+        "rc": "19.0.0-rc.1",
+        "next": "19.3.0-canary-d5736f09-20260507",
+        "latest": "19.3.1",
+        "backport": "19.1.10",
+        "experimental": "0.0.0-experimental-e04279e7-20261119",
+        "canary": "19.3.0-canary-e04279e7-20261119"
+      },
+      "published": "2026-10-14T16:47:15.290Z",
+      "peerDependencies": null,
+      "dependencies": null,
+      "deprecated": null,
+      "repository": {
+        "url": "git+https://github.com/react/react.git",
+        "type": "git",
+        "directory": "packages/react"
+      },
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    {
+      "package": "taro-ui",
+      "latest": "3.4.2",
+      "distTags": {
+        "beta": "3.2.0-beta.2",
+        "latest": "3.4.2"
+      },
+      "published": "2026-09-25T09:56:21.683Z",
+      "peerDependencies": {
+        "react": ">=16.13.0",
+        "react-dom": ">=16.13.0",
+        "@tarojs/taro": ">=3",
+        "react-native": ">=0.62.0",
+        "@tarojs/react": ">=3",
+        "@tarojs/taro-rn": ">=3",
+        "@tarojs/components": ">=3",
+        "react-native-modal": ">=13.0.0",
+        "@tarojs/plugin-platform-h5": ">=3",
+        "@tarojs/plugin-platform-jd": ">=3",
+        "@tarojs/plugin-platform-qq": ">=3",
+        "@tarojs/plugin-platform-tt": ">=3",
+        "@tarojs/plugin-platform-swan": ">=3",
+        "@tarojs/plugin-platform-weapp": ">=3",
+        "@tarojs/plugin-platform-alipay": ">=3"
+      },
+      "dependencies": {
+        "dayjs": "^1.7.7",
+        "lodash": "^4.17.10",
+        "classnames": "^2.2.6",
+        "prop-types": "^15.7.2"
+      },
+      "deprecated": null,
+      "repository": {
+        "url": "git+https://github.com/jd-opensource/taro-ui.git",
+        "type": "git"
+      },
+      "license": "MIT",
+      "engines": null
+    },
+    {
+      "package": "antd-mobile",
+      "latest": "5.43.0",
+      "distTags": {
+        "latest": "5.43.0",
+        "dev": "5.42.4-alpha.0"
+      },
+      "published": "2026-09-14T09:02:40.702Z",
+      "peerDependencies": {
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+        "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+      },
+      "dependencies": {
+        "dayjs": "^1.11.7",
+        "tslib": "^2.5.0",
+        "ahooks": "^3.7.6",
+        "runes2": "^1.1.2",
+        "rc-util": "^5.44.4",
+        "react-is": "^18.2.0",
+        "deepmerge": "^4.3.1",
+        "classnames": "^2.3.2",
+        "nano-memoize": "^3.0.16",
+        "rc-segmented": "~2.4.1",
+        "rc-field-form": "^1.34.2",
+        "@floating-ui/dom": "^1.4.2",
+        "@react-spring/web": "~9.6.1",
+        "antd-mobile-icons": "^0.3.0",
+        "staged-components": "^1.1.3",
+        "@use-gesture/react": "10.3.0",
+        "react-fast-compare": "^3.2.2",
+        "antd-mobile-v5-count": "^1.0.1",
+        "use-sync-external-store": "^1.2.0",
+        "@rc-component/mini-decimal": "^1.1.0"
+      },
+      "deprecated": null,
+      "repository": {
+        "url": "git+https://github.com/ant-design/ant-design-mobile.git",
+        "type": "git",
+        "branch": "master",
+        "platform": "github"
+      },
+      "license": "MIT",
+      "engines": null
+    },
+    {
+      "package": "@tdesign/taro-react",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "nutuiLast3xStable": {
+    "version": "3.0.20",
+    "published": "2026-05-20T15:29:41.389Z"
+  }
+}

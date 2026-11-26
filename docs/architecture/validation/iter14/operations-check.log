@@ -1,0 +1,94 @@
+$ node scripts/test-auth-database.mjs --release --release-only
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/theme build: Done
+packages/contracts build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 1.06s
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter14_test_4b3e442fa742" at "127.0.0.1:3306"
+
+Migration 202611230001_auth_init marked as applied.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter14_test_4b3e442fa742" at "127.0.0.1:3306"
+
+11 migrations found in prisma/migrations
+
+Applying migration `202611230002_access_stores`
+Applying migration `202611230003_catalog_rules`
+Applying migration `202611240001_documents_workflow`
+Applying migration `202611240002_inventory_payables`
+Applying migration `202611240003_sales_receivables`
+Applying migration `202611240004_expenses_payroll`
+Applying migration `202611240005_finance_settlements`
+Applying migration `202611240006_closing_corrections`
+Applying migration `202611240007_report_indexes`
+Applying migration `202611240008_exports_trace`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230002_access_stores/
+    └─ migration.sql
+  └─ 202611230003_catalog_rules/
+    └─ migration.sql
+  └─ 202611240001_documents_workflow/
+    └─ migration.sql
+  └─ 202611240002_inventory_payables/
+    └─ migration.sql
+  └─ 202611240003_sales_receivables/
+    └─ migration.sql
+  └─ 202611240004_expenses_payroll/
+    └─ migration.sql
+  └─ 202611240005_finance_settlements/
+    └─ migration.sql
+  └─ 202611240006_closing_corrections/
+    └─ migration.sql
+  └─ 202611240007_report_indexes/
+    └─ migration.sql
+  └─ 202611240008_exports_trace/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Populated ITER-01 to ITER-02 migration preserves rows and backfills OWNER/STAFF/calendar correctly.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ encrypted consistent backup restores exact ledger, receipts and exports to a NEW database; bad hash/key/nonempty targets fail before writes (10137.296391ms)
+✔ real production nonroot readonly API and TLS edge: migrations, authenticated ledger, storage persistence, failed candidate, maintenance and rollback (200950.315029ms)
+✔ parallel report snapshots remain consistent during new postings and still fence permission revocation (776.053623ms)
+✖ actual deployment command installs an isolated full Compose stack only after a genuine empty-database backup (151802.032584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 365472.836722
+
+✖ failing tests:
+
+test at test/release.integration.ts:1:20678
+✖ actual deployment command installs an isolated full Compose stack only after a genuine empty-database backup (151802.032584ms)
+  Error: Operator command failed: python3; diagnostic: {"status": "failed", "message": "候选应用未就绪，已尝试恢复上一镜像；检查健康与账目，不能回滚数据库"}
+  
+      at command (/workspace/demo/apps/api/test/release.integration.ts:17:332)
+      at TestContext.<anonymous> (/workspace/demo/apps/api/test/release.integration.ts:69:52)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+Auth verification command failed
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。
+[ELIFECYCLE] Command failed with exit code 1.

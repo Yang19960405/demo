@@ -1,0 +1,15 @@
+.access-page {
+  &__top { display: flex; align-items: center; gap: var(--space-medium); }
+  &__back { min-height: var(--touch-target); min-width: var(--touch-target); padding: var(--space-small); margin: 0; background: var(--color-page); color: var(--color-text); font-size: var(--font-body); }
+  &__group { display: flex; flex-direction: column; gap: var(--space-medium); }
+  &__card { width: 100%; margin: 0; padding: var(--space-large); min-height: var(--touch-target); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-page); color: var(--color-text); text-align: left; display: flex; flex-direction: column; gap: var(--space-small); font-size: var(--font-body); line-height: var(--line-height); &::after { border: 0; } }
+  &__card--selected { background: var(--color-purchase); border-color: var(--color-action); }
+  &__row { display: flex; flex-wrap: wrap; gap: var(--space-medium); }
+  &__choice { flex: 1; min-height: var(--button-height); margin: 0; padding: var(--space-small) var(--space-regular); border: 1px solid var(--color-border); border-radius: var(--radius-input); font-size: var(--font-body); color: var(--color-text); background: var(--color-page); &::after { border: 0; } &.access-page__card--selected { background: var(--color-purchase); border-color: var(--color-action); } }
+  &__grant { padding: var(--space-regular); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+  &__grant-options { display: flex; flex-direction: column; gap: var(--space-small); padding-top: var(--space-small); border-top: 1px solid var(--color-border); }
+  &__feedback { padding: var(--space-regular); border: 1px solid var(--color-border); border-radius: var(--radius-input); }
+  &__success { display: block; padding: var(--space-regular); background: var(--color-purchase); border-radius: var(--radius-input); }
+  &__code { font-size: var(--font-hero); font-weight: 600; letter-spacing: 0.06em; overflow-wrap: anywhere; }
+  &__footer { display: flex; flex-direction: column; gap: var(--space-medium); }
+}

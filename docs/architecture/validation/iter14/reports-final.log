@@ -1,0 +1,92 @@
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/theme build: Done
+packages/contracts build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 742ms
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter12_test_d342407e297f" at "127.0.0.1:3306"
+
+Migration 202611230001_auth_init marked as applied.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter12_test_d342407e297f" at "127.0.0.1:3306"
+
+11 migrations found in prisma/migrations
+
+Applying migration `202611230002_access_stores`
+Applying migration `202611230003_catalog_rules`
+Applying migration `202611240001_documents_workflow`
+Applying migration `202611240002_inventory_payables`
+Applying migration `202611240003_sales_receivables`
+Applying migration `202611240004_expenses_payroll`
+Applying migration `202611240005_finance_settlements`
+Applying migration `202611240006_closing_corrections`
+Applying migration `202611240007_report_indexes`
+Applying migration `202611240008_exports_trace`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230002_access_stores/
+    └─ migration.sql
+  └─ 202611230003_catalog_rules/
+    └─ migration.sql
+  └─ 202611240001_documents_workflow/
+    └─ migration.sql
+  └─ 202611240002_inventory_payables/
+    └─ migration.sql
+  └─ 202611240003_sales_receivables/
+    └─ migration.sql
+  └─ 202611240004_expenses_payroll/
+    └─ migration.sql
+  └─ 202611240005_finance_settlements/
+    └─ migration.sql
+  └─ 202611240006_closing_corrections/
+    └─ migration.sql
+  └─ 202611240007_report_indexes/
+    └─ migration.sql
+  └─ 202611240008_exports_trace/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Populated ITER-01 to ITER-02 migration preserves rows and backfills OWNER/STAFF/calendar correctly.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ reference ledger: 620 gross profit, 386 operating profit, 846 settlement and 280 cutoff inventory without purchase/payment double cost (5563.740732ms)
+✔ missing sales remains unknown and explicit zero is a known zero; no-data expenses and quantity flags remain distinct (405.578928ms)
+✔ monthly expense daily tail cents match whole-month and subrange, not document posting day (519.082957ms)
+✔ as-of stock excludes later moves and is never summed over daily balances (571.258293ms)
+✔ detail product quantities can be unknown, summary revenue and unassigned refunds stay separate; historical names survive edits (1109.688743ms)
+✔ authorized stores aggregate and compare exactly; explicit unauthorized or foreign stores fail rather than silently disappear (454.259348ms)
+✔ wage aggregate is allowed while individual names, IDs, notes and cash-derived totals cannot leak through drilldown (479.035461ms)
+✔ stable report token fences stale or revoked drilldown and cursor pages have no duplicate or missing facts (7677.613642ms)
+✔ settlement fee delta and correction are recognized once, actual receipt never repeats operating income (1149.061436ms)
+✔ estimate to actual and later document correction keep exact net cost in categories, metrics and drilldown (1165.054066ms)
+✔ reversals are signed facts and reopening never marks an old close as currently verified (506.31307ms)
+✔ invalid ranges, future dates and duplicate store selectors are rejected without creating any period or report facts (457.782908ms)
+✔ only valid monthly closing certifies derived daily-cost reports; controlled reopen invalidates current certification while preserving version links (2562.743593ms)
+✔ single-store wage detail grant cannot expose a shared payroll source requiring other-store authorization (476.56744ms)
+✔ all-store and receiving-store shared costs sum exactly while source-only details stay protected (368.577315ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26211.961071
+ITER12 isolated MySQL integration passed.
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。

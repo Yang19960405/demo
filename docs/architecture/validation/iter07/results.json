@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-07",
+  "passed": true,
+  "independentChecks": 110,
+  "baseAndClientChecks": 16,
+  "mysqlAndRealBrowserChecks": 71,
+  "newSalesDatabaseCases": 9,
+  "newSalesBrowserCases": 5,
+  "h5RegressionChecks": 23,
+  "finalTargetedRepeatBrowserCases": 5,
+  "repeatCasesAddedToTotal": false,
+  "workspaceCheck": "passed",
+  "finalMiniappTypecheckWeappAndH5Build": "passed",
+  "nativeComponentsVerified": 7,
+  "databaseMigrationsApplied": 6,
+  "newSalesTables": 4,
+  "modelCount": 38,
+  "noProductionBusinessSeed": true,
+  "salesSample": {
+    "gross": "1000.00",
+    "refunds": "100.00",
+    "net": "900.00",
+    "fee": "54.00",
+    "expected": "846.00",
+    "percentage": "6 (configured example)"
+  },
+  "crossPeriodSample": {
+    "originalClosedReceivable": "940.00",
+    "currentPeriodFeeChange": "-6.00",
+    "currentPeriodExpectedChange": "-94.00"
+  },
+  "limitations": [
+    "real WeChat credentials/legal texts and mobile validation pending",
+    "private static preview is compiled H5 and real screenshots; no reachable production backend",
+    "actual receipts/reconciliation/settlement differences in ITER-10; controlled reversal in ITER-11",
+    "no stock deduction from sales; no real payment/refund initiation"
+  ]
+}

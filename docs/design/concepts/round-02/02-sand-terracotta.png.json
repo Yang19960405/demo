@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "direction": "暖砂陶橙",
+  "status": "candidate-not-approved",
+  "generatedOn": "2026-11-22",
+  "surface": "WeChat mini program daily overview",
+  "sourceFile": "exec-2c03d7b4-defa-4d33-8866-4aab1c86e51f.png",
+  "targetLogicalViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sampleData": true,
+  "toolsUsed": [
+    "UI UX Pro Max design guidance",
+    "Impeccable Operate principles",
+    "Image Gen"
+  ],
+  "limitations": "Concept image only; not implemented or tested on a device."
+}

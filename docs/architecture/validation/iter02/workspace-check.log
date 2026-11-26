@@ -1,0 +1,603 @@
+$ pnpm typecheck && pnpm test && pnpm build
+$ pnpm build:packages && pnpm -r typecheck
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+Scope: 5 of 6 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/design-tokens typecheck$ tsc -p tsconfig.json --noEmit
+packages/design-tokens typecheck: Done
+packages/theme typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json
+packages/theme typecheck: Done
+apps/miniapp typecheck$ pnpm theme:generate && tsc -p tsconfig.json --noEmit
+apps/miniapp typecheck: $ node scripts/generate-theme.mjs
+apps/api typecheck: Loaded Prisma config from prisma.config.ts.
+apps/api typecheck: Prisma schema loaded from ../../database/schema/schema.prisma.
+apps/api typecheck: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 304ms
+apps/miniapp typecheck: Done
+apps/api typecheck: Done
+$ pnpm build:packages && pnpm --filter @store-ledger/api test && node --test tests/foundation/*.test.mjs && pnpm test:client
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/theme build: Done
+packages/contracts build: Done
+$ pnpm build && node --import tsx --test test/*.test.ts
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 143ms
+
+✔ configuration fails closed without exposing credentials (1.158573ms)
+✔ HTTP envelopes, dependency failure, malformed JSON, request IDs and shutdown (218.741839ms)
+✔ official WeChat gateway limits origin, time, redirects and returned identity (24.485224ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 817.386225
+✔ platform theme converts logical dimensions once and maps native navigation (45.456239ms)
+✔ workspace boundaries remain platform independent (2.740606ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.796509
+$ tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --skipLibCheck --outDir .cache/client-tests apps/miniapp/src/services/session-client.ts apps/miniapp/src/services/workspace-storage.ts && node --test tests/frontend/*.test.mjs
+✔ parallel expired requests share one refresh; late 401 uses the already rotated token (1.383969ms)
+✔ old refresh completion cannot replace or erase a new account session (1.506551ms)
+✔ old account response is discarded after an account change (0.375779ms)
+✔ revoked credentials clear locally; transient refresh failure preserves retryability (0.362749ms)
+✔ failed logout retains proof for retry and successful logout clears it (0.32971ms)
+✔ pending old-account logout cannot erase a new account login (0.205786ms)
+✔ drafts isolate user, organization, store and scene, including delimiter-like IDs (2.136658ms)
+✔ switching stores never copies a draft and selection stays account-scoped (0.347206ms)
+✔ old/malformed local drafts expire and clearing one draft preserves other stores (0.312795ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.060071
+$ pnpm build:packages && pnpm --filter @store-ledger/api build && pnpm --filter @store-ledger/miniapp build && pnpm --filter @store-ledger/miniapp build:h5
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 171ms
+
+$ pnpm theme:generate && taro build --type weapp
+$ node scripts/generate-theme.mjs
+👽 Taro v4.3.3
+
+Tips:
+1. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。
+
+
+
+● Webpack █████████████████████████  (0%)  
+ 
+
+
+● Webpack █████████████████████████ setup (8%)  
+ compilation
+
+
+● Webpack █████████████████████████ building (10%) 0/26 entries 26/26 dependen
+cies 0/26 modules 1 active 
+ babel-loader › src/app.config.ts
+
+
+● Webpack █████████████████████████ building (10%) 0/26 entries 26/26 dependen
+cies 0/26 modules 3 active 
+ babel-loader › src/pages/login/index.config.ts
+
+
+● Webpack █████████████████████████ building (10%) 0/26 entries 26/27 dependen
+cies 0/26 modules 26 active 
+ ...7f2acdf28e155970aa19/node_modules/@tarojs/webpack5-runner/dist/template/co
+mp.js
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 130/175 depen
+dencies 11/55 modules 28 active 
+ babel-loader › src/styles/theme/navigation.ts
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 168/203 depen
+dencies 14/63 modules 47 active 
+ ...postcss-loader › resolve-url-loader › sass-loader › src/features/auth/auth
+.scss
+
+
+● Webpack █████████████████████████ building (33%)  
+ ...3_cssnano_85f439c4a832af84e9fe1e35fc386af0/node_modules/sass-loader/dist/c
+js.js
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 191/224 depen
+dencies 14/73 modules 50 active 
+ ...babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/defineProper
+ty.js
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 209/230 depen
+dencies 14/76 modules 60 active 
+ babel-loader › src/services/health.ts
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 221/287 depen
+dencies 25/77 modules 52 active 
+ javascript/esm|/workspace/demo/packages/contracts/dist/index.js
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 244/301 depen
+dencies 25/90 modules 64 active 
+ ...css-loader › resolve-url-loader › sass-loader › src/features/stores/stores
+.scss
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 253/315 depen
+dencies 34/96 modules 57 active 
+ ...de_modules/.pnpm/@tarojs+runtime@4.3.3/node_modules/@tarojs/runtime/dist/e
+nv.js
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 294/317 depen
+dencies 35/128 modules 93 active 
+ ...m/@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/toPrimiti
+ve.js
+
+
+● Webpack █████████████████████████ building (33%) 11/26 entries 318/332 depen
+dencies 38/135 modules 95 active 
+ javascript/esm|/workspace/demo/packages/contracts/dist/auth.js
+
+
+● Webpack █████████████████████████ building (35%) 12/26 entries 495/562 depen
+dencies 59/159 modules 98 active 
+ ...react-reconciler@0.29.0_react@18.3.1/node_modules/react-reconciler/constan
+ts.js
+
+
+● Webpack █████████████████████████ building (35%) 12/26 entries 584/604 depen
+dencies 79/172 modules 92 active 
+ ...les/.pnpm/@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/g
+et.js
+
+
+● Webpack █████████████████████████ building (35%) 12/26 entries 615/616 depen
+dencies 85/188 modules 95 active 
+ ...dules/.pnpm/@tarojs+shared@4.3.3/node_modules/@tarojs/shared/dist/componen
+ts.js
+
+
+● Webpack █████████████████████████ building (35%) 12/26 entries 637/649 depen
+dencies 100/188 modules 88 active 
+ ...ules/.pnpm/@tarojs+shared@4.3.3/node_modules/@tarojs/shared/dist/native-ap
+is.js
+
+
+● Webpack █████████████████████████ building (39%) 14/26 entries 666/668 depen
+dencies 143/207 modules 63 active 
+ ...|/workspace/demo/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/ind
+ex.js
+
+
+● Webpack █████████████████████████ building (39%) 14/26 entries 721/787 depen
+dencies 150/227 modules 66 active 
+ ...m|/workspace/demo/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/co
+re.js
+
+
+● Webpack █████████████████████████ building (39%) 14/26 entries 882/884 depen
+dencies 225/289 modules 64 active 
+ ...sm|/workspace/demo/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/a
+pi.js
+
+
+● Webpack █████████████████████████ building (39%) 14/26 entries 896/896 depen
+dencies 254/292 modules 37 active 
+ ...3564a172f06e1ac23e255b8766/node_modules/css-loader/dist/runtime/noSourceMa
+ps.js
+
+
+● Webpack █████████████████████████ sealing (71%) dependencies optimization 
+ FlagDependencyUsagePlugin
+
+
+● Webpack █████████████████████████ sealing (78%)  
+ chunk modules optimization
+
+
+● Webpack █████████████████████████ sealing (88%)  
+ runtime requirements
+
+
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ CssMinimizerPlugin
+
+
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ RealContentHashPlugin
+
+
+✔ Webpack
+  Compiled successfully in 5.27s
+
+$ pnpm theme:generate && taro build --type h5
+$ node scripts/generate-theme.mjs
+👽 Taro v4.3.3
+
+Tips:
+1. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。
+
+
+
+
+● Webpack █████████████████████████  (0%)  
+ 
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 1/1 dependencie
+s 0/1 modules 1 active 
+ babel-loader › src/app.config.ts
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%)  
+ ...core@1._0b79749687b74026e07267904bf87379/node_modules/babel-loader/lib/ind
+ex.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 2/24 dependenci
+es 0/2 modules 2 active 
+ babel-loader › src/app.tsx
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 16/26 dependenc
+ies 0/16 modules 16 active 
+ ...b8b2a6fa79169cedabc/node_modules/@tarojs/plugin-framework-react/dist/runti
+me.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 63/143 dependen
+cies 0/25 modules 18 active 
+ ..._modules/.pnpm/@tarojs+runtime@4.3.3/node_modules/@tarojs/runtime/dist/ind
+ex.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 88/165 dependen
+cies 1/34 modules 25 active 
+ ...3.3_96d6e92ede0465a74a617d0c480107ef_/node_modules/@tarojs/router/dist/ind
+ex.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 105/169 depende
+ncies 2/41 modules 38 active 
+ .../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.production.m
+in.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 116/169 depende
+ncies 2/47 modules 40 active 
+ ...s/.pnpm/react@18.3.1/node_modules/react/cjs/react-jsx-runtime.production.m
+in.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 193/279 depende
+ncies 8/67 modules 39 active 
+ ...132ffb5f54efdaf6a37/node_modules/style-loader/dist/runtime/styleTagTransfo
+rm.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 255/283 depende
+ncies 11/106 modules 94 active 
+ ...3564a172f06e1ac23e255b8766/node_modules/css-loader/dist/runtime/noSourceMa
+ps.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 278/303 depende
+ncies 16/126 modules 97 active 
+ ...e92ede0465a74a617d0c480107ef_/node_modules/@tarojs/router/dist/navigationB
+ar.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 494/544 depende
+ncies 47/149 modules 80 active 
+ ...-loader › resolve-url-loader › sass-loader › src/styles/theme/generated.h5
+.scss
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 521/550 depende
+ncies 47/165 modules 118 active 
+ ...me@7.29.15/node_modules/@babel/runtime/helpers/esm/createForOfIteratorHelp
+er.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 524/550 depende
+ncies 47/166 modules 119 active 
+ .../@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/superPropG
+et.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 530/606 depende
+ncies 53/167 modules 114 active 
+ .../@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/superPropS
+et.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 613/644 depende
+ncies 75/182 modules 105 active 
+ ...emo/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseIsMat
+ch.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 626/678 depende
+ncies 79/186 modules 106 active 
+ ...WNpcmNsZQR3YXJuC2luZm8tY2lyY2xlBmNhbmNlbAZzZWFyY2gFY2xlYXIEYmFjawZkZWxldGU
+AAAAA
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 667/686 depende
+ncies 84/201 modules 108 active 
+ ../../node_modules/.pnpm/history@5.3.0/node_modules/history/index.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (10%) 0/1 entries 690/871 depende
+ncies 89/215 modules 112 active 
+ ...de_modules/.pnpm/@tarojs+shared@4.3.3/node_modules/@tarojs/shared/dist/uti
+ls.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 873/893 depende
+ncies 127/352 modules 145 active 
+ ...6cadd5701deb4b9/node_modules/@tarojs/taro-h5/dist/api/media/video-processi
+ng.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 954/991 depende
+ncies 139/386 modules 136 active 
+ ...9f4e076cadd5701deb4b9/node_modules/@tarojs/taro-h5/dist/api/network/downlo
+ad.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1285/1327 depen
+dencies 151/501 modules 185 active 
+ ...2c4a29fb9f4e076cadd5701deb4b9/node_modules/@tarojs/taro-h5/dist/api/ui/fon
+ts.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1300/1394 depen
+dencies 153/504 modules 243 active 
+ ...af45038/node_modules/@tarojs/components/dist/components/taro-aweme-data-co
+re.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1516/1590 depen
+dencies 179/553 modules 218 active 
+ ...fcb12b3daf45038/node_modules/@tarojs/components/dist/components/taro-ad-co
+re.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1540/1590 depen
+dencies 179/559 modules 260 active 
+ ...f45038/node_modules/@tarojs/components/dist/components/taro-match-media-co
+re.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1781/1861 depen
+dencies 179/564 modules 263 active 
+ ...f45038/node_modules/@tarojs/components/dist/components/taro-native-slot-co
+re.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1926/1949 depen
+dencies 179/568 modules 291 active 
+ ...b12b3daf45038/node_modules/@tarojs/components/dist/components/taro-slot-co
+re.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 1945/1949 depen
+dencies 179/568 modules 348 active 
+ ...odules/@tarojs/components-react/dist/components/scroll-view/style/index.sc
+ss.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (11%) 0/1 entries 2000/2030 depen
+dencies 179/570 modules 366 active 
+ ...emo/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isTypedArr
+ay.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (12%) 0/1 entries 2269/2295 depen
+dencies 219/603 modules 370 active 
+ ...e/demo/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_arrayM
+ap.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (12%) 0/1 entries 2282/2309 depen
+dencies 222/612 modules 382 active 
+ ...orkspace/demo/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ind
+ex.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (13%) 0/1 entries 2506/2550 depen
+dencies 288/738 modules 371 active 
+ ...mo/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseIsNati
+ve.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (13%) 0/1 entries 2623/2649 depen
+dencies 327/773 modules 411 active 
+ ...orkspace/demo/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versio
+ns.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (14%) 0/1 entries 2689/2691 depen
+dencies 375/786 modules 411 active 
+ ...Mlj4GBgAYow/P/PAJJhLM6sSoWKfWCAAwDAjgbRAAB42mNgYGBkAIIbCZo5IPrmUn0hGA0AO8E
+FTQAA
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (16%) 0/1 entries 2728/2754 depen
+dencies 550/788 modules 237 active 
+ .../node_modules/.pnpm/swiper@11.1.15/node_modules/swiper/swiper-bundle.css|0
+|||}}
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (17%) 0/1 entries 2796/2800 depen
+dencies 653/798 modules 145 active 
+ ../../node_modules/.pnpm/ics@3.12.1/node_modules/ics/dist/pipeline/build.js
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ building (18%) 0/1 entries 2821/2838 depen
+dencies 765/814 modules 49 active 
+ ...s
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ sealing (70%) finish module graph 
+ InnerGraphPlugin
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ sealing (75%) chunk optimization 
+ RemoveEmptyChunksPlugin
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ sealing (88%)  
+ runtime requirements
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ CssMinimizerPlugin
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ HtmlWebpackPlugin
+
+- 即将开始启动编译，请稍等~
+
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ RealContentHashPlugin
+
+- 即将开始启动编译，请稍等~
+
+✔ Webpack
+  Compiled successfully in 12.43s
+
+- 即将开始启动编译，请稍等~
+⚠️ Warnings: 
+
+EntrypointsOverSizeLimitWarning: entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  app (295 KiB)
+      js/27.js
+      css/app.css
+      js/app.js
+
+⚠️  编译警告. 11/23/2026, 9:35:53 PM
+
+EntrypointsOverSizeLimitWarning: entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  app (295 KiB)
+      js/27.js
+      css/app.css
+      js/app.js
+
+assets by path css/*.css 45.4 KiB
+  asset css/195.css 4.87 KiB [emitted] [minimized]
+  asset css/330.css 4.87 KiB [emitted] [minimized]
+  asset css/420.css 4.87 KiB [emitted] [minimized]
+  + 9 assets
+assets by path chunk/*.js 1.73 MiB
+  asset chunk/932.js 184 KiB [emitted] [minimized]
+  asset chunk/420.js 184 KiB [emitted] [minimized]
+  asset chunk/645.js 183 KiB [emitted] [minimized]
+  asset chunk/195.js 182 KiB [emitted] [minimized]
+  + 7 assets
+assets by path js/*.js 293 KiB
+  asset js/app.js 188 KiB [emitted] [minimized] (name: app) 1 related asset
+  asset js/27.js 105 KiB [emitted] [minimized] (id hint: taro)
+asset index.html 362 bytes [emitted]
+Entrypoint app [big] 295 KiB = js/27.js 105 KiB css/app.css 1.47 KiB js/app.js 188 KiB
+
+WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  app (295 KiB)
+      js/27.js
+      css/app.css
+      js/app.js
+
+
+webpack 5.91.0 compiled with 1 warning in 12434 ms
+

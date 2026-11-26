@@ -1,3 +1,63 @@
 .idea
 
 *.iml
+
+# Monorepo dependencies and generated output
+node_modules/
+.pnpm-store/
+dist/
+dist-h5/
+build/
+coverage/
+test-results/
+playwright-report/
+.turbo/
+.cache/
+.swc/
+*.tsbuildinfo
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.*.example
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+
+# Generated platform theme, Prisma client and local WeChat settings
+apps/miniapp/src/styles/theme/generated.scss
+apps/miniapp/src/styles/theme/generated.h5.scss
+apps/miniapp/src/styles/theme/navigation.ts
+apps/miniapp/config/theme.generated.json
+apps/api/src/generated/
+project.private.config.json
+
+# Sanitized architecture validation evidence is part of the handoff.
+!docs/architecture/validation/foundation/*.log
+!docs/architecture/validation/h5/*.log
+!docs/architecture/validation/iter01/*.log
+!docs/architecture/validation/iter02/*.log
+!docs/architecture/validation/iter03/*.log
+
+apps/miniapp/src/assets/*.generated.svg
+
+!docs/architecture/validation/iter04/*.log
+!docs/architecture/validation/iter05/*.log
+!docs/architecture/validation/iter06/*.log
+
+# Operator artifacts never enter source or frontend bundles
+__pycache__/
+*.py[cod]
+*.slbackup
+
+!docs/architecture/validation/iter14/*.log
+
+# Ignore new local IDE state; already tracked legacy files stay in history.
+.metadata/

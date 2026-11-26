@@ -1,0 +1,87 @@
+$ node scripts/test-auth-database.mjs --catalog --browser
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 308ms
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter04_test_ce34a08eee85" at "127.0.0.1:3306"
+
+Migration 202611230001_auth_init marked as applied.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter04_test_ce34a08eee85" at "127.0.0.1:3306"
+
+3 migrations found in prisma/migrations
+
+Applying migration `202611230002_access_stores`
+Applying migration `202611230003_catalog_rules`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230002_access_stores/
+    └─ migration.sql
+  └─ 202611230003_catalog_rules/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Populated ITER-01 to ITER-02 migration preserves rows and backfills OWNER/STAFF/calendar correctly.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ real Taro UI → NestJS → isolated MySQL: create store, invite shareholder, join and revoke (6675.62228ms)
+✔ organization/store scope: anonymous, forged organization and unassigned store fail closed (1085.212256ms)
+✔ fixed roles enforce read-only shareholders and reject management by manager/staff (924.367382ms)
+✔ cross-organization member/store IDs and injected fields cannot expand permissions (516.806215ms)
+✔ permissions are per-store: payroll and exports require independent explicit grants and field whitelist (353.390785ms)
+✔ member changes take effect with existing tokens and optimistic version rejects stale updates (375.582565ms)
+✔ membership suspension blocks old tokens and cannot be bypassed by joining again (306.191339ms)
+✔ owner/self protection prevents loss of the only administrator (184.583955ms)
+✔ disabled stores keep authorized history read-only and reject pending invite redemption (266.602351ms)
+✔ store creation is idempotent, grants only creator, and paginates without duplicates (403.512962ms)
+✔ calendar changes are future-effective and historical rule resolution is stable (157.632941ms)
+✔ invitation retries never persist/reveal the raw code again; revoke blocks redemption (390.444202ms)
+✔ invitation issuer invalidation prevents grants from being consumed later (231.662907ms)
+✔ revocation waits for an in-flight protected transaction, then fences later writes (587.516394ms)
+✔ first-login concurrency produces one case-sensitive identity and only token digests at rest (792.493562ms)
+✔ consent, schema, code replay and unauthenticated requests fail closed (133.499998ms)
+✔ one invitation admits one concurrent user; retry is idempotent and grants only assigned stores (416.750832ms)
+✔ invalid, expired and revoked invitations do not create membership or consume an invitation (192.931565ms)
+✔ a member cannot promote their role by redeeming another invitation (237.867695ms)
+✔ refresh rotates credentials; replay revokes the family and the revocation survives the error (195.242071ms)
+✔ concurrent reuse of one refresh credential cannot mint two active sessions (251.644236ms)
+✔ logout revokes current credentials, including expired access; account disabling blocks access (275.749264ms)
+✔ membership suspension removes organization/store context immediately (196.634026ms)
+✔ login throttling returns Retry-After without exchanging rejected input (68.122906ms)
+✔ real UI and MySQL: configure a unit/material then preview and save a configurable fee rule (5219.755183ms)
+✔ catalog mutations require current configured store permission; supplier contacts are filtered for shareholders (810.995264ms)
+✔ unit creation is idempotent; duplicate names, different request payloads and stale versions fail atomically (289.62146ms)
+✔ material and product remain separate; conversion and immutable base units preserve historical snapshots (510.778303ms)
+✔ invalid zero factors, cross-org units and missing base factor cannot create partial items (154.534693ms)
+✔ categories enforce two levels and reject cycles or disabling a parent with active children (176.449534ms)
+✔ custom field changes preserve prior type/options and never accept scripts as a field type (188.605715ms)
+✔ fee preview uses exact decimals, supports configurable bases and rounds once per supplied settlement period (164.16182ms)
+✔ concurrent overlapping fee rules serialize; channels remain independent and replacement preserves prior rate (205.382541ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9897.323107
+ITER04 isolated MySQL integration passed.
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。

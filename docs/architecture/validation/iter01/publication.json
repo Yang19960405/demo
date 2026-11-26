@@ -1,0 +1,11 @@
+{
+  "project_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3",
+  "commit_sha": "c6d728fe06cb6c1a077fe98481286a3de710f65c",
+  "deployment_id": "appgdep_6b040801ffcc81919d366684cd1a6a08",
+  "version_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3~appgver_45b7641b0df08191b692253deb27e54f",
+  "status": "succeeded",
+  "url": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site",
+  "audience": "owner-only",
+  "backendConnected": false,
+  "entryRoute": "/#/pages/login/index"
+}

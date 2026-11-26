@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-23",
+  "scope": "Taro H5 development preview of ITER-00 foundation",
+  "status": {
+    "workspaceCheck": "passed",
+    "browserTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "frozenInstall": "passed",
+    "externalPreview": "not configured; browser panel request queued",
+    "wechatDevices": "not executed",
+    "businessFeatures": "not implemented"
+  },
+  "markdownLinksChecked": 1842,
+  "missingLinks": [],
+  "sourceSha256": {
+    "package.json": "13a211460421605afa861f42048a17235d979621edba7a65415abce265ba678f",
+    "pnpm-lock.yaml": "9bebb186044498c3cb74475b893e2380ffdb14447818908b1280559d17653b45",
+    "apps/miniapp/package.json": "0c66c80a808f2c0822c048cf012a902902c5b7ff2060230c558bde85eedaf183",
+    "apps/miniapp/config/index.js": "b3be107d5458b22325012b20cac7f39a66981d29feaed5a4b0fd38c1d9099f2a",
+    "apps/miniapp/scripts/generate-theme.mjs": "8a43f8d6193ba90be956fd27ec3c33dd4ae866ffb9c5df93514acec39c123835",
+    "apps/miniapp/src/styles/theme/index.ts": "e5c0a9f0dc86e0cc15c45abd571be9670d8e69644c2ca45371e7e7ba84c3745c",
+    "apps/miniapp/src/app.tsx": "e92af4341f6b82386c619fb67923b5bde48940fcf842996a116f03ea5e7637fe",
+    "apps/miniapp/src/app.scss": "0bd050e377579ae27d4de02e15b6e2ae4b55a93a428891177cacd98558f47c6f",
+    "apps/miniapp/src/services/health.ts": "54e110203041999f44e2dd4adfd749ce34bb36ce4b61ce040261e6c8d398c1ea",
+    "apps/miniapp/src/index.html": "39e270854a954d8ba5e915a3e2dcae9bf6cf3a79c6d029817b0580c6b9a8edb4",
+    "apps/miniapp/src/components/platform-button/index.tsx": "d87ad67fb8ac8add428c0795739fd3f368d20d0f5c35935e143c0bb9db098636",
+    "apps/miniapp/src/components/platform-button/index.h5.tsx": "b538849c0666846e2a6da85d6eca899a46fc034cce1ff2ea2955edbfc014ad71",
+    "apps/miniapp/src/components/platform-button/types.ts": "42ba7c833b3c1d3da0c371fe755d42d4421647da4e00e2812a4948e0472b3603",
+    "apps/miniapp/src/components/platform-button/index.h5.scss": "a609ad0a14e2bf418d3ca31aa8a852c1e2f55a27ff594aa7e3fa565b4b6edf33",
+    "apps/miniapp/src/pages/foundation/index.tsx": "0e3df54f8ec289b176431fc00c75aab092d4ced6deea522106d87703e9fd924e",
+    "apps/miniapp/src/pages/foundation/index.scss": "676a1ad0ddfedd3f80b1997576fb81730fc2f4ed6c783fb674bc515fc260c8da",
+    "playwright.config.ts": "6c7456a3cdcf3595315bb2c8c7ebbb29c2b2726e9f5fabeb3f7bf8708520c94c",
+    "tests/e2e/h5-preview.spec.ts": "f325813d9d8d0218c7839e6e0f31d4cdaf55ad39b6da63752429dba725c41a9b",
+    "tests/foundation/theme.test.mjs": "e418aa176502086b1b4159c0bf3e29ce7cdbd4d7b7e02b78b105823d8d56b974"
+  },
+  "hostedPreview": {
+    "status": "succeeded",
+    "url": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site",
+    "audience": "owner-only",
+    "backendConnected": false,
+    "project_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3",
+    "deployment_id": "appgdep_6b03e9786f988191bcd8aa4072111817"
+  }
+}

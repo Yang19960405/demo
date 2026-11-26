@@ -1,0 +1,4 @@
+import type { PageResult, ReceivableRecord, SalesContext, SalesPostingRecord } from '@store-ledger/contracts';
+import { authorizedRequest } from './api';
+const path = (org: string, store: string) => `/orgs/${encodeURIComponent(org)}/stores/${encodeURIComponent(store)}/sales`;
+export const salesApi = { context: (org: string, store: string, date: string) => authorizedRequest<SalesContext>(path(org, store) + '/context?businessDate=' + encodeURIComponent(date), 'GET'), receivables: (org: string, store: string, cursor?: string) => authorizedRequest<PageResult<ReceivableRecord>>(path(org, store) + '/receivables' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''), 'GET'), posting: (org: string, store: string, id: string) => authorizedRequest<SalesPostingRecord>(path(org, store) + '/documents/' + id + '/posting', 'GET') };

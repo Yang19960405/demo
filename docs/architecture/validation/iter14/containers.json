@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "images": {
+    "api": "sha256:92af3c037c1339110794c720a610125f6cb7d7bf4e523ddd4477950cb5274d59",
+    "migrate": "sha256:36048870f5d9d9e590bade0954fb8f6837e05752465c0ce17acf970874fa4bc7",
+    "web": "sha256:222767456a25a32872a8cfe5b04e9963cc68e54274e1bf13fed735739811a422"
+  },
+  "nonrootUid": 1000,
+  "readOnly": true,
+  "tls": "self-signed rehearsal CA explicitly trusted; no insecure skip",
+  "financialReferenceProfit": "386.00",
+  "checks": [
+    "migration image uses all 11 migrations",
+    "migration SQL failure nonzero and stops rollout",
+    "production config rejects incomplete candidate",
+    "authenticated API and HTTPS H5 share origin",
+    "private paths blocked",
+    "private volume survives restart",
+    "real database outage and unwritable storage fail readiness, liveness survives",
+    "maintenance returns retryable 503",
+    "previous immutable image restores service with facts intact",
+    "query/token/password excluded from access logs"
+  ],
+  "productionPublished": false
+}

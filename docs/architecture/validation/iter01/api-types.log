@@ -1,0 +1,7 @@
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 220ms
+

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-24",
+  "source": "current uncommitted workspace",
+  "unitAndClient": 16,
+  "mysqlAndRealBrowser": 49,
+  "h5Regression": 23,
+  "totalIndependent": 88,
+  "additionalScreenshotCapture": {
+    "passed": 4,
+    "includedInTotal": false
+  },
+  "typecheck": "passed",
+  "apiBuild": "passed",
+  "wechatBuild": "passed",
+  "h5Build": "passed",
+  "nativeVantDependencies": "7 verified",
+  "databaseModels": 34,
+  "developmentMigrations": [
+    "202611240001_documents_workflow",
+    "202611240002_inventory_payables"
+  ],
+  "developmentBackup": "ignored local file, mode 0600; excluded from delivery",
+  "unverified": [
+    "real WeChat exchange",
+    "iPhone/Android WeChat device behavior",
+    "production deployment/load/restore"
+  ]
+}

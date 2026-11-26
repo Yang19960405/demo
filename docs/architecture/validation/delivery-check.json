@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "repositoryMarkdownLinksChecked": 1804,
+  "requiredArchitectureDeliverables": 11,
+  "requirementsCovered": "R01-R11",
+  "taskBoardCompletedRounds": 1,
+  "taskBoardTotalRounds": 15,
+  "nextRound": "ITER-01",
+  "probePassedChecks": 23,
+  "probeBlockedChecks": 1,
+  "businessSourceFiles": [],
+  "liveProbeContainers": []
+}

@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/prisma/prisma-engines",
+  "commit": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
+  "rust": "1.97.1",
+  "prisma": "7.10.1",
+  "build": "cargo build --locked -p schema-engine-cli --bin schema-engine",
+  "engineVersion": "schema-engine-cli d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
+  "binarySha256": "a636b11fb466b487b238e374e3aae07357113dd98839d3f9072b0d47b41f4369",
+  "cargoLockSha256": "4555c789e868eb837d69c1ef2ed228b3e310051178d86274e67477cc095ca724",
+  "officialBinaryDownload": "still blocked by network policy; no integrity bypass",
+  "generatedClientQuery": "actual MySQL SELECT 1 passed before formal schema",
+  "migration": "formal deploy/status and isolated integration passed"
+}

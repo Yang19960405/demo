@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "check": "mysql-http-integration",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "check": "database-command",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "check": "prisma-cli",
+      "status": "blocked",
+      "exitCode": 1,
+      "reason": "Official schema-engine download returned HTTP 403; no integrity bypass."
+    },
+    {
+      "check": "compiled-main-and-shutdown",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "appid": "wx7ea90fa74b4b01c8",
+  "routes": [
+    "pages/login/index",
+    "pages/account/index",
+    "pages/help/index",
+    "pages/stores/index",
+    "pages/store-home/index",
+    "pages/store-manage/index",
+    "pages/store-edit/index",
+    "pages/members/index",
+    "pages/member-edit/index",
+    "pages/invitation/index",
+    "pages/foundation/index"
+  ],
+  "bytes": 491056,
+  "files": 51,
+  "archiveSha256": "7c976b812cbe1202a78e670024a2edf5d2215626214f638f9d55cd696392853a",
+  "uploadedToWechat": false,
+  "realDeviceVerified": false
+}

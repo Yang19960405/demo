@@ -1,0 +1,9156 @@
+{
+  "version": "1.0-draft",
+  "createdOn": "2026-11-22",
+  "styleSource": "../concepts/round-05-multicolor/02-pastel-frosted.png",
+  "approvedDirection": "第二张浅彩磨砂；最新修订：无蓝色、苹果黑普通字体",
+  "logicalWidth": 390,
+  "baseHeight": 844,
+  "screens": [
+    {
+      "id": "A01",
+      "title": "登录与加入门店",
+      "module": "账户",
+      "sections": [
+        {
+          "type": "welcome",
+          "title": "每一笔，都记清楚",
+          "sub": "买货、卖货、花销，放心记在一起"
+        },
+        {
+          "type": "notice",
+          "text": "仅受邀成员可以查看门店账目。",
+          "tone": "neutral"
+        },
+        {
+          "type": "notice",
+          "text": "已有账号直接微信登录；首次加入时填写邀请码。",
+          "tone": "neutral"
+        },
+        {
+          "type": "field",
+          "label": "邀请码",
+          "value": "例如 628104",
+          "kind": "number",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "check",
+          "label": "我已阅读并同意用户协议与隐私说明",
+          "checked": false
+        },
+        {
+          "type": "notice",
+          "text": "微信身份用于识别你，不会读取聊天内容。",
+          "tone": "neutral"
+        },
+        {
+          "type": "notice",
+          "text": "勾选协议后，就可以微信登录。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "微信登录并加入",
+      "secondary": "",
+      "nav": "",
+      "role": "所有受邀成员",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "登录成功": "A02",
+        "协议": "A04"
+      },
+      "rule": "未勾选协议不能提交；未受邀不开放经营数据；授权失败保留邀请码。 老成员免填邀请码；首次加入需有效邀请码。",
+      "context": "邀请加入 · 示例",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/A01.svg",
+      "png": "png/A01.png",
+      "layoutBlocks": [
+        {
+          "type": "welcome",
+          "top": 110,
+          "bottom": 304
+        },
+        {
+          "type": "notice",
+          "top": 304,
+          "bottom": 367
+        },
+        {
+          "type": "notice",
+          "top": 367,
+          "bottom": 451
+        },
+        {
+          "type": "field",
+          "top": 451,
+          "bottom": 550
+        },
+        {
+          "type": "check",
+          "top": 550,
+          "bottom": 598
+        },
+        {
+          "type": "notice",
+          "top": 598,
+          "bottom": 661
+        },
+        {
+          "type": "notice",
+          "top": 661,
+          "bottom": 724
+        }
+      ],
+      "ctaDisabled": true
+    },
+    {
+      "id": "A02",
+      "title": "选择门店",
+      "module": "账户",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "只显示你有权限的店。",
+          "tone": "neutral"
+        },
+        {
+          "type": "action",
+          "title": "中山路店",
+          "sub": "店长 · 可以记账和核对",
+          "icon": "store",
+          "tone": "purchase"
+        },
+        {
+          "type": "action",
+          "title": "万达店",
+          "sub": "股东 · 只读查看",
+          "icon": "store",
+          "tone": "sales"
+        },
+        {
+          "type": "action",
+          "title": "城南店",
+          "sub": "财务 · 可以复核和结账",
+          "icon": "store",
+          "tone": "expense"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "所有受邀成员",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "中山路店": "B02",
+        "万达店": "B03",
+        "城南店": "H01"
+      },
+      "rule": "切店清楚显示新门店；不沿用其他门店未保存金额。",
+      "context": "3 家授权门店",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/A02.svg",
+      "png": "png/A02.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "action",
+          "top": 173,
+          "bottom": 287
+        },
+        {
+          "type": "action",
+          "top": 287,
+          "bottom": 401
+        },
+        {
+          "type": "action",
+          "top": 401,
+          "bottom": 515
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "我的",
+      "module": "账户",
+      "sections": [
+        {
+          "type": "profile",
+          "name": "陈店长",
+          "sub": "中山路店 · 店长"
+        },
+        {
+          "type": "rows",
+          "title": "常用功能",
+          "items": [
+            [
+              "切换门店",
+              "目前：中山路店",
+              "A02"
+            ],
+            [
+              "没填完的记录",
+              "2 笔草稿",
+              "J04"
+            ],
+            [
+              "导出记录",
+              "查看文件与进度",
+              "J03"
+            ],
+            [
+              "管理设置",
+              "仅管理员可见",
+              "I01"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "帮助与账户",
+          "items": [
+            [
+              "使用帮助",
+              "怎样录入和改错",
+              "A04"
+            ],
+            [
+              "退出登录",
+              "手机草稿按账号隔离",
+              "A01"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "我的",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "管理": "I01",
+        "草稿": "J04"
+      },
+      "rule": "按身份隐藏管理入口；工资明细权限另行验证。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/A03.svg",
+      "png": "png/A03.png",
+      "layoutBlocks": [
+        {
+          "type": "profile",
+          "top": 110,
+          "bottom": 226
+        },
+        {
+          "type": "rows",
+          "top": 226,
+          "bottom": 552
+        },
+        {
+          "type": "rows",
+          "top": 552,
+          "bottom": 742
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "帮助与隐私",
+      "module": "账户",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "怎么用",
+          "items": [
+            [
+              "买货怎么记",
+              "选货品，再填数量和价格",
+              "C02"
+            ],
+            [
+              "记错了怎么办",
+              "未提交可修改；已入账走更正",
+              "H05"
+            ],
+            [
+              "没网络怎么办",
+              "保留草稿，恢复后再上传",
+              "S04"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "账目与票据按门店权限保护；不会因为分享链接而扩大查看权限。",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "协议文件",
+          "items": [
+            [
+              "用户协议",
+              "完整条款由运营方提供",
+              ""
+            ],
+            [
+              "隐私说明",
+              "说明收集内容、用途与删除途径",
+              ""
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "全部成员",
+      "requirements": [
+        "R09"
+      ],
+      "links": {},
+      "rule": "协议正文需运营方提供，本稿不编造法律条款。",
+      "context": "操作帮助",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/A04.svg",
+      "png": "png/A04.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 368
+        },
+        {
+          "type": "notice",
+          "top": 368,
+          "bottom": 452
+        },
+        {
+          "type": "rows",
+          "top": 452,
+          "bottom": 642
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "经营概览",
+      "module": "经营概览",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "今天",
+            "本月"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "hero",
+          "label": "今日净营业额",
+          "value": "¥28,640.00",
+          "sub": "经营利润 ¥6,875.00 · 暂估",
+          "tone": "sales"
+        },
+        {
+          "type": "notice",
+          "text": "工资、水电还未核定，利润为暂估。",
+          "tone": "warning"
+        },
+        {
+          "type": "metrics",
+          "items": [
+            [
+              "原料消耗",
+              "12,800.00",
+              "purchase"
+            ],
+            [
+              "超市扣点",
+              "1,718.40",
+              "neutral"
+            ],
+            [
+              "经营费用",
+              "7,246.60",
+              "expense"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "门店经营",
+          "items": [
+            [
+              "中山路店",
+              "净营业额 12,800.00",
+              "利润 3,200.00"
+            ],
+            [
+              "万达店",
+              "净营业额 9,460.00",
+              "利润 2,275.00"
+            ],
+            [
+              "城南店",
+              "净营业额 6,380.00",
+              "利润 1,400.00"
+            ]
+          ]
+        }
+      ],
+      "cta": "记一笔",
+      "secondary": "查看待核对 3 笔",
+      "nav": "概览",
+      "role": "老板 / 管理员",
+      "requirements": [
+        "R01",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "记一笔": "C01",
+        "门店": "B02",
+        "利润": "K02"
+      },
+      "rule": "点击金额继承门店、日期、状态下钻；缺项不能当零；所有金额为示例。",
+      "context": "全部门店（3家） · 今天",
+      "width": 390,
+      "height": 940,
+      "svg": "svg/B01.svg",
+      "png": "png/B01.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "notice",
+          "top": 308,
+          "bottom": 371
+        },
+        {
+          "type": "metrics",
+          "top": 371,
+          "bottom": 471
+        },
+        {
+          "type": "rows",
+          "top": 471,
+          "bottom": 729
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "本店概览",
+      "module": "经营概览",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "今天",
+            "本月"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "hero",
+          "label": "净营业额",
+          "value": "¥12,800.00",
+          "sub": "经营利润 ¥3,200.00 · 暂估",
+          "tone": "sales"
+        },
+        {
+          "type": "rows",
+          "title": "今天的账",
+          "items": [
+            [
+              "买货",
+              "3 笔 · 其中 1 笔待核对",
+              "¥2,300.00"
+            ],
+            [
+              "卖货",
+              "今日明细已填",
+              "¥12,800.00"
+            ],
+            [
+              "其他花销",
+              "工资分摊及杂费",
+              "¥1,120.00"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "还要处理",
+          "items": [
+            [
+              "核对今天的账",
+              "3 笔等待检查",
+              "H01"
+            ],
+            [
+              "完成日结",
+              "有缺项，暂未日结",
+              "H03"
+            ]
+          ]
+        }
+      ],
+      "cta": "记一笔",
+      "secondary": "",
+      "nav": "概览",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "记一笔": "C01",
+        "明细": "K03",
+        "日结": "H03"
+      },
+      "rule": "门店卡片金额是不同业务指标，不作为本页利润直接相减的全量公式。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 936,
+      "svg": "svg/B02.svg",
+      "png": "png/B02.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "rows",
+          "top": 308,
+          "bottom": 566
+        },
+        {
+          "type": "rows",
+          "top": 566,
+          "bottom": 756
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "股东看账",
+      "module": "经营概览",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "当前只显示你有权限的两家门店。",
+          "tone": "neutral"
+        },
+        {
+          "type": "tabs",
+          "items": [
+            "今天",
+            "本月"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "hero",
+          "label": "净营业额",
+          "value": "¥22,260.00",
+          "sub": "经营利润 ¥5,475.00 · 暂估",
+          "tone": "sales"
+        },
+        {
+          "type": "rows",
+          "title": "授权门店",
+          "items": [
+            [
+              "中山路店",
+              "净营业额 12,800.00",
+              "利润 3,200.00"
+            ],
+            [
+              "万达店",
+              "净营业额 9,460.00",
+              "利润 2,275.00"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "查看账目",
+          "items": [
+            [
+              "利润构成",
+              "逐项看成本和费用",
+              "K02"
+            ],
+            [
+              "单据与票据",
+              "只读查看授权记录",
+              "K03"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "可以查看工资总费用；个人工资需单独授权。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "概览",
+      "role": "股东",
+      "requirements": [
+        "R01",
+        "R06",
+        "R09"
+      ],
+      "links": {
+        "利润构成": "K02",
+        "单据": "K03"
+      },
+      "rule": "无记账、审核、改账入口；服务端对明细、附件、导出执行同一权限。",
+      "context": "中山路店 + 万达店 · 今天",
+      "width": 390,
+      "height": 908,
+      "svg": "svg/B03.svg",
+      "png": "png/B03.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "tabs",
+          "top": 173,
+          "bottom": 233
+        },
+        {
+          "type": "hero",
+          "top": 233,
+          "bottom": 371
+        },
+        {
+          "type": "rows",
+          "top": 371,
+          "bottom": 561
+        },
+        {
+          "type": "rows",
+          "top": 561,
+          "bottom": 751
+        },
+        {
+          "type": "notice",
+          "top": 751,
+          "bottom": 814
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "记一笔",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "heading",
+          "text": "今天要记什么？"
+        },
+        {
+          "type": "action",
+          "title": "买货记一笔",
+          "sub": "买了哪些货，花了多少钱",
+          "tone": "purchase",
+          "icon": "cart"
+        },
+        {
+          "type": "action",
+          "title": "卖货记一笔",
+          "sub": "今天卖了多少",
+          "tone": "sales",
+          "icon": "store"
+        },
+        {
+          "type": "action",
+          "title": "其他花销",
+          "sub": "水电、工资、杂费",
+          "tone": "expense",
+          "icon": "receipt"
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "有一笔没填完",
+              "继续填写",
+              "J04"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "记账",
+      "role": "有录入权限的成员",
+      "requirements": [
+        "R02",
+        "R03",
+        "R07"
+      ],
+      "links": {
+        "买货": "C02",
+        "卖货": "C05",
+        "花销": "C08",
+        "草稿": "J04"
+      },
+      "rule": "整张卡片可点；标签、金额保持苹果黑，只有图标与浅卡面分色。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/C01.svg",
+      "png": "png/C01.png",
+      "layoutBlocks": [
+        {
+          "type": "heading",
+          "top": 110,
+          "bottom": 146
+        },
+        {
+          "type": "action",
+          "top": 146,
+          "bottom": 260
+        },
+        {
+          "type": "action",
+          "top": 260,
+          "bottom": 374
+        },
+        {
+          "type": "action",
+          "top": 374,
+          "bottom": 488
+        },
+        {
+          "type": "rows",
+          "top": 488,
+          "bottom": 574
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "买货记一笔",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "steps",
+          "items": [
+            "选类型",
+            "填内容",
+            "核对"
+          ],
+          "active": 1
+        },
+        {
+          "type": "choice",
+          "label": "常买的货",
+          "items": [
+            "鸡腿",
+            "鸭翅",
+            "新增货品"
+          ],
+          "selected": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "goods",
+          "name": "鸡腿",
+          "quantity": "10",
+          "unit": "斤",
+          "price": "12.00",
+          "amount": "120.00"
+        },
+        {
+          "type": "goods",
+          "name": "鸭翅",
+          "quantity": "5",
+          "unit": "斤",
+          "price": "18.00",
+          "amount": "90.00"
+        },
+        {
+          "type": "choice",
+          "label": "付钱了吗？",
+          "items": [
+            "已经付了",
+            "还没付"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "付款方式",
+          "value": "现金",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "拍票据、写备注",
+              "选填",
+              "J01"
+            ]
+          ]
+        }
+      ],
+      "cta": "下一步，核对一下",
+      "secondary": "这次共花 ¥210.00",
+      "nav": "",
+      "role": "记账 / 采购 / 店长",
+      "requirements": [
+        "R02",
+        "R04"
+      ],
+      "links": {
+        "下一步": "C03",
+        "新增货品": "I06",
+        "选货": "U03",
+        "还没付": "S14"
+      },
+      "rule": "本图已付是用户选择的示例，不是默认值；数量、单位、价格必填，键盘见S08；记录实际收到的货。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 1040,
+      "svg": "svg/C02.svg",
+      "png": "png/C02.png",
+      "layoutBlocks": [
+        {
+          "type": "steps",
+          "top": 110,
+          "bottom": 152
+        },
+        {
+          "type": "choice",
+          "top": 152,
+          "bottom": 245
+        },
+        {
+          "type": "goods",
+          "top": 245,
+          "bottom": 435
+        },
+        {
+          "type": "goods",
+          "top": 435,
+          "bottom": 625
+        },
+        {
+          "type": "choice",
+          "top": 625,
+          "bottom": 718
+        },
+        {
+          "type": "field",
+          "top": 718,
+          "bottom": 817
+        },
+        {
+          "type": "rows",
+          "top": 817,
+          "bottom": 903
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "核对一下",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "steps",
+          "items": [
+            "选类型",
+            "填内容",
+            "核对"
+          ],
+          "active": 2
+        },
+        {
+          "type": "hero",
+          "label": "买货合计",
+          "value": "¥210.00",
+          "sub": "看看有没有记错",
+          "tone": "purchase"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "门店",
+              "中山路店"
+            ],
+            [
+              "日期",
+              "11月22日 今天"
+            ],
+            [
+              "鸡腿 · 10斤 × 12元/斤",
+              "120.00"
+            ],
+            [
+              "鸭翅 · 5斤 × 18元/斤",
+              "90.00"
+            ],
+            [
+              "付款情况",
+              "已经付了 · 现金"
+            ],
+            [
+              "票据",
+              "还没拍，可稍后补"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "记下后，交给店长核对。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确认，记下这笔",
+      "secondary": "返回修改",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "links": {
+        "确认": "C04",
+        "返回修改": "C02"
+      },
+      "rule": "按钮只记录并提交，不实际支付；等待服务端确认后才能显示成功。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/C03.svg",
+      "png": "png/C03.png",
+      "layoutBlocks": [
+        {
+          "type": "steps",
+          "top": 110,
+          "bottom": 152
+        },
+        {
+          "type": "hero",
+          "top": 152,
+          "bottom": 290
+        },
+        {
+          "type": "summary",
+          "top": 290,
+          "bottom": 596
+        },
+        {
+          "type": "notice",
+          "top": 596,
+          "bottom": 659
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "这笔已记下",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "result",
+          "title": "买货已记下",
+          "sub": "¥210.00 · 等店长核对",
+          "tone": "purchase"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "记录编号",
+              "CG-20261122-003"
+            ],
+            [
+              "门店",
+              "中山路店"
+            ],
+            [
+              "货品",
+              "鸡腿、鸭翅"
+            ],
+            [
+              "状态",
+              "待核对"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "这笔已上传，核对通过后正式入账。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "再记一笔",
+      "secondary": "查看这笔记录",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "links": {
+        "再记": "C01",
+        "查看": "D02"
+      },
+      "rule": "只有收到服务端保存成功才出现；重试使用原幂等键；库存过账状态以实际后端规则为准。 其他单据类型复用此结果组件时，以来源单据替换名称、金额、状态与编号，不显示买货样例。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/C04.svg",
+      "png": "png/C04.png",
+      "layoutBlocks": [
+        {
+          "type": "result",
+          "top": 110,
+          "bottom": 343
+        },
+        {
+          "type": "summary",
+          "top": 343,
+          "bottom": 553
+        },
+        {
+          "type": "notice",
+          "top": 553,
+          "bottom": 616
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "卖货记一笔",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "按商品记",
+            "只记总额"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "choice",
+          "label": "常卖商品",
+          "items": [
+            "卤鸭翅",
+            "卤鸡腿",
+            "新增商品"
+          ],
+          "selected": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "goods",
+          "name": "卤鸭翅",
+          "quantity": "10",
+          "unit": "个",
+          "price": "8.00",
+          "amount": "80.00",
+          "tone": "sales"
+        },
+        {
+          "type": "goods",
+          "name": "卤鸡腿",
+          "quantity": "5",
+          "unit": "份",
+          "price": "12.00",
+          "amount": "60.00",
+          "tone": "sales"
+        },
+        {
+          "type": "field",
+          "label": "今天有退款吗？",
+          "value": "0.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "销售渠道",
+          "value": "超市前台",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "同一天同渠道只选一种记法，避免重复。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "核对卖货记录",
+      "secondary": "净营业额 ¥140.00",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R03",
+        "R08"
+      ],
+      "links": {
+        "总额模式": "C06",
+        "核对": "L03"
+      },
+      "rule": "数量、单价可按商品配置选填；金额必填。净营业额140、示例扣点8.40、应结算131.60。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 1040,
+      "svg": "svg/C05.svg",
+      "png": "png/C05.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "choice",
+          "top": 170,
+          "bottom": 263
+        },
+        {
+          "type": "goods",
+          "top": 263,
+          "bottom": 453
+        },
+        {
+          "type": "goods",
+          "top": 453,
+          "bottom": 643
+        },
+        {
+          "type": "field",
+          "top": 643,
+          "bottom": 742
+        },
+        {
+          "type": "field",
+          "top": 742,
+          "bottom": 841
+        },
+        {
+          "type": "notice",
+          "top": 841,
+          "bottom": 904
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "只记今日总额",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "按商品记",
+            "只记总额"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "field",
+          "label": "今天一共卖了多少？",
+          "value": "1,000.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "退给客人多少钱？",
+          "value": "100.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "销售渠道",
+          "value": "超市前台",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "净营业额",
+              "900.00"
+            ],
+            [
+              "超市扣点 · 当前规则6%",
+              "54.00"
+            ],
+            [
+              "预计应结算",
+              "846.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "规则由后台配置；应结算不代表已到账。",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "拍前台报表",
+              "作为销售凭证",
+              "J01"
+            ]
+          ]
+        }
+      ],
+      "cta": "核对并记下",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R03",
+        "R08"
+      ],
+      "links": {
+        "商品模式": "C05",
+        "核对": "L03"
+      },
+      "rule": "若该日同渠道已有明细，先明确替换原记录，不能另外叠加总额。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 884,
+      "svg": "svg/C06.svg",
+      "png": "png/C06.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "field",
+          "top": 170,
+          "bottom": 269
+        },
+        {
+          "type": "field",
+          "top": 269,
+          "bottom": 368
+        },
+        {
+          "type": "field",
+          "top": 368,
+          "bottom": 467
+        },
+        {
+          "type": "summary",
+          "top": 467,
+          "bottom": 629
+        },
+        {
+          "type": "notice",
+          "top": 629,
+          "bottom": 692
+        },
+        {
+          "type": "rows",
+          "top": 692,
+          "bottom": 778
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "记一笔退款",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "关联原销售，退款和扣点调整才算得清。",
+          "tone": "neutral"
+        },
+        {
+          "type": "field",
+          "label": "原销售记录",
+          "value": "XS-20261122-001",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "退款金额",
+          "value": "100.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "退款发生日期",
+          "value": "2026-11-22",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "退款原因",
+          "value": "商品退回",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "原净营业额",
+              "1,000.00"
+            ],
+            [
+              "本次退款",
+              "100.00"
+            ],
+            [
+              "应冲回扣点 · 原规则6%",
+              "6.00"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "退回方式",
+          "value": "原渠道退回",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        }
+      ],
+      "cta": "确认退款记录",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R03",
+        "R08"
+      ],
+      "links": {
+        "原单": "L02",
+        "结果": "C04"
+      },
+      "rule": "不实际发起退款支付；跨期退款用原规则快照，已结账月份不静默重算。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 936,
+      "svg": "svg/C07.svg",
+      "png": "png/C07.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "field",
+          "top": 173,
+          "bottom": 272
+        },
+        {
+          "type": "field",
+          "top": 272,
+          "bottom": 371
+        },
+        {
+          "type": "field",
+          "top": 371,
+          "bottom": 470
+        },
+        {
+          "type": "field",
+          "top": 470,
+          "bottom": 569
+        },
+        {
+          "type": "summary",
+          "top": 569,
+          "bottom": 731
+        },
+        {
+          "type": "field",
+          "top": 731,
+          "bottom": 830
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "其他花销",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "choice",
+          "label": "花的什么钱？",
+          "items": [
+            "水电",
+            "宿舍",
+            "其他"
+          ],
+          "selected": 2
+        },
+        {
+          "type": "field",
+          "label": "费用分类",
+          "value": "清洁用品",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "花了多少钱？",
+          "value": "30.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "这笔属于哪天或哪月？",
+          "value": "2026年11月",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "付钱了吗？",
+          "items": [
+            "已经付了",
+            "还没付"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "付款方式",
+          "value": "门店现金",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "按需补充",
+          "items": [
+            [
+              "拍票据、写备注",
+              "可稍后补",
+              "J01"
+            ],
+            [
+              "多家店一起分",
+              "共同费用再展开",
+              "F05"
+            ],
+            [
+              "新增花销分类",
+              "管理员可新增",
+              "I09"
+            ]
+          ]
+        }
+      ],
+      "cta": "核对这笔花销",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "links": {
+        "核对": "C09",
+        "分摊": "F05",
+        "新增分类": "I09"
+      },
+      "rule": "工资用工资台账登记，付款不再重复确认费用；个人工资另控权限。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 1056,
+      "svg": "svg/C08.svg",
+      "png": "png/C08.png",
+      "layoutBlocks": [
+        {
+          "type": "choice",
+          "top": 110,
+          "bottom": 203
+        },
+        {
+          "type": "field",
+          "top": 203,
+          "bottom": 302
+        },
+        {
+          "type": "field",
+          "top": 302,
+          "bottom": 401
+        },
+        {
+          "type": "field",
+          "top": 401,
+          "bottom": 500
+        },
+        {
+          "type": "choice",
+          "top": 500,
+          "bottom": 593
+        },
+        {
+          "type": "field",
+          "top": 593,
+          "bottom": 692
+        },
+        {
+          "type": "rows",
+          "top": 692,
+          "bottom": 950
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "核对这笔花销",
+      "module": "记账",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "清洁用品",
+          "value": "¥30.00",
+          "sub": "看看有没有记错",
+          "tone": "expense"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "门店",
+              "中山路店"
+            ],
+            [
+              "所属期间",
+              "2026年11月"
+            ],
+            [
+              "分类",
+              "日常杂费 / 清洁用品"
+            ],
+            [
+              "付款情况",
+              "已经付了 · 门店现金"
+            ],
+            [
+              "票据",
+              "尚未添加"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "记下后交给有权限的人核对，付款不再重复算费用。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确认，记下这笔",
+      "secondary": "返回修改",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R05",
+        "R07",
+        "R09"
+      ],
+      "links": {
+        "确认": "C04",
+        "修改": "C08"
+      },
+      "rule": "保存结果用花销来源内容，不套用买货金额或编号；必需分摊、往来方已确认才能提交。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/C09.svg",
+      "png": "png/C09.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 506
+        },
+        {
+          "type": "notice",
+          "top": 506,
+          "bottom": 590
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "title": "买货记录",
+      "module": "采购",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "全部",
+            "待核对",
+            "已入账"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "11月22日",
+          "items": [
+            [
+              "鸡腿、鸭翅",
+              "待核对 · CG-003",
+              "¥210.00"
+            ],
+            [
+              "调料与包装",
+              "已入账 · 未付款",
+              "¥360.00"
+            ],
+            [
+              "鸡腿",
+              "已入账 · 已付现金",
+              "¥1,730.00"
+            ]
+          ]
+        }
+      ],
+      "cta": "买货记一笔",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "links": {
+        "新增": "C02",
+        "单据": "D02"
+      },
+      "rule": "列表过滤包含日期、门店、状态、供应商；草稿不计入报表。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/D01.svg",
+      "png": "png/D01.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "rows",
+          "top": 170,
+          "bottom": 428
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "买货单详情",
+      "module": "采购",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "买货金额",
+          "value": "¥210.00",
+          "sub": "CG-20261122-003 · 待核对",
+          "tone": "purchase"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "鸡腿 · 10斤 × 12元/斤",
+              "120.00"
+            ],
+            [
+              "鸭翅 · 5斤 × 18元/斤",
+              "90.00"
+            ],
+            [
+              "付款",
+              "现金已付 · 待核实"
+            ],
+            [
+              "入库",
+              "待过账"
+            ],
+            [
+              "记录人",
+              "陈店长"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "追溯记录",
+          "items": [
+            [
+              "票据与照片",
+              "尚未补充",
+              "J01"
+            ],
+            [
+              "谁改过这笔",
+              "查看修改和核对记录",
+              "J02"
+            ]
+          ]
+        }
+      ],
+      "cta": "补充票据",
+      "secondary": "查看核对状态",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "links": {
+        "票据": "J01",
+        "操作": "J02",
+        "核对": "H02"
+      },
+      "rule": "未过账允许受控修改；过账后仅冲销更正，不直接删账。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/D02.svg",
+      "png": "png/D02.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 506
+        },
+        {
+          "type": "rows",
+          "top": 506,
+          "bottom": 696
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "核对收货入库",
+      "module": "采购",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "只把实际收到的货记入库存。",
+          "tone": "neutral"
+        },
+        {
+          "type": "field",
+          "label": "来源采购单",
+          "value": "CG-20261122-002",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "实际收到多少",
+          "value": "30.00",
+          "kind": "number",
+          "hint": "单位：kg",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "计价金额",
+              "360.00"
+            ],
+            [
+              "本次入库",
+              "30 kg"
+            ],
+            [
+              "基本单位",
+              "kg"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "收货日期",
+          "value": "2026-11-22",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "验收备注",
+          "value": "数量与单据一致",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        }
+      ],
+      "cta": "确认收货并提交",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R02",
+        "R04"
+      ],
+      "links": {
+        "结果": "E02"
+      },
+      "rule": "采购下单、收货、付款分别记录；过账同时写库存流水和余额。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 964,
+      "svg": "svg/D03.svg",
+      "png": "png/D03.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "field",
+          "top": 173,
+          "bottom": 272
+        },
+        {
+          "type": "field",
+          "top": 272,
+          "bottom": 371
+        },
+        {
+          "type": "field",
+          "top": 371,
+          "bottom": 495
+        },
+        {
+          "type": "summary",
+          "top": 495,
+          "bottom": 657
+        },
+        {
+          "type": "field",
+          "top": 657,
+          "bottom": 756
+        },
+        {
+          "type": "field",
+          "top": 756,
+          "bottom": 855
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "采购退货",
+      "module": "采购",
+      "sections": [
+        {
+          "type": "field",
+          "label": "原入库记录",
+          "value": "RK-20261122-002",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "退什么货",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "退回数量",
+          "value": "2.00",
+          "kind": "number",
+          "hint": "单位：kg；可退30kg",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "供应商退回多少钱",
+          "value": "24.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "退货原因",
+          "value": "货品不符",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "退货数量与退款分别核对；库存价值按原单处理。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "核对退货记录",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R02",
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "原单": "D02",
+        "结果": "C04"
+      },
+      "rule": "不允许超过可退数量；库存成本与供应商退款差额形成受控调整。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/D04.svg",
+      "png": "png/D04.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 432
+        },
+        {
+          "type": "field",
+          "top": 432,
+          "bottom": 531
+        },
+        {
+          "type": "field",
+          "top": 531,
+          "bottom": 630
+        },
+        {
+          "type": "notice",
+          "top": 630,
+          "bottom": 714
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "title": "卖货记录",
+      "module": "销售",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "全部",
+            "按商品",
+            "日汇总"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "11月22日",
+          "items": [
+            [
+              "超市前台",
+              "净营业额 · 日汇总",
+              "¥900.00"
+            ],
+            [
+              "临时售卖",
+              "净营业额 · 商品明细",
+              "¥140.00"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "关联操作",
+          "items": [
+            [
+              "退款记录",
+              "查看退款与原销售",
+              "C07"
+            ]
+          ]
+        }
+      ],
+      "cta": "卖货记一笔",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R03",
+        "R09"
+      ],
+      "links": {
+        "新增": "C05",
+        "记录": "L02"
+      },
+      "rule": "两条示例属于不同渠道，不允许同店同日同渠道的两种模式重复计入。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/L01.svg",
+      "png": "png/L01.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "rows",
+          "top": 170,
+          "bottom": 360
+        },
+        {
+          "type": "rows",
+          "top": 360,
+          "bottom": 482
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "卖货单详情",
+      "module": "销售",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "净营业额",
+          "value": "¥900.00",
+          "sub": "XS-20261122-001 · 日汇总",
+          "tone": "sales"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "销售毛额",
+              "1,000.00"
+            ],
+            [
+              "退款",
+              "100.00"
+            ],
+            [
+              "超市扣点 · 当时规则6%",
+              "54.00"
+            ],
+            [
+              "应结算",
+              "846.00"
+            ],
+            [
+              "实际到账",
+              "0.00"
+            ],
+            [
+              "录入方式",
+              "只记总额"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "关联记录",
+          "items": [
+            [
+              "原始前台报表",
+              "已附1张照片",
+              "J01"
+            ],
+            [
+              "扣点规则快照",
+              "只读历史版本",
+              "I12"
+            ]
+          ]
+        }
+      ],
+      "cta": "记录相关退款",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R03",
+        "R08",
+        "R09"
+      ],
+      "links": {
+        "退款": "C07",
+        "结算": "G02",
+        "附件": "J01"
+      },
+      "rule": "应结算与实际到账独立；历史费率不能随当前规则改写。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 852,
+      "svg": "svg/L02.svg",
+      "png": "png/L02.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 554
+        },
+        {
+          "type": "rows",
+          "top": 554,
+          "bottom": 744
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "核对卖货记录",
+      "module": "销售",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "净营业额",
+          "value": "¥140.00",
+          "sub": "按商品记 · 超市前台",
+          "tone": "sales"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "卤鸭翅 · 10个 × 8元/个",
+              "80.00"
+            ],
+            [
+              "卤鸡腿 · 5份 × 12元/份",
+              "60.00"
+            ],
+            [
+              "退款",
+              "0.00"
+            ],
+            [
+              "超市扣点 · 示例6%",
+              "8.40"
+            ],
+            [
+              "应结算",
+              "131.60"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "检查商品金额与前台记录一致。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确认，记下这笔",
+      "secondary": "返回修改",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R03",
+        "R08"
+      ],
+      "links": {
+        "确认": "C04",
+        "修改": "C05"
+      },
+      "rule": "若由C06进入，使用该模式的实际数据；不同模式不能复用本图示例金额。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/L03.svg",
+      "png": "png/L03.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 506
+        },
+        {
+          "type": "notice",
+          "top": 506,
+          "bottom": 569
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "title": "库存",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "field",
+          "label": "找原料",
+          "value": "输入名称或选分类",
+          "kind": "search",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "tabs",
+          "items": [
+            "全部",
+            "快用完",
+            "有差异"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "metrics",
+          "items": [
+            [
+              "原料种类",
+              "24",
+              "neutral"
+            ],
+            [
+              "库存金额",
+              "3,240.00",
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "现有原料",
+          "items": [
+            [
+              "鸡腿",
+              "25 kg · 账面价值280.00",
+              "余额正常"
+            ],
+            [
+              "鸭翅",
+              "8 kg · 低于提醒量",
+              "快用完"
+            ],
+            [
+              "调料",
+              "12 包 · 账面价值240.00",
+              "余额正常"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "库存操作",
+          "items": [
+            [
+              "领用、退回、报损",
+              "按实际记录",
+              "E03"
+            ],
+            [
+              "盘点、调拨",
+              "账实核对和店间转货",
+              "E05"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "库存",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "原料": "E02",
+        "领用": "E03",
+        "盘点": "E05",
+        "调拨": "E06"
+      },
+      "rule": "库存为当前时点，不把每天库存余额相加；缺少领用记录时提示成本未齐。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 912,
+      "svg": "svg/E01.svg",
+      "png": "png/E01.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "tabs",
+          "top": 209,
+          "bottom": 269
+        },
+        {
+          "type": "metrics",
+          "top": 269,
+          "bottom": 369
+        },
+        {
+          "type": "rows",
+          "top": 369,
+          "bottom": 627
+        },
+        {
+          "type": "rows",
+          "top": 627,
+          "bottom": 817
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "原料库存明细",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "鸡腿 · 当前库存",
+          "value": "25 kg",
+          "sub": "账面价值 ¥280.00 · 平均成本11.20元/kg",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "本日流水",
+          "items": [
+            [
+              "采购入库",
+              "30 kg · +360.00元",
+              "RK-002"
+            ],
+            [
+              "领用",
+              "25 kg · −280.00元",
+              "LY-001"
+            ],
+            [
+              "期初",
+              "20 kg · 200.00元",
+              "期初记录"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "记录操作",
+          "items": [
+            [
+              "领用、退回",
+              "从这项原料开始",
+              "E03"
+            ],
+            [
+              "报损、盘点",
+              "实际损耗与账实差异",
+              "E04"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "领用": "E03",
+        "退回": "E07",
+        "报损": "E04",
+        "盘点": "E05"
+      },
+      "rule": "期初20kg@10、采购30kg@12、领用25kg，移动加权得25kg/280元。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E02.svg",
+      "png": "png/E02.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "rows",
+          "top": 248,
+          "bottom": 506
+        },
+        {
+          "type": "rows",
+          "top": 506,
+          "bottom": 696
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "记原料领用",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "field",
+          "label": "用什么原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "用了多少",
+          "value": "25.00",
+          "kind": "number",
+          "hint": "单位：kg；当前可用50kg",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "领用日期",
+          "value": "2026-11-22",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "用在什么地方",
+          "value": "当天熟食制作",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "本次消耗成本",
+              "280.00"
+            ],
+            [
+              "预计剩余",
+              "25 kg"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "只记录实际领用，不从销售金额猜消耗。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "核对领用",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "结果": "E02"
+      },
+      "rule": "禁止负库存；可用量和成本在提交过账时重新校验，不能只依赖页面旧值。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E03.svg",
+      "png": "png/E03.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 333
+        },
+        {
+          "type": "field",
+          "top": 333,
+          "bottom": 432
+        },
+        {
+          "type": "field",
+          "top": 432,
+          "bottom": 531
+        },
+        {
+          "type": "summary",
+          "top": 531,
+          "bottom": 645
+        },
+        {
+          "type": "notice",
+          "top": 645,
+          "bottom": 708
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "原料报损",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "field",
+          "label": "损耗原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "损耗数量",
+          "value": "1.00",
+          "kind": "number",
+          "hint": "单位：kg",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "损耗原因",
+          "value": "变质，不能再使用",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "补充照片",
+              "帮助复核实际损耗",
+              "J01"
+            ]
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "库存价值减少",
+              "11.20"
+            ],
+            [
+              "损耗费用",
+              "11.20"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "报损单独算损耗，不重复算作正常领用。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "提交报损核对",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "结果": "E02"
+      },
+      "rule": "需授权复核后过账；报损需原因及来源，不能直接覆盖库存余额。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E04.svg",
+      "png": "png/E04.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 333
+        },
+        {
+          "type": "field",
+          "top": 333,
+          "bottom": 432
+        },
+        {
+          "type": "rows",
+          "top": 432,
+          "bottom": 518
+        },
+        {
+          "type": "summary",
+          "top": 518,
+          "bottom": 632
+        },
+        {
+          "type": "notice",
+          "top": 632,
+          "bottom": 695
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "盘点库存",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "先数实际还剩多少，再和账面核对。",
+          "tone": "neutral"
+        },
+        {
+          "type": "count",
+          "name": "鸡腿",
+          "book": "25 kg",
+          "actual": "24",
+          "unit": "kg",
+          "diff": "少1 kg"
+        },
+        {
+          "type": "count",
+          "name": "鸭翅",
+          "book": "8 kg",
+          "actual": "8",
+          "unit": "kg",
+          "diff": "一致"
+        },
+        {
+          "type": "field",
+          "label": "盘点日期",
+          "value": "2026-11-22",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "差异说明",
+          "value": "鸡腿实际少1公斤，待复核",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "提交不会立即改库存；差异核对后才入账。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "提交盘点差异",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "复核": "H02"
+      },
+      "rule": "保留盘点时点快照；并发进出库引起差异时需重查，不能覆盖后续流水。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E05.svg",
+      "png": "png/E05.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "count",
+          "top": 173,
+          "bottom": 313
+        },
+        {
+          "type": "count",
+          "top": 313,
+          "bottom": 453
+        },
+        {
+          "type": "field",
+          "top": 453,
+          "bottom": 552
+        },
+        {
+          "type": "field",
+          "top": 552,
+          "bottom": 651
+        },
+        {
+          "type": "notice",
+          "top": 651,
+          "bottom": 714
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "门店间调货",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "field",
+          "label": "从哪家店调出",
+          "value": "中山路店",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "调到哪家店",
+          "value": "万达店",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "调多少",
+          "value": "5.00",
+          "kind": "number",
+          "hint": "单位：kg；成本56.00元",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "调出库存价值",
+              "56.00"
+            ],
+            [
+              "状态",
+              "发出后在途，收货后完成"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "店间调货不算营业额，也不算全店新增采购。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确认调出",
+      "secondary": "我是接收方，查看待收货",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "收货": "E09",
+        "详情": "E10"
+      },
+      "rule": "分调出、在途、接收状态；不同门店分别授权，重复收货不会重复加库存。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 860,
+      "svg": "svg/E06.svg",
+      "png": "png/E06.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "field",
+          "top": 407,
+          "bottom": 531
+        },
+        {
+          "type": "summary",
+          "top": 531,
+          "bottom": 659
+        },
+        {
+          "type": "notice",
+          "top": 659,
+          "bottom": 722
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "领用退回",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "field",
+          "label": "原领用单",
+          "value": "LY-20261122-001",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "退回什么原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "退回数量",
+          "value": "2.00",
+          "kind": "number",
+          "hint": "单位：kg；可退25kg",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "冲回领用成本",
+              "22.40"
+            ],
+            [
+              "库存恢复",
+              "2 kg"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "退回原因",
+          "value": "当天未用完，已验收可入库",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        }
+      ],
+      "cta": "核对退回",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "结果": "E02"
+      },
+      "rule": "按原领用成本退回，关联来源；变质货应报损而不是退回可用库存。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E07.svg",
+      "png": "png/E07.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 432
+        },
+        {
+          "type": "summary",
+          "top": 432,
+          "bottom": 546
+        },
+        {
+          "type": "field",
+          "top": 546,
+          "bottom": 645
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "录入期初库存",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "启用系统时，先把现有原料数量和价值记清楚。",
+          "tone": "neutral"
+        },
+        {
+          "type": "field",
+          "label": "原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "期初日期",
+          "value": "2026-11-01",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "数量",
+          "value": "20.00",
+          "kind": "number",
+          "hint": "单位：kg",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "库存总价值",
+          "value": "200.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "折算单位成本",
+              "10.00元/kg"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "录入前检查未重复导入历史采购。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "核对期初",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 管理员",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "批量导入": "I17",
+        "库存": "E01"
+      },
+      "rule": "期初冻结后不能重复添加；历史导入与期初导入需要明确切换日期。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 852,
+      "svg": "svg/E08.svg",
+      "png": "png/E08.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 194
+        },
+        {
+          "type": "field",
+          "top": 194,
+          "bottom": 293
+        },
+        {
+          "type": "field",
+          "top": 293,
+          "bottom": 392
+        },
+        {
+          "type": "field",
+          "top": 392,
+          "bottom": 516
+        },
+        {
+          "type": "field",
+          "top": 516,
+          "bottom": 615
+        },
+        {
+          "type": "summary",
+          "top": 615,
+          "bottom": 681
+        },
+        {
+          "type": "notice",
+          "top": 681,
+          "bottom": 744
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "收到门店调货",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "核对实收数量；少收或损坏先说明差异。",
+          "tone": "neutral"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "调出门店",
+              "中山路店"
+            ],
+            [
+              "接收门店",
+              "万达店"
+            ],
+            [
+              "原料",
+              "鸡腿"
+            ],
+            [
+              "调出数量",
+              "5 kg"
+            ],
+            [
+              "转移成本",
+              "56.00"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "实际收到多少",
+          "value": "5.00",
+          "kind": "number",
+          "hint": "单位：kg",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "收货备注",
+          "value": "数量与原料一致",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        }
+      ],
+      "cta": "确认实际收货",
+      "secondary": "",
+      "nav": "",
+      "role": "接收门店授权人",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "links": {
+        "详情": "E10"
+      },
+      "rule": "接收后减少在途、增加接收店库存；重复确认不重复加库存；数量有差异走受控处理。",
+      "context": "万达店 · 调拨单DB-001",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E09.svg",
+      "png": "png/E09.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "summary",
+          "top": 173,
+          "bottom": 431
+        },
+        {
+          "type": "field",
+          "top": 431,
+          "bottom": 555
+        },
+        {
+          "type": "field",
+          "top": 555,
+          "bottom": 654
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "调货单详情",
+      "module": "库存",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "鸡腿 · 调货",
+          "value": "5 kg",
+          "sub": "中山路店 → 万达店",
+          "tone": "neutral"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "转移成本",
+              "56.00"
+            ],
+            [
+              "发出状态",
+              "已发出，待接收"
+            ],
+            [
+              "库存位置",
+              "在途"
+            ],
+            [
+              "创建日期",
+              "2026-11-22"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "过程记录",
+          "items": [
+            [
+              "中山路店已发出",
+              "11月22日 · 只扣来源库存",
+              "J02"
+            ],
+            [
+              "万达店待接收",
+              "实际收到后确认",
+              "E09"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "内部调货不会增加全店营业额或采购金额。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "接收方核对收货",
+      "secondary": "",
+      "nav": "",
+      "role": "调出 / 接收门店授权人",
+      "requirements": [
+        "R04",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "收货": "E09",
+        "操作记录": "J02"
+      },
+      "rule": "取消和退回按状态开放；已接收不能普通取消，转受控退回。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/E10.svg",
+      "png": "png/E10.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 458
+        },
+        {
+          "type": "rows",
+          "top": 458,
+          "bottom": 648
+        },
+        {
+          "type": "notice",
+          "top": 648,
+          "bottom": 711
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "title": "花销记录",
+      "module": "费用工资",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "全部",
+            "未付",
+            "暂估"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "2026年11月",
+          "items": [
+            [
+              "清洁用品",
+              "11月22日 · 已付现金",
+              "¥30.00"
+            ],
+            [
+              "员工宿舍",
+              "11月 · 待核对",
+              "¥600.00"
+            ],
+            [
+              "水电费",
+              "11月 · 暂估",
+              "¥900.00"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "专门记录",
+          "items": [
+            [
+              "员工工资",
+              "查看费用与发放",
+              "F03"
+            ],
+            [
+              "共同费用分摊",
+              "按确认依据分店",
+              "F05"
+            ]
+          ]
+        }
+      ],
+      "cta": "记一笔花销",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "links": {
+        "新增": "C08",
+        "详情": "F02",
+        "工资": "F03"
+      },
+      "rule": "列表区分费用所属期和实际付款日，不把付款再次作为费用。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/F01.svg",
+      "png": "png/F01.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "rows",
+          "top": 170,
+          "bottom": 428
+        },
+        {
+          "type": "rows",
+          "top": 428,
+          "bottom": 618
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "花销详情",
+      "module": "费用工资",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "清洁用品",
+          "value": "¥30.00",
+          "sub": "11月22日 · 待核对",
+          "tone": "expense"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "费用类别",
+              "日常杂费 / 清洁用品"
+            ],
+            [
+              "所属门店",
+              "中山路店"
+            ],
+            [
+              "所属期间",
+              "2026年11月"
+            ],
+            [
+              "付款情况",
+              "已经付了 · 现金"
+            ],
+            [
+              "记录人",
+              "陈店长"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "附件与记录",
+          "items": [
+            [
+              "票据",
+              "尚未补充",
+              "J01"
+            ],
+            [
+              "操作记录",
+              "查看修改与核对",
+              "J02"
+            ]
+          ]
+        }
+      ],
+      "cta": "补充票据",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 老板",
+      "requirements": [
+        "R05",
+        "R07",
+        "R09"
+      ],
+      "links": {
+        "票据": "J01",
+        "记录": "J02"
+      },
+      "rule": "费用与付款分别核对；过账后调整走H05。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/F02.svg",
+      "png": "png/F02.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 506
+        },
+        {
+          "type": "rows",
+          "top": 506,
+          "bottom": 696
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "员工工资",
+      "module": "费用工资",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "工资费用",
+            "发放情况"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "hero",
+          "label": "11月工资费用",
+          "value": "¥3,000.00",
+          "sub": "已付0.00 · 尚未发放",
+          "tone": "expense"
+        },
+        {
+          "type": "rows",
+          "title": "员工",
+          "items": [
+            [
+              "王师傅",
+              "11月 · 跨两店分摊",
+              "¥3,000.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "个人工资只向有工资明细权限的成员展示。",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "关联操作",
+          "items": [
+            [
+              "新增员工",
+              "维护任职门店",
+              "I15"
+            ],
+            [
+              "登记发放",
+              "只记录付款，不重复算工资",
+              "F04"
+            ]
+          ]
+        }
+      ],
+      "cta": "录入工资",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 工资明细授权人",
+      "requirements": [
+        "R06"
+      ],
+      "links": {
+        "录入": "F04",
+        "员工": "I15",
+        "付款": "G03"
+      },
+      "rule": "股东默认仅看合计，直接请求员工工资也应鉴权。",
+      "context": "授权门店 · 2026年11月",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/F03.svg",
+      "png": "png/F03.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "rows",
+          "top": 308,
+          "bottom": 430
+        },
+        {
+          "type": "notice",
+          "top": 430,
+          "bottom": 493
+        },
+        {
+          "type": "rows",
+          "top": 493,
+          "bottom": 683
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "录入工资",
+      "module": "费用工资",
+      "sections": [
+        {
+          "type": "field",
+          "label": "员工",
+          "value": "王师傅",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "工资属于哪月",
+          "value": "2026年11月",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "应计工资费用",
+          "value": "3,000.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "分到哪家店",
+          "value": "中山路60% / 万达40%",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "中山路店",
+              "1,800.00"
+            ],
+            [
+              "万达店",
+              "1,200.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "发工资另记发放流水，不能再算一次费用。",
+          "tone": "neutral"
+        },
+        {
+          "type": "field",
+          "label": "备注",
+          "value": "按本月确认工作安排分摊",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        }
+      ],
+      "cta": "核对工资费用",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 工资明细授权人",
+      "requirements": [
+        "R06"
+      ],
+      "links": {
+        "分摊": "F05",
+        "登记发放": "G03"
+      },
+      "rule": "本页是费用确认，不处理工资代发、考勤、税务计算。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 888,
+      "svg": "svg/F04.svg",
+      "png": "png/F04.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "field",
+          "top": 407,
+          "bottom": 506
+        },
+        {
+          "type": "summary",
+          "top": 506,
+          "bottom": 620
+        },
+        {
+          "type": "notice",
+          "top": 620,
+          "bottom": 683
+        },
+        {
+          "type": "field",
+          "top": 683,
+          "bottom": 782
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "多家店一起分",
+      "module": "费用工资",
+      "sections": [
+        {
+          "type": "field",
+          "label": "来源费用",
+          "value": "11月员工宿舍",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "原金额",
+          "value": "600.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "按什么分？",
+          "items": [
+            "固定比例",
+            "人数",
+            "工时"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "中山路店",
+          "value": "60",
+          "kind": "number",
+          "hint": "%",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "万达店",
+          "value": "40",
+          "kind": "number",
+          "hint": "%",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "中山路店",
+              "360.00"
+            ],
+            [
+              "万达店",
+              "240.00"
+            ],
+            [
+              "分摊合计",
+              "600.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "每家店合计必须等于原金额，不能多分或少分。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确认分摊",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 管理员",
+      "requirements": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "links": {
+        "原费用": "F02"
+      },
+      "rule": "保存依据版本；尾差按固定顺序分配；日分摊和月原单不能重复统计。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 1004,
+      "svg": "svg/F05.svg",
+      "png": "png/F05.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "choice",
+          "top": 308,
+          "bottom": 401
+        },
+        {
+          "type": "field",
+          "top": 401,
+          "bottom": 525
+        },
+        {
+          "type": "field",
+          "top": 525,
+          "bottom": 649
+        },
+        {
+          "type": "summary",
+          "top": 649,
+          "bottom": 811
+        },
+        {
+          "type": "notice",
+          "top": 811,
+          "bottom": 895
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "暂估转实际",
+      "module": "费用工资",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "收到实际账单后，把暂估核准。",
+          "tone": "warning"
+        },
+        {
+          "type": "field",
+          "label": "原暂估记录",
+          "value": "11月水电费 · 900.00元",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "实际账单金额",
+          "value": "960.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "原暂估",
+              "900.00"
+            ],
+            [
+              "实际费用",
+              "960.00"
+            ],
+            [
+              "本次补差",
+              "60.00"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "拍实际账单",
+              "保存核准依据",
+              "J01"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "最终累计960元，不会记成1860元。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确认核准",
+      "secondary": "",
+      "nav": "",
+      "role": "财务",
+      "requirements": [
+        "R05",
+        "R07"
+      ],
+      "links": {
+        "详情": "F02"
+      },
+      "rule": "关联原暂估冲回并确认实际费用；关闭期间走当期调整，不静默改历史。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/F06.svg",
+      "png": "png/F06.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "field",
+          "top": 173,
+          "bottom": 272
+        },
+        {
+          "type": "field",
+          "top": 272,
+          "bottom": 371
+        },
+        {
+          "type": "summary",
+          "top": 371,
+          "bottom": 533
+        },
+        {
+          "type": "rows",
+          "top": 533,
+          "bottom": 619
+        },
+        {
+          "type": "notice",
+          "top": 619,
+          "bottom": 682
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "title": "超市结算",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "待到账",
+            "已结清",
+            "有差异"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "hero",
+          "label": "本期应到账",
+          "value": "¥846.00",
+          "sub": "中山路店 · 11月22日",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "待结算记录",
+          "items": [
+            [
+              "超市前台",
+              "营业额900.00 · 扣点54.00",
+              "¥846.00"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "资金往来",
+          "items": [
+            [
+              "应收与应付",
+              "查还没收到或还没付的钱",
+              "G04"
+            ],
+            [
+              "登记收款或付款",
+              "只记录实际流水",
+              "G03"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "老板 / 财务",
+      "requirements": [
+        "R03",
+        "R08"
+      ],
+      "links": {
+        "结算详情": "G02",
+        "收付款": "G03",
+        "欠款": "G04"
+      },
+      "rule": "应到账不等于已到账；股东可只读查看授权范围。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/G01.svg",
+      "png": "png/G01.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "rows",
+          "top": 308,
+          "bottom": 430
+        },
+        {
+          "type": "rows",
+          "top": 430,
+          "bottom": 620
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "title": "核对超市结算",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "净营业额",
+              "900.00"
+            ],
+            [
+              "应扣 · 当时规则6%",
+              "54.00"
+            ],
+            [
+              "应结算",
+              "846.00"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "超市实际扣了多少",
+          "value": "55.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "实际收到多少",
+          "value": "845.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "实际扣款多1.00元，需要说明。",
+          "tone": "warning"
+        },
+        {
+          "type": "choice",
+          "label": "怎样处理差异",
+          "items": [
+            "先待核实",
+            "确认调整费用"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "附结算单",
+              "核对扣款依据",
+              "J01"
+            ]
+          ]
+        }
+      ],
+      "cta": "保存结算核对",
+      "secondary": "",
+      "nav": "",
+      "role": "财务",
+      "requirements": [
+        "R08",
+        "R09"
+      ],
+      "links": {
+        "到账": "G03",
+        "差异": "G07"
+      },
+      "rule": "未确认差异时不可静默覆盖合同应扣；规则快照保留。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/G02.svg",
+      "png": "png/G02.png",
+      "layoutBlocks": [
+        {
+          "type": "summary",
+          "top": 110,
+          "bottom": 272
+        },
+        {
+          "type": "field",
+          "top": 272,
+          "bottom": 371
+        },
+        {
+          "type": "field",
+          "top": 371,
+          "bottom": 470
+        },
+        {
+          "type": "notice",
+          "top": 470,
+          "bottom": 533
+        },
+        {
+          "type": "choice",
+          "top": 533,
+          "bottom": 626
+        },
+        {
+          "type": "rows",
+          "top": 626,
+          "bottom": 712
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "登记收付款",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "choice",
+          "label": "记录哪种流水？",
+          "items": [
+            "收到了钱",
+            "付出了钱"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "关联往来",
+          "value": "超市前台结算款",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "实际金额",
+          "value": "846.00",
+          "kind": "money",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "资金账户",
+          "value": "门店银行账户",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "实际收付日期",
+          "value": "2026-11-22",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "这里只记录已发生的流水，不会替你转账。",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "选择核销记录",
+              "将流水对应到应收应付",
+              "G05"
+            ]
+          ]
+        }
+      ],
+      "cta": "核对流水并记下",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 收付款授权人",
+      "requirements": [
+        "R02",
+        "R03",
+        "R06",
+        "R08"
+      ],
+      "links": {
+        "核销": "G05"
+      },
+      "rule": "资金流水、应收应付核销和费用独立；权限、幂等、附件按门店一致。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 856,
+      "svg": "svg/G03.svg",
+      "png": "png/G03.png",
+      "layoutBlocks": [
+        {
+          "type": "choice",
+          "top": 110,
+          "bottom": 203
+        },
+        {
+          "type": "field",
+          "top": 203,
+          "bottom": 302
+        },
+        {
+          "type": "field",
+          "top": 302,
+          "bottom": 401
+        },
+        {
+          "type": "field",
+          "top": 401,
+          "bottom": 500
+        },
+        {
+          "type": "field",
+          "top": 500,
+          "bottom": 599
+        },
+        {
+          "type": "notice",
+          "top": 599,
+          "bottom": 662
+        },
+        {
+          "type": "rows",
+          "top": 662,
+          "bottom": 748
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "应收与应付",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "该收的钱",
+            "该付的钱"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "hero",
+          "label": "还没收到的钱",
+          "value": "¥846.00",
+          "sub": "只显示当前筛选的应收款",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "尚未收齐",
+          "items": [
+            [
+              "超市前台",
+              "应收846.00 · 已收0.00",
+              "剩余846.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "切换“该付的钱”查看采购和工资欠款。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "老板 / 财务",
+      "requirements": [
+        "R02",
+        "R03",
+        "R06",
+        "R08"
+      ],
+      "links": {
+        "关联单据": "D02",
+        "收付款": "G03",
+        "该付的钱": "G06"
+      },
+      "rule": "当前标签只显示应收；应付另见G06；两类不混合抵销。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/G04.svg",
+      "png": "png/G04.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "rows",
+          "top": 308,
+          "bottom": 430
+        },
+        {
+          "type": "notice",
+          "top": 430,
+          "bottom": 493
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "对应到哪笔账",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "本次实际收款",
+          "value": "¥846.00",
+          "sub": "门店银行账户",
+          "tone": "neutral"
+        },
+        {
+          "type": "check",
+          "label": "超市11月22日结算 · 尚欠846.00",
+          "checked": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "已选择核销",
+              "846.00"
+            ],
+            [
+              "剩余未分配",
+              "0.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "核销只减少未结清金额，不再增加营业额。",
+          "tone": "neutral"
+        },
+        {
+          "type": "field",
+          "label": "说明",
+          "value": "本次到账对应11月22日结算",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        }
+      ],
+      "cta": "确认对应关系",
+      "secondary": "",
+      "nav": "",
+      "role": "财务",
+      "requirements": [
+        "R02",
+        "R03",
+        "R06",
+        "R08"
+      ],
+      "links": {
+        "结算": "G02"
+      },
+      "rule": "不得超核销；不足额允许部分核销；多收多付需明确挂账原因。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/G05.svg",
+      "png": "png/G05.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "check",
+          "top": 248,
+          "bottom": 296
+        },
+        {
+          "type": "summary",
+          "top": 296,
+          "bottom": 410
+        },
+        {
+          "type": "notice",
+          "top": 410,
+          "bottom": 473
+        },
+        {
+          "type": "field",
+          "top": 473,
+          "bottom": 572
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "该付的钱",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "该收的钱",
+            "该付的钱"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "hero",
+          "label": "尚未支付",
+          "value": "¥3,360.00",
+          "sub": "按当前门店与期间筛选",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "尚未付清",
+          "items": [
+            [
+              "供应商老王",
+              "买货应付360.00 · 已付0.00",
+              "剩余360.00"
+            ],
+            [
+              "11月工资",
+              "应付3000.00 · 已付0.00",
+              "剩余3000.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "登记实际付款后，对应减少欠款，不重复算成本。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "登记实际付款",
+      "secondary": "",
+      "nav": "",
+      "role": "老板 / 财务",
+      "requirements": [
+        "R02",
+        "R06",
+        "R09"
+      ],
+      "links": {
+        "付款": "G03",
+        "该收的钱": "G04"
+      },
+      "rule": "无工资明细权限仅展示工资费用合计，不泄露个人姓名。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/G06.svg",
+      "png": "png/G06.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "rows",
+          "top": 308,
+          "bottom": 498
+        },
+        {
+          "type": "notice",
+          "top": 498,
+          "bottom": 582
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "处理结算差异",
+      "module": "收付款结算",
+      "sections": [
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "关联超市结算",
+              "JS-20261122-001"
+            ],
+            [
+              "按规则应扣",
+              "54.00"
+            ],
+            [
+              "超市实际扣款",
+              "55.00"
+            ],
+            [
+              "差额",
+              "多扣1.00"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "label": "怎么处理",
+          "items": [
+            "继续待核实",
+            "确认调整费用"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "field",
+          "label": "处理说明",
+          "value": "与结算单确认，本期额外管理扣费",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "notice",
+          "text": "确认后生成关联调整，保留原规则54元，不静默覆盖。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "保存差异处理",
+      "secondary": "",
+      "nav": "",
+      "role": "财务授权人",
+      "requirements": [
+        "R08",
+        "R09"
+      ],
+      "links": {
+        "结算": "G02",
+        "操作记录": "J02"
+      },
+      "rule": "待核实时不确认费用；选择调整费用需依据、原因与权限，避免与其他扣费项重复。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/G07.svg",
+      "png": "png/G07.png",
+      "layoutBlocks": [
+        {
+          "type": "summary",
+          "top": 110,
+          "bottom": 320
+        },
+        {
+          "type": "choice",
+          "top": 320,
+          "bottom": 413
+        },
+        {
+          "type": "field",
+          "top": 413,
+          "bottom": 512
+        },
+        {
+          "type": "notice",
+          "top": 512,
+          "bottom": 596
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "title": "等我核对",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "全部",
+            "买货",
+            "花销"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "待核对",
+          "items": [
+            [
+              "买货 · 鸡腿和鸭翅",
+              "陈店长 · 11月22日",
+              "¥210.00"
+            ],
+            [
+              "花销 · 员工宿舍",
+              "李店员 · 2026年11月",
+              "¥600.00"
+            ],
+            [
+              "盘点 · 鸡腿",
+              "账面25kg，实盘24kg",
+              "差异1kg"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "逐笔检查店、日期、金额和票据，再确认入账。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 财务",
+      "requirements": [
+        "R02",
+        "R04",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "查看": "H02"
+      },
+      "rule": "按授权动作显示单据，不默认给所有店长跨店审核能力。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H01.svg",
+      "png": "png/H01.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "rows",
+          "top": 170,
+          "bottom": 428
+        },
+        {
+          "type": "notice",
+          "top": 428,
+          "bottom": 512
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "title": "核对这笔记录",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "买货单",
+          "value": "¥210.00",
+          "sub": "陈店长提交 · 待核对",
+          "tone": "purchase"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "鸡腿 · 10斤 × 12元/斤",
+              "120.00"
+            ],
+            [
+              "鸭翅 · 5斤 × 18元/斤",
+              "90.00"
+            ],
+            [
+              "付款情况",
+              "已经付现金"
+            ],
+            [
+              "票据",
+              "还没拍"
+            ]
+          ]
+        },
+        {
+          "type": "check",
+          "label": "门店、日期、金额已核对",
+          "checked": true
+        },
+        {
+          "type": "notice",
+          "text": "通过后按权限正式入账；退回需写清哪里要改。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "核对通过，入账",
+      "secondary": "退回修改",
+      "nav": "",
+      "role": "授权复核人",
+      "requirements": [
+        "R02",
+        "R04",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "通过": "D02",
+        "退回": "S10"
+      },
+      "rule": "库存、单据、应收应付和成本过账使用一个事务；缺必须凭证时禁止通过并说明。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H02.svg",
+      "png": "png/H02.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "summary",
+          "top": 248,
+          "bottom": 458
+        },
+        {
+          "type": "check",
+          "top": 458,
+          "bottom": 506
+        },
+        {
+          "type": "notice",
+          "top": 506,
+          "bottom": 590
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "title": "今天结账",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "把今天的账检查齐，再锁定。",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "日结检查",
+          "items": [
+            [
+              "卖货记录",
+              "已填写",
+              "已齐"
+            ],
+            [
+              "买货与花销",
+              "1笔还没核对",
+              "待处理"
+            ],
+            [
+              "库存领用",
+              "已记录",
+              "已齐"
+            ],
+            [
+              "付款与结算",
+              "有1项待说明",
+              "待处理"
+            ]
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "日期",
+              "2026-11-22"
+            ],
+            [
+              "净营业额",
+              "900.00"
+            ],
+            [
+              "经营利润",
+              "386.00 · 暂估"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "还有缺项，暂时不能完成日结。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "先处理缺项",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 财务",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "缺项": "H01",
+        "全齐后": "H06"
+      },
+      "rule": "完成检查前CTA不是假可用日结；零营业额与未填分开；日结不等于所有月费已核定。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H03.svg",
+      "png": "png/H03.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "rows",
+          "top": 173,
+          "bottom": 499
+        },
+        {
+          "type": "summary",
+          "top": 499,
+          "bottom": 661
+        },
+        {
+          "type": "notice",
+          "top": 661,
+          "bottom": 724
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "title": "本月结账",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "field",
+          "label": "结账月份",
+          "value": "2026年11月",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "月结检查",
+          "items": [
+            [
+              "工资与分摊",
+              "已核定",
+              "完成"
+            ],
+            [
+              "水电与宿舍",
+              "水电仍是暂估",
+              "待核准"
+            ],
+            [
+              "库存盘点",
+              "差异已复核",
+              "完成"
+            ],
+            [
+              "超市结算",
+              "待核实差异1.00",
+              "待处理"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "月结后普通录入不能改这个月，先把差异查清。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "去处理待办",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 老板",
+      "requirements": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "links": {
+        "水电核准": "F06",
+        "结算": "G02",
+        "完成后": "H07"
+      },
+      "rule": "条件齐全时改为明确的确认月结；授权开账需原因与报表版本，不默认允许。",
+      "context": "中山路店 · 2026年11月",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H04.svg",
+      "png": "png/H04.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "rows",
+          "top": 209,
+          "bottom": 535
+        },
+        {
+          "type": "notice",
+          "top": 535,
+          "bottom": 619
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "title": "更正已入账记录",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "field",
+          "label": "原记录",
+          "value": "CG-20261122-003",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "choice",
+          "label": "怎样更正",
+          "items": [
+            "冲销后重记",
+            "当期调整"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "更正原因",
+          "value": "实际数量录错，需要重记",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "原记录金额",
+              "210.00"
+            ],
+            [
+              "处理后",
+              "原单保留，生成关联更正记录"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "关闭月份只能按授权流程调整，历史记录不会直接消失。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "提交更正申请",
+      "secondary": "",
+      "nav": "",
+      "role": "财务 / 老板",
+      "requirements": [
+        "R04",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "原记录": "D02",
+        "审计": "J02"
+      },
+      "rule": "未关闭期间如涉及后续库存移动需受控重算；不展示物理删除账目按钮。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H05.svg",
+      "png": "png/H05.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "choice",
+          "top": 209,
+          "bottom": 302
+        },
+        {
+          "type": "field",
+          "top": 302,
+          "bottom": 401
+        },
+        {
+          "type": "summary",
+          "top": 401,
+          "bottom": 529
+        },
+        {
+          "type": "notice",
+          "top": 529,
+          "bottom": 613
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "title": "确认今天日结",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "今天的必需记录已齐，检查后可以日结。",
+          "tone": "neutral"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "营业日",
+              "2026-11-22"
+            ],
+            [
+              "已核对记录",
+              "全部核对完成"
+            ],
+            [
+              "净营业额",
+              "900.00"
+            ],
+            [
+              "原料消耗",
+              "280.00"
+            ],
+            [
+              "超市扣点",
+              "54.00"
+            ],
+            [
+              "其他经营费用",
+              "180.00"
+            ],
+            [
+              "经营利润",
+              "386.00 · 月费用含暂估"
+            ]
+          ]
+        },
+        {
+          "type": "check",
+          "label": "已检查当前门店和日期",
+          "checked": true
+        },
+        {
+          "type": "notice",
+          "text": "日结后不能普通覆盖当天记录；更正需留痕。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "确认完成今天日结",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 财务授权人",
+      "requirements": [
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "更正": "H05",
+        "明细": "K03"
+      },
+      "rule": "锁定当日记录；月费暂估后续按受控调整及版本处理，不冒充最终净利润；返回来源门店日结结果。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H06.svg",
+      "png": "png/H06.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "summary",
+          "top": 173,
+          "bottom": 541
+        },
+        {
+          "type": "check",
+          "top": 541,
+          "bottom": 589
+        },
+        {
+          "type": "notice",
+          "top": 589,
+          "bottom": 652
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "title": "确认本月结账",
+      "module": "复核结账",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "工资、水电、库存和结算差异都已核定。",
+          "tone": "neutral"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "账期",
+              "2026年11月 · 示例核定场景"
+            ],
+            [
+              "日结与单据",
+              "全部完成"
+            ],
+            [
+              "暂估与分摊",
+              "全部核准"
+            ],
+            [
+              "库存与超市结算",
+              "差异全部处理"
+            ],
+            [
+              "月结动作",
+              "锁定账期并生成报表版本"
+            ]
+          ]
+        },
+        {
+          "type": "check",
+          "label": "已核对账期、范围和所有差异",
+          "checked": true
+        },
+        {
+          "type": "notice",
+          "text": "确认后普通人员不能更改这个月，开账或调整需授权。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "确认月结并锁定",
+      "secondary": "返回再检查",
+      "nav": "",
+      "role": "财务 / 老板授权人",
+      "requirements": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "links": {
+        "锁账状态": "S06",
+        "返回": "H04"
+      },
+      "rule": "实际月份未结束或存在缺项时是否可结账需按已确认规则控制；本图只表达条件全齐后的确认状态。",
+      "context": "中山路店 · 核定后的月结场景",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/H07.svg",
+      "png": "png/H07.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "summary",
+          "top": 173,
+          "bottom": 459
+        },
+        {
+          "type": "check",
+          "top": 459,
+          "bottom": 507
+        },
+        {
+          "type": "notice",
+          "top": 507,
+          "bottom": 591
+        }
+      ]
+    },
+    {
+      "id": "K01",
+      "title": "报表",
+      "module": "报表",
+      "sections": [
+        {
+          "type": "action",
+          "title": "利润和成本",
+          "sub": "收入、消耗、费用，一项项看清楚",
+          "tone": "neutral",
+          "icon": "chart"
+        },
+        {
+          "type": "action",
+          "title": "门店对比",
+          "sub": "同一个时间范围比较各店",
+          "tone": "neutral",
+          "icon": "store"
+        },
+        {
+          "type": "action",
+          "title": "卖了哪些商品",
+          "sub": "商品销售金额和数量",
+          "tone": "sales",
+          "icon": "bag"
+        },
+        {
+          "type": "action",
+          "title": "钱花在哪里",
+          "sub": "按分类查到每笔花销",
+          "tone": "expense",
+          "icon": "receipt"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "报表",
+      "role": "老板 / 授权股东 / 财务",
+      "requirements": [
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "利润": "K02",
+        "对比": "K06",
+        "商品": "K04",
+        "花销": "K05"
+      },
+      "rule": "报告门店范围以授权为上限；汇总和明细同一筛选。",
+      "context": "授权门店 · 2026年11月",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/K01.svg",
+      "png": "png/K01.png",
+      "layoutBlocks": [
+        {
+          "type": "action",
+          "top": 110,
+          "bottom": 224
+        },
+        {
+          "type": "action",
+          "top": 224,
+          "bottom": 338
+        },
+        {
+          "type": "action",
+          "top": 338,
+          "bottom": 452
+        },
+        {
+          "type": "action",
+          "top": 452,
+          "bottom": 566
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "title": "利润和成本",
+      "module": "报表",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "今天",
+            "本月"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "hero",
+          "label": "经营利润",
+          "value": "¥151,250.00",
+          "sub": "截至11月22日 · 暂估",
+          "tone": "neutral"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "净营业额",
+              "630,080.00"
+            ],
+            [
+              "原料消耗",
+              "−281,600.00"
+            ],
+            [
+              "库存损耗",
+              "0.00"
+            ],
+            [
+              "超市扣点",
+              "−37,804.80"
+            ],
+            [
+              "经营费用",
+              "−159,425.20"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "各项可以点开查明细；暂估尚未核定。",
+          "tone": "warning"
+        },
+        {
+          "type": "rows",
+          "title": "",
+          "items": [
+            [
+              "导出本次筛选",
+              "权限与页面一致",
+              "J03"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "报表",
+      "role": "老板 / 授权股东 / 财务",
+      "requirements": [
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "消耗": "E02",
+        "费用": "K05",
+        "日账": "K03",
+        "导出": "J03"
+      },
+      "rule": "示例各项相减等于151250；利润不等于现金余额，百分比不得平均各店比率。",
+      "context": "全部授权门店 · 11月1—22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/K02.svg",
+      "png": "png/K02.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "hero",
+          "top": 170,
+          "bottom": 308
+        },
+        {
+          "type": "summary",
+          "top": 308,
+          "bottom": 566
+        },
+        {
+          "type": "notice",
+          "top": 566,
+          "bottom": 629
+        },
+        {
+          "type": "rows",
+          "top": 629,
+          "bottom": 715
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "title": "每天的账",
+      "module": "报表",
+      "sections": [
+        {
+          "type": "field",
+          "label": "日期",
+          "value": "2026-11-22",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "tabs",
+          "items": [
+            "全部",
+            "卖货",
+            "买货",
+            "花销"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "来源明细",
+          "items": [
+            [
+              "销售日汇总",
+              "净营业额 · 已核对",
+              "¥900.00"
+            ],
+            [
+              "原料消耗",
+              "25kg · 已过账",
+              "¥280.00"
+            ],
+            [
+              "超市扣点",
+              "当时6%规则 · 已计提",
+              "¥54.00"
+            ],
+            [
+              "工资等经营费用",
+              "当日分摊与杂费",
+              "¥180.00"
+            ]
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "经营利润",
+              "386.00"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "报表",
+      "role": "授权查看人",
+      "requirements": [
+        "R02",
+        "R03",
+        "R05",
+        "R09"
+      ],
+      "links": {
+        "销售": "L02",
+        "消耗": "E02",
+        "费用": "F02"
+      },
+      "rule": "本页采用需求基准A店样例，非全部门店28640例；采购付款不重复计入费用。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/K03.svg",
+      "png": "png/K03.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "tabs",
+          "top": 209,
+          "bottom": 269
+        },
+        {
+          "type": "rows",
+          "top": 269,
+          "bottom": 595
+        },
+        {
+          "type": "summary",
+          "top": 595,
+          "bottom": 661
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "title": "商品卖了多少",
+      "module": "报表",
+      "sections": [
+        {
+          "type": "field",
+          "label": "时间范围",
+          "value": "11月1日—22日",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "商品分类",
+          "value": "全部商品",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "按销售金额排列",
+          "items": [
+            [
+              "卤鸭翅",
+              "记录数量100个",
+              "¥800.00"
+            ],
+            [
+              "卤鸡腿",
+              "记录数量50份",
+              "¥600.00"
+            ],
+            [
+              "散称熟食",
+              "只记金额，数量未填",
+              "¥240.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "只记总额的渠道不拆成虚构商品；未填数量显示“未填”。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "授权查看人",
+      "requirements": [
+        "R03",
+        "R09"
+      ],
+      "links": {
+        "明细": "L02",
+        "导出": "J03"
+      },
+      "rule": "不同单位数量不直接相加；商品金额不自动推算原料消耗。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/K04.svg",
+      "png": "png/K04.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "rows",
+          "top": 308,
+          "bottom": 566
+        },
+        {
+          "type": "notice",
+          "top": 566,
+          "bottom": 650
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "title": "钱花在哪里",
+      "module": "报表",
+      "sections": [
+        {
+          "type": "field",
+          "label": "所属期间",
+          "value": "2026年11月",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "费用分类",
+          "items": [
+            [
+              "员工工资",
+              "可下钻费用合计",
+              "¥3,000.00"
+            ],
+            [
+              "员工宿舍",
+              "分摊前来源总额",
+              "¥600.00"
+            ],
+            [
+              "水电费",
+              "仍为暂估",
+              "¥900.00"
+            ],
+            [
+              "清洁用品",
+              "可下钻单据",
+              "¥30.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "个人工资明细需要额外权限；合计仅按当前筛选。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "授权查看人",
+      "requirements": [
+        "R06",
+        "R07",
+        "R09"
+      ],
+      "links": {
+        "费用明细": "F01",
+        "工资": "F03",
+        "导出": "J03"
+      },
+      "rule": "该页是四项示例费用，不冒充K02全部费用；月原单和每日分摊不能重复叠加。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/K05.svg",
+      "png": "png/K05.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "rows",
+          "top": 209,
+          "bottom": 535
+        },
+        {
+          "type": "notice",
+          "top": 535,
+          "bottom": 619
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "title": "门店对比",
+      "module": "报表",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "今天",
+            "本月"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "rows",
+          "title": "净营业额与利润",
+          "items": [
+            [
+              "中山路店",
+              "净营业额12,800.00",
+              "利润3,200.00"
+            ],
+            [
+              "万达店",
+              "净营业额9,460.00",
+              "利润2,275.00"
+            ],
+            [
+              "城南店",
+              "净营业额6,380.00",
+              "利润1,400.00"
+            ]
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "合计净营业额",
+              "28,640.00"
+            ],
+            [
+              "合计经营利润",
+              "6,875.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "只对比授权门店；缺单时显示未齐，不填成0。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "老板 / 授权股东 / 财务",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "门店": "B02",
+        "报表": "K02"
+      },
+      "rule": "库存对比用同一时点，利润用同一期间和状态。",
+      "context": "全部授权门店 · 今天",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/K06.svg",
+      "png": "png/K06.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "rows",
+          "top": 170,
+          "bottom": 428
+        },
+        {
+          "type": "summary",
+          "top": 428,
+          "bottom": 542
+        },
+        {
+          "type": "notice",
+          "top": 542,
+          "bottom": 605
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "title": "管理设置",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "店和人",
+          "items": [
+            [
+              "门店资料",
+              "门店与营业日期设置",
+              "I02"
+            ],
+            [
+              "成员与权限",
+              "谁能看、谁能记",
+              "I13"
+            ],
+            [
+              "员工档案",
+              "任职与跨店分摊",
+              "I15"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "可自定义的内容",
+          "items": [
+            [
+              "商品和原料",
+              "名称、单位与启停",
+              "I04"
+            ],
+            [
+              "供应商",
+              "联系人与往来资料",
+              "I07"
+            ],
+            [
+              "花销分类",
+              "随时增加新类别",
+              "I09"
+            ],
+            [
+              "补充字段",
+              "按单据配置，不改公式",
+              "I10"
+            ],
+            [
+              "超市扣费规则",
+              "费率、基数、生效时间",
+              "I11"
+            ],
+            [
+              "单位换算与期初导入",
+              "数量口径与启用数据",
+              "I16"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "其他扣费",
+          "items": [
+            [
+              "可配置扣费项",
+              "固定费用或按基数比例计算",
+              "I18"
+            ]
+          ]
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "我的",
+      "role": "管理员",
+      "requirements": [
+        "R01",
+        "R02",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "links": {
+        "门店": "I02",
+        "商品": "I04",
+        "规则": "I11",
+        "权限": "I13",
+        "其他扣费": "I18"
+      },
+      "rule": "管理设置是小程序内管理员入口；不默认扩展PC管理端。",
+      "context": "组织管理 · 管理员",
+      "width": 390,
+      "height": 1048,
+      "svg": "svg/I01.svg",
+      "png": "png/I01.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 368
+        },
+        {
+          "type": "rows",
+          "top": 368,
+          "bottom": 830
+        },
+        {
+          "type": "rows",
+          "top": 830,
+          "bottom": 952
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "title": "门店管理",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "门店",
+          "items": [
+            [
+              "中山路店",
+              "营业中 · 4位成员",
+              "编辑"
+            ],
+            [
+              "万达店",
+              "营业中 · 3位成员",
+              "编辑"
+            ],
+            [
+              "城南店",
+              "营业中 · 2位成员",
+              "编辑"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "停用门店不删除历史账目，也不改变授权记录。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "新增门店",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R01"
+      ],
+      "links": {
+        "新增": "I03",
+        "编辑": "I03"
+      },
+      "rule": "门店可停用；历史数据只读保留；切换门店仍需授权。",
+      "context": "3 家门店",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I02.svg",
+      "png": "png/I02.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 368
+        },
+        {
+          "type": "notice",
+          "top": 368,
+          "bottom": 452
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "title": "门店资料",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "门店名称",
+          "value": "中山路店",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "所在超市或位置",
+          "value": "中山路超市熟食区",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "业务日期分界",
+          "value": "每天00:00",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "业务时区",
+          "value": "Asia/Shanghai",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "门店负责人",
+          "value": "陈店长",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "门店状态",
+          "items": [
+            "营业中",
+            "停用"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "修改日期分界只对未来业务生效，历史日期不自动重排。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "保存门店资料",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R01"
+      ],
+      "links": {
+        "返回": "I02"
+      },
+      "rule": "日期分界是待业务确认的可配置设计，不证明当前门店跨天经营事实。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 888,
+      "svg": "svg/I03.svg",
+      "png": "png/I03.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "field",
+          "top": 407,
+          "bottom": 506
+        },
+        {
+          "type": "field",
+          "top": 506,
+          "bottom": 605
+        },
+        {
+          "type": "choice",
+          "top": 605,
+          "bottom": 698
+        },
+        {
+          "type": "notice",
+          "top": 698,
+          "bottom": 782
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "title": "商品和原料",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "tabs",
+          "items": [
+            "卖的商品",
+            "用的原料"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "搜索",
+          "value": "输入名称",
+          "kind": "search",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "商品",
+          "items": [
+            [
+              "卤鸭翅",
+              "个 · 参考单价8.00",
+              "启用"
+            ],
+            [
+              "卤鸡腿",
+              "份 · 参考单价12.00",
+              "启用"
+            ],
+            [
+              "散称熟食",
+              "斤 · 可只填金额",
+              "启用"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "商品和原料分开维护；停用后历史单据仍可查看。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "新增商品或原料",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 授权维护人",
+      "requirements": [
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "links": {
+        "商品": "I05",
+        "原料": "I06"
+      },
+      "rule": "可新增、改名、停用；历史名称和单位留快照；两个标签内容各自独立。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I04.svg",
+      "png": "png/I04.png",
+      "layoutBlocks": [
+        {
+          "type": "tabs",
+          "top": 110,
+          "bottom": 170
+        },
+        {
+          "type": "field",
+          "top": 170,
+          "bottom": 269
+        },
+        {
+          "type": "rows",
+          "top": 269,
+          "bottom": 527
+        },
+        {
+          "type": "notice",
+          "top": 527,
+          "bottom": 611
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "title": "商品资料",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "商品名称",
+          "value": "卤鸭翅",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "分类",
+          "value": "熟食 / 卤味",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "售卖单位",
+          "value": "个",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "参考单价",
+          "value": "8.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "录入时要填数量吗？",
+          "items": [
+            "按需填写",
+            "必须填写"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "choice",
+          "label": "商品状态",
+          "items": [
+            "启用",
+            "停用"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "不要求条码，也不要求复杂规格。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "保存商品",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 授权维护人",
+      "requirements": [
+        "R03"
+      ],
+      "links": {
+        "返回": "I04"
+      },
+      "rule": "销售只记金额时不能编造数量；参考价必须显式可改。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 864,
+      "svg": "svg/I05.svg",
+      "png": "png/I05.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "field",
+          "top": 407,
+          "bottom": 506
+        },
+        {
+          "type": "choice",
+          "top": 506,
+          "bottom": 599
+        },
+        {
+          "type": "choice",
+          "top": 599,
+          "bottom": 692
+        },
+        {
+          "type": "notice",
+          "top": 692,
+          "bottom": 755
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "title": "原料资料",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "原料名称",
+          "value": "鸡腿",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "基本库存单位",
+          "value": "kg",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "常用采购单位",
+          "value": "斤",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "换算",
+              "1斤 = 0.5kg"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "低库存提醒量",
+          "value": "10",
+          "kind": "number",
+          "hint": "基本单位：kg",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "原料状态",
+          "items": [
+            "启用",
+            "停用"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "已产生流水的基本单位变更需受控处理。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "保存原料",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 授权维护人",
+      "requirements": [
+        "R02",
+        "R04"
+      ],
+      "links": {
+        "单位": "I16",
+        "返回": "I04"
+      },
+      "rule": "不把不同重量的箱混为同一单位；规则与历史流水留版本。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 860,
+      "svg": "svg/I06.svg",
+      "png": "png/I06.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "summary",
+          "top": 407,
+          "bottom": 473
+        },
+        {
+          "type": "field",
+          "top": 473,
+          "bottom": 597
+        },
+        {
+          "type": "choice",
+          "top": 597,
+          "bottom": 690
+        },
+        {
+          "type": "notice",
+          "top": 690,
+          "bottom": 753
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "title": "供应商",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "查找供应商",
+          "value": "名称或联系人",
+          "kind": "search",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "合作供应商",
+          "items": [
+            [
+              "老王食材",
+              "鸡腿、鸭翅等原料",
+              "启用"
+            ],
+            [
+              "城南调味",
+              "调料与包装",
+              "启用"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "供应商停用后仍能查历史欠款和采购。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "新增供应商",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 采购授权人",
+      "requirements": [
+        "R02"
+      ],
+      "links": {
+        "新增": "I08",
+        "编辑": "I08",
+        "往来": "G04"
+      },
+      "rule": "未付款采购需明确往来方；不能因表单简化丢失应付对象。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I07.svg",
+      "png": "png/I07.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "rows",
+          "top": 209,
+          "bottom": 399
+        },
+        {
+          "type": "notice",
+          "top": 399,
+          "bottom": 462
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "title": "供应商资料",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "供应商名称",
+          "value": "老王食材",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "联系人",
+          "value": "王师傅",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "联系电话",
+          "value": "未填写",
+          "kind": "tel",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "备注",
+          "value": "常购鸡腿、鸭翅",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "状态",
+          "items": [
+            "启用",
+            "停用"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "联系方式只向需要采购或对账的人展示。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "保存供应商",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 采购授权人",
+      "requirements": [
+        "R02"
+      ],
+      "links": {
+        "返回": "I07"
+      },
+      "rule": "本稿不使用真实个人联系方式；保存不自动发送消息。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I08.svg",
+      "png": "png/I08.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "field",
+          "top": 407,
+          "bottom": 506
+        },
+        {
+          "type": "choice",
+          "top": 506,
+          "bottom": 599
+        },
+        {
+          "type": "notice",
+          "top": 599,
+          "bottom": 662
+        }
+      ]
+    },
+    {
+      "id": "I09",
+      "title": "花销分类",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "预设与自定义分类",
+          "items": [
+            [
+              "员工工资",
+              "工资台账管理",
+              "启用"
+            ],
+            [
+              "员工宿舍",
+              "可以分摊",
+              "启用"
+            ],
+            [
+              "水电费",
+              "可暂估后核准",
+              "启用"
+            ],
+            [
+              "日常杂费 / 清洁用品",
+              "自定义子分类",
+              "启用"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "新增分类名称",
+          "value": "例如：设备清洗",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "放在哪个大类",
+          "value": "日常杂费",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "已使用分类不能直接删除，改名也要保留历史。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "新增分类",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R06",
+        "R07"
+      ],
+      "links": {
+        "新增后": "C08"
+      },
+      "rule": "经营费用与借款押金等资金往来不能混分类；不新增可执行计算公式。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I09.svg",
+      "png": "png/I09.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 436
+        },
+        {
+          "type": "field",
+          "top": 436,
+          "bottom": 535
+        },
+        {
+          "type": "field",
+          "top": 535,
+          "bottom": 634
+        },
+        {
+          "type": "notice",
+          "top": 634,
+          "bottom": 718
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "title": "补充字段设置",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "为哪种记录加字段",
+          "value": "买货记录",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "字段名称",
+          "value": "送货车牌",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "填写类型",
+          "value": "简短文字",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "是否必填",
+          "items": [
+            "选填",
+            "必填"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "显示顺序",
+          "value": "3",
+          "kind": "number",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "新规则只作用于新版本单据，旧记录仍能读取。",
+          "tone": "neutral"
+        },
+        {
+          "type": "rows",
+          "title": "现有字段",
+          "items": [
+            [
+              "送货备注",
+              "简短文字 · 选填",
+              "编辑"
+            ]
+          ]
+        }
+      ],
+      "cta": "保存字段配置",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R02",
+        "R07"
+      ],
+      "links": {
+        "查看表单": "C02"
+      },
+      "rule": "允许文字、数字、日期和单选；补充字段不参与利润公式，不执行用户脚本。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 912,
+      "svg": "svg/I10.svg",
+      "png": "png/I10.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "choice",
+          "top": 407,
+          "bottom": 500
+        },
+        {
+          "type": "field",
+          "top": 500,
+          "bottom": 599
+        },
+        {
+          "type": "notice",
+          "top": 599,
+          "bottom": 683
+        },
+        {
+          "type": "rows",
+          "top": 683,
+          "bottom": 805
+        }
+      ]
+    },
+    {
+      "id": "I11",
+      "title": "超市扣费规则",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "生效中的规则",
+          "items": [
+            [
+              "中山路店 · 超市前台",
+              "退款后净额 ×6%",
+              "11月1日起"
+            ],
+            [
+              "万达店 · 超市前台",
+              "退款后净额 ×5%",
+              "11月1日起"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "历史版本",
+          "items": [
+            [
+              "中山路店 · 已结束",
+              "保留当时口径与费率",
+              "只读"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "新规则不能改写以前的单据。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "新增生效规则",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 财务授权人",
+      "requirements": [
+        "R08"
+      ],
+      "links": {
+        "新增": "I12",
+        "历史": "I12"
+      },
+      "rule": "同一门店渠道生效区间不可重叠；6%只是当前示例数据。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I11.svg",
+      "png": "png/I11.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 300
+        },
+        {
+          "type": "rows",
+          "top": 300,
+          "bottom": 422
+        },
+        {
+          "type": "notice",
+          "top": 422,
+          "bottom": 485
+        }
+      ]
+    },
+    {
+      "id": "I12",
+      "title": "设置超市扣费",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "适用门店",
+          "value": "中山路店",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "适用渠道",
+          "value": "超市前台",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "按哪个金额算",
+          "value": "退款后的净营业额",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "扣几个点",
+          "value": "6.00",
+          "kind": "number",
+          "hint": "%",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "从哪天开始",
+          "value": "2026-12-01",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "到哪天结束",
+          "value": "长期有效",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "结算和舍入",
+          "value": "按日计提，四舍五入到分",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "用900元试算",
+              "应扣54.00元"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "保存前检查时间冲突；旧单据仍使用旧规则。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "预览并保存新规则",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 财务授权人",
+      "requirements": [
+        "R08"
+      ],
+      "links": {
+        "返回": "I11",
+        "预览": "I19"
+      },
+      "rule": "退款规则、基数、日期和费率版本都要保存；历史快照页只读，不出现保存。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 1064,
+      "svg": "svg/I12.svg",
+      "png": "png/I12.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "field",
+          "top": 407,
+          "bottom": 531
+        },
+        {
+          "type": "field",
+          "top": 531,
+          "bottom": 630
+        },
+        {
+          "type": "field",
+          "top": 630,
+          "bottom": 729
+        },
+        {
+          "type": "field",
+          "top": 729,
+          "bottom": 828
+        },
+        {
+          "type": "summary",
+          "top": 828,
+          "bottom": 894
+        },
+        {
+          "type": "notice",
+          "top": 894,
+          "bottom": 957
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "title": "成员与权限",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "成员",
+          "items": [
+            [
+              "陈店长",
+              "中山路店 · 店长",
+              "编辑权限"
+            ],
+            [
+              "李股东",
+              "中山路、万达 · 只读",
+              "编辑权限"
+            ],
+            [
+              "周财务",
+              "授权门店 · 财务",
+              "编辑权限"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "邀请不等于自动开放全部门店。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "邀请新成员",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R01",
+        "R09"
+      ],
+      "links": {
+        "授权": "I14",
+        "邀请": "A01"
+      },
+      "rule": "管理员不能通过角色文字绕过后端授权；权限变更立即生效并留痕。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I13.svg",
+      "png": "png/I13.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 368
+        },
+        {
+          "type": "notice",
+          "top": 368,
+          "bottom": 431
+        }
+      ]
+    },
+    {
+      "id": "I14",
+      "title": "设置成员权限",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "成员",
+          "value": "李股东",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "角色",
+          "value": "股东 / 只读",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "check",
+          "label": "中山路店",
+          "checked": true
+        },
+        {
+          "type": "check",
+          "label": "万达店",
+          "checked": true
+        },
+        {
+          "type": "check",
+          "label": "城南店",
+          "checked": false
+        },
+        {
+          "type": "choice",
+          "label": "查看个人工资",
+          "items": [
+            "不允许",
+            "允许"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "choice",
+          "label": "导出账目",
+          "items": [
+            "不允许",
+            "允许"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "可以看汇总和授权明细；不能录入、核对或更正。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "保存权限",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R01",
+        "R06",
+        "R09"
+      ],
+      "links": {
+        "成员": "I13"
+      },
+      "rule": "可见门店、动作和字段是独立权限；不让店长给自己扩大范围。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I14.svg",
+      "png": "png/I14.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "check",
+          "top": 308,
+          "bottom": 356
+        },
+        {
+          "type": "check",
+          "top": 356,
+          "bottom": 404
+        },
+        {
+          "type": "check",
+          "top": 404,
+          "bottom": 452
+        },
+        {
+          "type": "choice",
+          "top": 452,
+          "bottom": 545
+        },
+        {
+          "type": "choice",
+          "top": 545,
+          "bottom": 638
+        },
+        {
+          "type": "notice",
+          "top": 638,
+          "bottom": 722
+        }
+      ]
+    },
+    {
+      "id": "I15",
+      "title": "员工档案",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "员工姓名",
+          "value": "王师傅",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "主要门店",
+          "value": "中山路店",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "是否跨店工作",
+          "items": [
+            "只在一家",
+            "跨店"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "field",
+          "label": "分摊依据",
+          "value": "本月确认固定比例",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "中山路店",
+              "60%"
+            ],
+            [
+              "万达店",
+              "40%"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "label": "状态",
+          "items": [
+            "在职",
+            "离职"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "不开发考勤或完整薪资计算，工资金额另行录入。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "保存员工资料",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 财务授权人",
+      "requirements": [
+        "R06"
+      ],
+      "links": {
+        "工资": "F04"
+      },
+      "rule": "员工跨店分摊每期需确认；离职保留历史工资，不硬删除。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 900,
+      "svg": "svg/I15.svg",
+      "png": "png/I15.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "choice",
+          "top": 308,
+          "bottom": 401
+        },
+        {
+          "type": "field",
+          "top": 401,
+          "bottom": 500
+        },
+        {
+          "type": "summary",
+          "top": 500,
+          "bottom": 614
+        },
+        {
+          "type": "choice",
+          "top": 614,
+          "bottom": 707
+        },
+        {
+          "type": "notice",
+          "top": 707,
+          "bottom": 791
+        }
+      ]
+    },
+    {
+      "id": "I16",
+      "title": "单位换算",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "原料",
+          "value": "鸡腿",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "基本单位",
+          "value": "kg",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "常用单位换算",
+              "1斤 = 0.5kg"
+            ]
+          ]
+        },
+        {
+          "type": "field",
+          "label": "新增采购单位",
+          "value": "箱",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "每箱等于多少基本单位",
+          "value": "10",
+          "kind": "number",
+          "hint": "kg",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "不同规格的箱需分别定义，不能只写“1箱”。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "保存换算版本",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员",
+      "requirements": [
+        "R02",
+        "R04"
+      ],
+      "links": {
+        "原料": "I06",
+        "期初": "I17"
+      },
+      "rule": "历史单据保存当时换算；修改不直接改变已过账库存。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I16.svg",
+      "png": "png/I16.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "summary",
+          "top": 308,
+          "bottom": 374
+        },
+        {
+          "type": "field",
+          "top": 374,
+          "bottom": 473
+        },
+        {
+          "type": "field",
+          "top": 473,
+          "bottom": 597
+        },
+        {
+          "type": "notice",
+          "top": 597,
+          "bottom": 660
+        }
+      ]
+    },
+    {
+      "id": "I17",
+      "title": "期初数据导入",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "action",
+          "title": "下载填写模板",
+          "sub": "门店、原料、数量、价值和日期",
+          "tone": "neutral",
+          "icon": "file"
+        },
+        {
+          "type": "action",
+          "title": "选择填好的文件",
+          "sub": "先检查，不会直接写进账里",
+          "tone": "neutral",
+          "icon": "upload"
+        },
+        {
+          "type": "rows",
+          "title": "检查结果示例",
+          "items": [
+            [
+              "可导入",
+              "23 行数据",
+              "通过"
+            ],
+            [
+              "第8行：缺少基本单位",
+              "补好后重新检查",
+              "待修改"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "还有错误行，当前不能确认导入。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "先修改并重新检查",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 财务",
+      "requirements": [
+        "R01",
+        "R04"
+      ],
+      "links": {
+        "手工录入": "E08"
+      },
+      "rule": "导入分试检、差异预览、确认；去重与切换日期明确，导入不能静默重复。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I17.svg",
+      "png": "png/I17.png",
+      "layoutBlocks": [
+        {
+          "type": "action",
+          "top": 110,
+          "bottom": 224
+        },
+        {
+          "type": "action",
+          "top": 224,
+          "bottom": 338
+        },
+        {
+          "type": "rows",
+          "top": 338,
+          "bottom": 528
+        },
+        {
+          "type": "notice",
+          "top": 528,
+          "bottom": 591
+        }
+      ]
+    },
+    {
+      "id": "I18",
+      "title": "其他扣费项目",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "field",
+          "label": "扣费名称",
+          "value": "场地管理费",
+          "kind": "text",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "field",
+          "label": "适用门店",
+          "value": "中山路店",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "choice",
+          "label": "怎样计算",
+          "items": [
+            "固定金额",
+            "按比例"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "field",
+          "label": "每期固定金额",
+          "value": "200.00",
+          "kind": "money",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "计费频次",
+          "value": "每月一次",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "开始生效",
+          "value": "2026-12-01",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "notice",
+          "text": "实际费用已录入时不能再重复自动生成。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "预览并保存扣费项",
+      "secondary": "",
+      "nav": "",
+      "role": "管理员 / 财务授权人",
+      "requirements": [
+        "R07",
+        "R08"
+      ],
+      "links": {
+        "返回": "I01"
+      },
+      "rule": "按比例时显示允许的基数与费率，不开放任意脚本或公式；生效版本与计提来源可追溯。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 868,
+      "svg": "svg/I18.svg",
+      "png": "png/I18.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "choice",
+          "top": 308,
+          "bottom": 401
+        },
+        {
+          "type": "field",
+          "top": 401,
+          "bottom": 500
+        },
+        {
+          "type": "field",
+          "top": 500,
+          "bottom": 599
+        },
+        {
+          "type": "field",
+          "top": 599,
+          "bottom": 698
+        },
+        {
+          "type": "notice",
+          "top": 698,
+          "bottom": 761
+        }
+      ]
+    },
+    {
+      "id": "I19",
+      "title": "扣费规则预览",
+      "module": "管理配置",
+      "sections": [
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "适用范围",
+              "中山路店 · 超市前台"
+            ],
+            [
+              "基数",
+              "退款后的净营业额"
+            ],
+            [
+              "费率",
+              "6.00%"
+            ],
+            [
+              "生效时间",
+              "2026-12-01起"
+            ],
+            [
+              "结算方式",
+              "按日计提，四舍五入到分"
+            ]
+          ]
+        },
+        {
+          "type": "hero",
+          "label": "用900元试算",
+          "value": "应扣 ¥54.00",
+          "sub": "试算数据，不产生真实账目",
+          "tone": "neutral"
+        },
+        {
+          "type": "notice",
+          "text": "检查与现有生效区间是否冲突，原历史单不改变。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "确认保存新版本",
+      "secondary": "返回修改",
+      "nav": "",
+      "role": "管理员 / 财务授权人",
+      "requirements": [
+        "R08"
+      ],
+      "links": {
+        "保存": "I11",
+        "修改": "I12"
+      },
+      "rule": "冲突时不能保存；成功后保留版本和操作者；历史只读页不提供修改入口。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/I19.svg",
+      "png": "png/I19.png",
+      "layoutBlocks": [
+        {
+          "type": "summary",
+          "top": 110,
+          "bottom": 382
+        },
+        {
+          "type": "hero",
+          "top": 382,
+          "bottom": 520
+        },
+        {
+          "type": "notice",
+          "top": 520,
+          "bottom": 604
+        }
+      ]
+    },
+    {
+      "id": "J01",
+      "title": "票据与照片",
+      "module": "通用追溯",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "照片只作为凭证，不自动识别金额。",
+          "tone": "neutral"
+        },
+        {
+          "type": "attachment",
+          "title": "采购凭证 · 示例",
+          "sub": "CG-20261122-003"
+        },
+        {
+          "type": "rows",
+          "title": "可以补充",
+          "items": [
+            [
+              "拍照上传",
+              "拍清货品、数量和金额",
+              ""
+            ],
+            [
+              "从手机选照片",
+              "支持查看和移除未提交附件",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "已提交凭证的替换与删除会记录操作。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "添加票据",
+      "secondary": "",
+      "nav": "",
+      "role": "有本单据查看或编辑权限的成员",
+      "requirements": [
+        "R02",
+        "R03",
+        "R07",
+        "R09"
+      ],
+      "links": {
+        "原单": "D02"
+      },
+      "rule": "附件下载重做授权；过期链接重新鉴权；不能用固定公开URL保存敏感票据。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/J01.svg",
+      "png": "png/J01.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "attachment",
+          "top": 173,
+          "bottom": 417
+        },
+        {
+          "type": "rows",
+          "top": 417,
+          "bottom": 607
+        },
+        {
+          "type": "notice",
+          "top": 607,
+          "bottom": 670
+        }
+      ]
+    },
+    {
+      "id": "J02",
+      "title": "这笔谁改过",
+      "module": "通用追溯",
+      "sections": [
+        {
+          "type": "timeline",
+          "items": [
+            [
+              "11月22日 18:20",
+              "周财务核对通过",
+              "生成入账与库存流水"
+            ],
+            [
+              "11月22日 18:10",
+              "陈店长提交",
+              "买货210.00元"
+            ],
+            [
+              "11月22日 18:05",
+              "陈店长保存草稿",
+              "鸡腿、鸭翅两项"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "更正、退回和规则变化都有记录，原单不会消失。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "授权查看人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "原单": "D02"
+      },
+      "rule": "只显示本单据和授权范围；审计不可由普通录入人员删改。",
+      "context": "CG-20261122-003",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/J02.svg",
+      "png": "png/J02.png",
+      "layoutBlocks": [
+        {
+          "type": "timeline",
+          "top": 110,
+          "bottom": 434
+        },
+        {
+          "type": "notice",
+          "top": 434,
+          "bottom": 518
+        }
+      ]
+    },
+    {
+      "id": "J03",
+      "title": "导出记录",
+      "module": "通用追溯",
+      "sections": [
+        {
+          "type": "field",
+          "label": "导出哪份报表",
+          "value": "利润和成本",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "门店",
+          "value": "授权门店",
+          "kind": "select",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "时间范围",
+          "value": "11月1日—22日",
+          "kind": "date",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "rows",
+          "title": "最近任务",
+          "items": [
+            [
+              "11月利润报表",
+              "已完成 · 可下载",
+              "查看"
+            ],
+            [
+              "今日买货明细",
+              "正在生成",
+              "请稍等"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "导出同样遵守门店和工资权限。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "生成导出文件",
+      "secondary": "",
+      "nav": "",
+      "role": "有导出权限的成员",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "来源报表": "K02"
+      },
+      "rule": "下载时再鉴权；过期可重新生成；无个人工资权限的文件不得带个人工资列。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/J03.svg",
+      "png": "png/J03.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 308
+        },
+        {
+          "type": "field",
+          "top": 308,
+          "bottom": 407
+        },
+        {
+          "type": "rows",
+          "top": 407,
+          "bottom": 597
+        },
+        {
+          "type": "notice",
+          "top": 597,
+          "bottom": 660
+        }
+      ]
+    },
+    {
+      "id": "J04",
+      "title": "没填完的记录",
+      "module": "通用追溯",
+      "sections": [
+        {
+          "type": "rows",
+          "title": "草稿",
+          "items": [
+            [
+              "买货 · 鸡腿和鸭翅",
+              "存在手机上 · 尚未上传",
+              "继续填写"
+            ],
+            [
+              "花销 · 清洁用品",
+              "已同步草稿 · 未提交",
+              "继续填写"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "草稿不算进经营报表，也不增加库存。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "新记一笔",
+      "secondary": "",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R02",
+        "R03",
+        "R07",
+        "R09"
+      ],
+      "links": {
+        "买货草稿": "C02",
+        "花销草稿": "C08"
+      },
+      "rule": "本地和同步草稿状态明确；账号隔离，离线重试不能重复记账。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/J04.svg",
+      "png": "png/J04.png",
+      "layoutBlocks": [
+        {
+          "type": "rows",
+          "top": 110,
+          "bottom": 300
+        },
+        {
+          "type": "notice",
+          "top": 300,
+          "bottom": 363
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "还没有记录",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "empty",
+          "icon": "receipt",
+          "title": "今天还没有买货记录",
+          "sub": "买了货以后，点下面的大按钮记一笔。"
+        },
+        {
+          "type": "notice",
+          "text": "未录入不等于花了0元；今天没有采购可明确标记。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "买货记一笔",
+      "secondary": "今天确实没有买货",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "links": {
+        "录入": "C02"
+      },
+      "rule": "无采购确认与缺失状态分开存储，不用空列表自动推成0。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S01.svg",
+      "png": "png/S01.png",
+      "layoutBlocks": [
+        {
+          "type": "empty",
+          "top": 110,
+          "bottom": 343
+        },
+        {
+          "type": "notice",
+          "top": 343,
+          "bottom": 427
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "正在读取",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "skeleton",
+          "count": 3
+        },
+        {
+          "type": "notice",
+          "text": "正在读取已保存的记录，请稍等。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "全部成员",
+      "requirements": [
+        "R09"
+      ],
+      "links": {},
+      "rule": "骨架不显示伪造金额；读取失败转S03，不能无限旋转。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S02.svg",
+      "png": "png/S02.png",
+      "layoutBlocks": [
+        {
+          "type": "skeleton",
+          "top": 110,
+          "bottom": 482
+        },
+        {
+          "type": "notice",
+          "top": 482,
+          "bottom": 545
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "这次没能读到",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "empty",
+          "icon": "cloud",
+          "title": "暂时没能读到记录",
+          "sub": "请检查网络后再试，已经保存的账不会清空。"
+        },
+        {
+          "type": "notice",
+          "text": "不要把加载失败显示成“没有记录”。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "重新读取",
+      "secondary": "返回上页",
+      "nav": "",
+      "role": "全部成员",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "重试": "D01"
+      },
+      "rule": "数据读取失败与空数据分开；错误提示不暴露内部堆栈。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S03.svg",
+      "png": "png/S03.png",
+      "layoutBlocks": [
+        {
+          "type": "empty",
+          "top": 110,
+          "bottom": 365
+        },
+        {
+          "type": "notice",
+          "top": 365,
+          "bottom": 428
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "暂时没有网络",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "empty",
+          "icon": "cloud",
+          "title": "内容还没上传",
+          "sub": "已先保存在这台手机上，联网后再上传。"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "买货草稿",
+              "鸡腿、鸭翅 · 210.00元"
+            ],
+            [
+              "保存位置",
+              "当前手机"
+            ],
+            [
+              "入账状态",
+              "还没有入账"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "只有服务器确认后，才显示“已记下”。",
+          "tone": "warning"
+        }
+      ],
+      "cta": "联网后重新上传",
+      "secondary": "继续修改",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "修改": "C02",
+        "成功": "C04"
+      },
+      "rule": "上传重试复用幂等键，草稿按账号隔离，不能声称已同步。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S04.svg",
+      "png": "png/S04.png",
+      "layoutBlocks": [
+        {
+          "type": "empty",
+          "top": 110,
+          "bottom": 343
+        },
+        {
+          "type": "summary",
+          "top": 343,
+          "bottom": 519
+        },
+        {
+          "type": "notice",
+          "top": 519,
+          "bottom": 582
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "没有查看权限",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "empty",
+          "icon": "lock",
+          "title": "这家店暂时不能查看",
+          "sub": "请联系管理员确认门店权限，或切换到已授权门店。"
+        }
+      ],
+      "cta": "选择已授权门店",
+      "secondary": "",
+      "nav": "",
+      "role": "无权成员",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "切店": "A02"
+      },
+      "rule": "无权限时不先泄露金额、姓名、附件缩略图；错误不等于没有数据。",
+      "context": "权限提醒",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S05.svg",
+      "png": "png/S05.png",
+      "layoutBlocks": [
+        {
+          "type": "empty",
+          "top": 110,
+          "bottom": 365
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "这段时间已结账",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "empty",
+          "icon": "lock",
+          "title": "11月账目已经锁定",
+          "sub": "可以查看明细，修改需走授权更正。"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "账期",
+              "2026年11月"
+            ],
+            [
+              "版本",
+              "月结版本 V1"
+            ],
+            [
+              "允许操作",
+              "查看 / 申请更正"
+            ]
+          ]
+        }
+      ],
+      "cta": "查看明细",
+      "secondary": "申请更正",
+      "nav": "",
+      "role": "授权查看人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "明细": "K03",
+        "更正": "H05"
+      },
+      "rule": "普通录入不得绕过锁账；开账或更正需原因、权限、审计和版本。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S06.svg",
+      "png": "png/S06.png",
+      "layoutBlocks": [
+        {
+          "type": "empty",
+          "top": 110,
+          "bottom": 343
+        },
+        {
+          "type": "summary",
+          "top": 343,
+          "bottom": 505
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "这里还没填完整",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "goods",
+          "name": "鸡腿",
+          "quantity": "",
+          "unit": "斤",
+          "price": "12.00",
+          "amount": "—",
+          "error": "数量还没填，填大于0的数"
+        },
+        {
+          "type": "notice",
+          "text": "先补上标记的地方，其他内容已经保留。",
+          "tone": "error"
+        },
+        {
+          "type": "choice",
+          "label": "付钱了吗？",
+          "items": [
+            "已经付了",
+            "还没付"
+          ],
+          "selected": -1
+        }
+      ],
+      "cta": "补好后继续核对",
+      "secondary": "",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "继续": "C02"
+      },
+      "rule": "错误关联对应字段；不清空已有正确输入；不只给红框；不能靠灰按钮让人猜原因。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S07.svg",
+      "png": "png/S07.png",
+      "layoutBlocks": [
+        {
+          "type": "goods",
+          "top": 110,
+          "bottom": 330
+        },
+        {
+          "type": "notice",
+          "top": 330,
+          "bottom": 393
+        },
+        {
+          "type": "choice",
+          "top": 393,
+          "bottom": 486
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "填写数字时",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "正在填写：鸡腿买了多少",
+          "tone": "neutral"
+        },
+        {
+          "type": "goods",
+          "name": "鸡腿",
+          "quantity": "10",
+          "unit": "斤",
+          "price": "12.00",
+          "amount": "120.00",
+          "focus": true
+        },
+        {
+          "type": "keypad",
+          "value": "10",
+          "total": "120.00"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {},
+      "rule": "键盘为平台交互示意，不要求开发自制键盘；焦点字段可见，主要操作随键盘避让。",
+      "context": "中山路店 · 今天",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S08.svg",
+      "png": "png/S08.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "goods",
+          "top": 173,
+          "bottom": 363
+        },
+        {
+          "type": "keypad",
+          "top": 363,
+          "bottom": 806
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "正在记下",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "result",
+          "title": "正在记下这笔",
+          "sub": "请稍等，不用再点一次",
+          "tone": "neutral"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "买货合计",
+              "210.00"
+            ],
+            [
+              "内容",
+              "鸡腿、鸭翅"
+            ],
+            [
+              "状态",
+              "等待服务器确认"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "还没有成功确认，暂不显示“已记下”。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {},
+      "rule": "按钮加载态防连点，服务器幂等；超时走查询结果或重试，不猜测成功。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S09.svg",
+      "png": "png/S09.png",
+      "layoutBlocks": [
+        {
+          "type": "result",
+          "top": 110,
+          "bottom": 343
+        },
+        {
+          "type": "summary",
+          "top": 343,
+          "bottom": 505
+        },
+        {
+          "type": "notice",
+          "top": 505,
+          "bottom": 568
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "这笔需要改一下",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "notice",
+          "text": "店长退回：鸭翅的数量与票据不一致。",
+          "tone": "warning"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "原记录",
+              "CG-20261122-003"
+            ],
+            [
+              "原合计",
+              "210.00"
+            ],
+            [
+              "状态",
+              "已退回，未入账"
+            ]
+          ]
+        },
+        {
+          "type": "rows",
+          "title": "需要检查的货品",
+          "items": [
+            [
+              "鸭翅",
+              "原填5斤，请对照票据确认",
+              "修改"
+            ]
+          ]
+        }
+      ],
+      "cta": "按提示修改",
+      "secondary": "",
+      "nav": "",
+      "role": "原录入人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "修改": "C02",
+        "票据": "J01"
+      },
+      "rule": "保留退回理由与版本；重新提交生成审核记录，不覆盖退回过程。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S10.svg",
+      "png": "png/S10.png",
+      "layoutBlocks": [
+        {
+          "type": "notice",
+          "top": 110,
+          "bottom": 173
+        },
+        {
+          "type": "summary",
+          "top": 173,
+          "bottom": 335
+        },
+        {
+          "type": "rows",
+          "top": 335,
+          "bottom": 457
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "有人刚改过这笔",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "empty",
+          "icon": "refresh",
+          "title": "记录有了新版本",
+          "sub": "你填写的内容已保留，先看看最新记录再决定怎样修改。"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "你的草稿版本",
+              "V2"
+            ],
+            [
+              "服务器最新版本",
+              "V3"
+            ],
+            [
+              "变化位置",
+              "鸭翅数量由5斤改为6斤"
+            ]
+          ]
+        }
+      ],
+      "cta": "查看最新记录",
+      "secondary": "保留我的草稿",
+      "nav": "",
+      "role": "编辑人",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "最新": "D02",
+        "草稿": "J04"
+      },
+      "rule": "不能用最后一次保存静默覆盖他人修改；版本冲突须明确处理。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S11.svg",
+      "png": "png/S11.png",
+      "layoutBlocks": [
+        {
+          "type": "empty",
+          "top": 110,
+          "bottom": 365
+        },
+        {
+          "type": "summary",
+          "top": 365,
+          "bottom": 541
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "经营数据未齐",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "已确认净营业额",
+          "value": "¥900.00",
+          "sub": "经营利润 暂不计算",
+          "tone": "neutral"
+        },
+        {
+          "type": "notice",
+          "text": "今天还缺原料领用和工资分摊，不能把缺项当0。",
+          "tone": "warning"
+        },
+        {
+          "type": "rows",
+          "title": "待补内容",
+          "items": [
+            [
+              "原料领用",
+              "尚未记录",
+              "E03"
+            ],
+            [
+              "工资分摊",
+              "当日分摊待核定",
+              "F04"
+            ]
+          ]
+        }
+      ],
+      "cta": "查看缺项",
+      "secondary": "",
+      "nav": "",
+      "role": "店长 / 财务 / 老板",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "领用": "E03",
+        "工资": "F04"
+      },
+      "rule": "缺失、不完整、暂估、已核定分别表达，不能用彩色正常利润误导。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S12.svg",
+      "png": "png/S12.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "notice",
+          "top": 248,
+          "bottom": 332
+        },
+        {
+          "type": "rows",
+          "top": 332,
+          "bottom": 522
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "经营出现亏损",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "hero",
+          "label": "今日经营利润",
+          "value": "−¥120.00",
+          "sub": "净营业额900.00 · 示例",
+          "tone": "neutral"
+        },
+        {
+          "type": "notice",
+          "text": "今天的成本费用高于净营业额，请查看构成。",
+          "tone": "error"
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "净营业额",
+              "900.00"
+            ],
+            [
+              "成本费用合计",
+              "1,020.00"
+            ]
+          ]
+        }
+      ],
+      "cta": "查看成本费用",
+      "secondary": "",
+      "nav": "",
+      "role": "老板 / 授权股东 / 财务",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "构成": "K02"
+      },
+      "rule": "负号与文字同时提示；只有需要注意的亏损金额可用红色，普通金额仍苹果黑。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S13.svg",
+      "png": "png/S13.png",
+      "layoutBlocks": [
+        {
+          "type": "hero",
+          "top": 110,
+          "bottom": 248
+        },
+        {
+          "type": "notice",
+          "top": 248,
+          "bottom": 311
+        },
+        {
+          "type": "summary",
+          "top": 311,
+          "bottom": 425
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "买货还没付款",
+      "module": "关键状态",
+      "sections": [
+        {
+          "type": "goods",
+          "name": "鸡腿",
+          "quantity": "30",
+          "unit": "kg",
+          "price": "12.00",
+          "amount": "360.00"
+        },
+        {
+          "type": "choice",
+          "label": "付钱了吗？",
+          "items": [
+            "已经付了",
+            "还没付"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "field",
+          "label": "欠哪家供应商",
+          "value": "老王食材",
+          "kind": "select",
+          "hint": "",
+          "required": true
+        },
+        {
+          "type": "summary",
+          "title": "",
+          "items": [
+            [
+              "本次应付",
+              "360.00"
+            ],
+            [
+              "已付",
+              "0.00"
+            ]
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "还没付款，不生成现金或银行付款流水。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "下一步，核对一下",
+      "secondary": "",
+      "nav": "",
+      "role": "录入人",
+      "requirements": [
+        "R02"
+      ],
+      "links": {
+        "继续": "C03",
+        "供应商": "I07"
+      },
+      "rule": "核对页需使用本页实际360元未付款数据，不复用210元已付样例。",
+      "context": "中山路店 · 11月22日",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/S14.svg",
+      "png": "png/S14.png",
+      "layoutBlocks": [
+        {
+          "type": "goods",
+          "top": 110,
+          "bottom": 300
+        },
+        {
+          "type": "choice",
+          "top": 300,
+          "bottom": 393
+        },
+        {
+          "type": "field",
+          "top": 393,
+          "bottom": 492
+        },
+        {
+          "type": "summary",
+          "top": 492,
+          "bottom": 606
+        },
+        {
+          "type": "notice",
+          "top": 606,
+          "bottom": 669
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "title": "组件：表单与反馈",
+      "module": "组件规范",
+      "sections": [
+        {
+          "type": "field",
+          "label": "普通字段",
+          "value": "清洁用品",
+          "kind": "text",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "获得焦点",
+          "value": "10",
+          "kind": "number",
+          "hint": "单位：斤",
+          "required": false
+        },
+        {
+          "type": "field",
+          "label": "错误字段",
+          "value": "",
+          "kind": "text",
+          "hint": "请填写名称",
+          "required": true,
+          "error": true
+        },
+        {
+          "type": "choice",
+          "label": "单选状态",
+          "items": [
+            "未选",
+            "已选"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "notice",
+          "text": "信息提示：内容已经保留。",
+          "tone": "neutral"
+        },
+        {
+          "type": "notice",
+          "text": "需要注意：还有一项没填。",
+          "tone": "warning"
+        },
+        {
+          "type": "notice",
+          "text": "错误提示：数量需大于0。",
+          "tone": "error"
+        }
+      ],
+      "cta": "主要操作",
+      "secondary": "次要操作",
+      "nav": "",
+      "role": "设计 / 开发",
+      "requirements": [
+        "R09"
+      ],
+      "links": {},
+      "rule": "普通字苹果黑；重点警示才用色。按钮含按下、禁用、加载；错误不能只靠颜色。",
+      "context": "静态组件规范",
+      "width": 390,
+      "height": 876,
+      "svg": "svg/U01.svg",
+      "png": "png/U01.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "field",
+          "top": 209,
+          "bottom": 333
+        },
+        {
+          "type": "field",
+          "top": 333,
+          "bottom": 457
+        },
+        {
+          "type": "choice",
+          "top": 457,
+          "bottom": 550
+        },
+        {
+          "type": "notice",
+          "top": 550,
+          "bottom": 613
+        },
+        {
+          "type": "notice",
+          "top": 613,
+          "bottom": 676
+        },
+        {
+          "type": "notice",
+          "top": 676,
+          "bottom": 739
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "title": "组件：卡片与状态",
+      "module": "组件规范",
+      "sections": [
+        {
+          "type": "action",
+          "title": "买货卡片",
+          "sub": "浅橙卡面，正常字苹果黑",
+          "tone": "purchase",
+          "icon": "cart"
+        },
+        {
+          "type": "action",
+          "title": "卖货卡片",
+          "sub": "无蓝色：浅玫瑰卡面",
+          "tone": "sales",
+          "icon": "store"
+        },
+        {
+          "type": "action",
+          "title": "花销卡片",
+          "sub": "浅紫卡面，颜色不代替文字",
+          "tone": "expense",
+          "icon": "receipt"
+        },
+        {
+          "type": "choice",
+          "label": "单据状态",
+          "items": [
+            "草稿",
+            "待核对",
+            "已入账"
+          ],
+          "selected": 1
+        },
+        {
+          "type": "notice",
+          "text": "已退回、已冲销、已锁账在详情明确写出。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "",
+      "secondary": "",
+      "nav": "",
+      "role": "设计 / 开发",
+      "requirements": [
+        "R09"
+      ],
+      "links": {},
+      "rule": "卡片阴影偏移轻、模糊局部；低端设备降级白卡，文字和输入不透明。",
+      "context": "已选浅彩磨砂 · 无蓝版",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/U02.svg",
+      "png": "png/U02.png",
+      "layoutBlocks": [
+        {
+          "type": "action",
+          "top": 110,
+          "bottom": 224
+        },
+        {
+          "type": "action",
+          "top": 224,
+          "bottom": 338
+        },
+        {
+          "type": "action",
+          "top": 338,
+          "bottom": 452
+        },
+        {
+          "type": "choice",
+          "top": 452,
+          "bottom": 545
+        },
+        {
+          "type": "notice",
+          "top": 545,
+          "bottom": 608
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "title": "组件：选择与弹层",
+      "module": "组件规范",
+      "sections": [
+        {
+          "type": "field",
+          "label": "商品搜索",
+          "value": "输入名称或最近使用",
+          "kind": "search",
+          "hint": "",
+          "required": false
+        },
+        {
+          "type": "sheet",
+          "title": "选择常买的货",
+          "items": [
+            "鸡腿 · 斤",
+            "鸭翅 · 斤",
+            "卤料 · 包"
+          ],
+          "selected": 0
+        },
+        {
+          "type": "notice",
+          "text": "底部面板支持明确关闭；不靠侧滑猜怎么退出。",
+          "tone": "neutral"
+        }
+      ],
+      "cta": "确定选择",
+      "secondary": "取消",
+      "nav": "",
+      "role": "设计 / 开发",
+      "requirements": [
+        "R09"
+      ],
+      "links": {
+        "选择后": "C02"
+      },
+      "rule": "面板是覆盖层而非嵌套卡片；搜索无结果可新增；不允许遮挡焦点和安全区。",
+      "context": "弹层独立画板",
+      "width": 390,
+      "height": 844,
+      "svg": "svg/U03.svg",
+      "png": "png/U03.png",
+      "layoutBlocks": [
+        {
+          "type": "field",
+          "top": 110,
+          "bottom": 209
+        },
+        {
+          "type": "sheet",
+          "top": 209,
+          "bottom": 505
+        },
+        {
+          "type": "notice",
+          "top": 505,
+          "bottom": 589
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "project_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3",
+  "commit_sha": "2bdcc6db680f4bf4834e9bc2ef015c359aa149fa",
+  "deployment_id": "appgdep_6b0441c4846c81919e3b6ec1a677dc7f",
+  "version_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3~appgver_f43e17c3d3408191bb511ad2f3ad0802",
+  "status": "succeeded",
+  "url": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site",
+  "reviewPath": "/review/iter02/index.html",
+  "audience": "owner-only",
+  "backendConnected": false,
+  "reviewContent": "Actual Taro screenshots using local synthetic fixtures; no interactive auth bypass"
+}

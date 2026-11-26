@@ -1,0 +1,11 @@
+{
+  "repository": "youzan/vant-weapp",
+  "url": "https://github.com/youzan/vant-weapp",
+  "observedOn": "2026-11-23",
+  "source": "GitHub repository HTML embedded public metadata stargazerCount",
+  "stars": 18483,
+  "version": "1.11.7",
+  "license": "MIT",
+  "adapter": "Direct native components in weapp; project-owned accessible H5 adapters; no third-party low-star port",
+  "realDeviceVerified": false
+}

@@ -1,0 +1,5 @@
+import type { ExportCreate,ExportTaskRecord,ExportTicket,PageResult,ActivityEntry,TraceQuery,TraceResult } from '@store-ledger/contracts';
+import { authorizedRequest } from './api';
+const path=(o:string)=>'/orgs/'+o+'/exports';
+export const exportsApi={create:(o:string,input:ExportCreate)=>authorizedRequest<ExportTaskRecord>(path(o),'POST',input),list:(o:string,cursor?:string)=>authorizedRequest<PageResult<ExportTaskRecord>>(path(o)+(cursor?'?cursor='+encodeURIComponent(cursor):''),'GET'),get:(o:string,id:string)=>authorizedRequest<ExportTaskRecord>(path(o)+'/'+id,'GET'),retry:(o:string,id:string,requestId:string)=>authorizedRequest<ExportTaskRecord>(path(o)+'/'+id+'/retry','POST',{requestId}),ticket:(o:string,id:string)=>authorizedRequest<ExportTicket>(path(o)+'/'+id+'/ticket','POST')};
+export const traceApi={get:(o:string,s:string,q:TraceQuery)=>authorizedRequest<TraceResult>('/orgs/'+o+'/stores/'+s+'/trace?kind='+q.kind+'&id='+q.id,'GET'),feed:(o:string,s:string,cursor?:string)=>authorizedRequest<PageResult<ActivityEntry>>('/orgs/'+o+'/stores/'+s+'/activity'+(cursor?'?cursor='+encodeURIComponent(cursor):''),'GET')};

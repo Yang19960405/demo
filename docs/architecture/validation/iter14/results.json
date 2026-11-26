@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-24",
+  "module": "ITER-14",
+  "status": "CODE_AND_OPERATIONS_DELIVERED; PERFORMANCE_AND_EXTERNAL_ACCEPTANCE_PENDING",
+  "uniquePassedChecks": 235,
+  "breakdown": {
+    "foundationAndClient": 21,
+    "realMysqlAndCrossStack": 187,
+    "h5": 23,
+    "operationsDistinctScenarios": 4
+  },
+  "repeatedChecksNotAdded": {
+    "finalReports": 15,
+    "finalExports": 16
+  },
+  "performance": {
+    "status": "target_not_met",
+    "rows": 1000000,
+    "stores": 30,
+    "concurrentReads": 50,
+    "listP95Ms": 2839,
+    "monthlyReportP95Ms": 21168,
+    "httpFailures": 0,
+    "monthlyProfitSqlReference": "79552.20"
+  },
+  "images": {
+    "api": "sha256:92af3c037c1339110794c720a610125f6cb7d7bf4e523ddd4477950cb5274d59",
+    "migrate": "sha256:36048870f5d9d9e590bade0954fb8f6837e05752465c0ce17acf970874fa4bc7",
+    "web": "sha256:fcbae8882f9a9de2816f80a595e076dbfc4b0482614b3595348d2253b7ea3489"
+  },
+  "models": 60,
+  "migrations": 11,
+  "nativePages": 36,
+  "nativeComponents": 7,
+  "productionPublished": false,
+  "githubCiExecuted": false,
+  "productionSchedulersInstalled": false,
+  "externalPending": [
+    "real WeChat credentials and consent text",
+    "production HTTPS API/domain/certificate and cloud access",
+    "iPhone/Android physical verification",
+    "1–2 real stores pilot and three-way reconciliation"
+  ],
+  "deferred": [
+    "ITER-09"
+  ],
+  "schemaChangedThisRound": false,
+  "primaryRepositoryCommittedOrPushed": false,
+  "webProbeFixMetadataOnly": true,
+  "webH5LayersEqualPriorVerifiedImage": true
+}

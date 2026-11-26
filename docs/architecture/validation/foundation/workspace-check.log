@@ -1,0 +1,150 @@
+$ pnpm typecheck && pnpm test && pnpm build
+$ pnpm build:packages && pnpm -r typecheck
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+Scope: 5 of 6 workspace projects
+packages/design-tokens typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/design-tokens typecheck: Done
+packages/theme typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json
+packages/theme typecheck: Done
+apps/miniapp typecheck$ pnpm theme:generate && tsc -p tsconfig.json --noEmit
+apps/miniapp typecheck: $ node scripts/generate-theme.mjs
+apps/api typecheck: Done
+apps/miniapp typecheck: Done
+$ pnpm build:packages && pnpm --filter @store-ledger/api test && node --test tests/foundation/*.test.mjs
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ pnpm build && node --import tsx --test test/*.test.ts
+$ tsc -p tsconfig.json
+✔ configuration fails closed without exposing credentials (1.227466ms)
+✔ HTTP envelopes, dependency failure, malformed JSON, request IDs and shutdown (190.243161ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 854.96793
+✔ platform theme converts logical dimensions once and maps native navigation (40.445284ms)
+✔ workspace boundaries remain platform independent (2.125551ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.723414
+$ pnpm build:packages && pnpm --filter @store-ledger/api build && pnpm --filter @store-ledger/miniapp build
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ tsc -p tsconfig.json
+$ pnpm theme:generate && taro build --type weapp
+$ node scripts/generate-theme.mjs
+👽 Taro v4.3.3
+
+Tips:
+1. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。
+
+
+
+ 
+
+
+s 0/6 modules 1 active 
+ babel-loader › src/app.config.ts
+
+
+s 0/6 modules 2 active 
+ babel-loader › src/app.tsx
+
+
+s 1/6 modules 5 active 
+ ...7f2acdf28e155970aa19/node_modules/@tarojs/webpack5-runner/dist/template/co
+mp.js
+
+
+ ....96_cl_50aeaf5d1a390e73da7ab09e146ced64/node_modules/postcss-loader/dist/c
+js.js
+
+
+ies 4/30 modules 21 active 
+ ...e@7.29.15/node_modules/@babel/runtime/helpers/esm/unsupportedIterableToArr
+ay.js
+
+
+ies 4/32 modules 27 active 
+ ...ss
+
+
+cies 11/36 modules 24 active 
+ ...@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/toPropertyK
+ey.js
+
+
+ncies 16/81 modules 64 active 
+ ...m/@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/toPrimiti
+ve.js
+
+
+ncies 29/91 modules 53 active 
+ javascript/esm|/workspace/demo/packages/contracts/dist/index.js
+
+
+ncies 40/105 modules 65 active 
+ ...de_modules/.pnpm/@tarojs+shared@4.3.3/node_modules/@tarojs/shared/dist/ind
+ex.js
+
+
+ncies 56/119 modules 62 active 
+ ...les/.pnpm/@babel+runtime@7.29.15/node_modules/@babel/runtime/helpers/esm/g
+et.js
+
+
+ncies 86/136 modules 50 active 
+ ...de_modules/.pnpm/@tarojs+shared@4.3.3/node_modules/@tarojs/shared/dist/uti
+ls.js
+
+
+ncies 135/145 modules 9 active 
+ ...3564a172f06e1ac23e255b8766/node_modules/css-loader/dist/runtime/noSourceMa
+ps.js
+
+
+ RemoveEmptyChunksPlugin
+
+
+ runtime requirements
+
+
+ CssMinimizerPlugin
+
+
+ RealContentHashPlugin
+
+
+✔ Webpack
+  Compiled successfully in 3.55s
+

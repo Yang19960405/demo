@@ -1,0 +1,8 @@
+{
+  "mysql_container": "store-ledger-mysql-1",
+  "container_port": 3306,
+  "database_url": "",
+  "files_root": "/srv/store-ledger/private",
+  "backup_certificate": "/secure/backup-public-certificate.pem",
+  "output": "/secure/backups/replace-with-new-name.slbackup"
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Store Ledger encrypted SQL and private files backup
+After=docker.service
+[Service]
+Type=oneshot
+# Install repository at /opt/store-ledger; dedicated Docker operator owns private configs.
+User=ledger-ops
+WorkingDirectory=/opt/store-ledger
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/store-ledger/scripts/ops/backup.py backup --config /etc/store-ledger/backup.json
+# output path must be new each run; rotate config/output with reviewed scheduler wrapper.

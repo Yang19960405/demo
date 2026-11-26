@@ -1,0 +1,63 @@
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 440ms
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter06_test_f8afa5d3d442" at "127.0.0.1:3306"
+
+Migration 202611230001_auth_init marked as applied.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter06_test_f8afa5d3d442" at "127.0.0.1:3306"
+
+5 migrations found in prisma/migrations
+
+Applying migration `202611230002_access_stores`
+Applying migration `202611230003_catalog_rules`
+Applying migration `202611240001_documents_workflow`
+Applying migration `202611240002_inventory_payables`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230002_access_stores/
+    └─ migration.sql
+  └─ 202611230003_catalog_rules/
+    └─ migration.sql
+  └─ 202611240001_documents_workflow/
+    └─ migration.sql
+  └─ 202611240002_inventory_payables/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Populated ITER-01 to ITER-02 migration preserves rows and backfills OWNER/STAFF/calendar correctly.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ real UI and MySQL: configure a unit/material then preview and save a configurable fee rule (10362.989143ms)
+✔ real mobile UI: opening → purchase with private receipt → consume → inventory → actual partial payment (16992.286998ms)
+✔ real UI preserves draft on version conflict, reloads current record, and fits small screens (5366.81413ms)
+✔ real return UI chooses original receipt lines and posts supplier credit with traceable stock movement (6996.97979ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32020.188668
+ITER06 isolated MySQL integration passed.
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。

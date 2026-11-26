@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": "mobile",
+    "width": 390,
+    "background": "rgb(194, 65, 12)",
+    "height": 54,
+    "fontSize": "16px",
+    "textColor": "rgb(29, 29, 31)",
+    "root": "16px",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "width": 1280,
+    "background": "rgb(194, 65, 12)",
+    "height": 54,
+    "fontSize": "16px",
+    "textColor": "rgb(29, 29, 31)",
+    "root": "16px",
+    "overflow": false
+  }
+]

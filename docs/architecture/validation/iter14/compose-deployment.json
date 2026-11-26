@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "actualCommand": "deploy.py apply",
+  "freshEmptyDatabaseBackup": true,
+  "migrations": 11,
+  "images": {
+    "api": "sha256:92af3c037c1339110794c720a610125f6cb7d7bf4e523ddd4477950cb5274d59",
+    "migrate": "sha256:36048870f5d9d9e590bade0954fb8f6837e05752465c0ce17acf970874fa4bc7",
+    "web": "sha256:fcbae8882f9a9de2816f80a595e076dbfc4b0482614b3595348d2253b7ea3489"
+  },
+  "tlsVolumeNonroot": true,
+  "verified": "HTTPS ready through real complete Compose stack",
+  "resourcesRemoved": true,
+  "productionPublished": false
+}

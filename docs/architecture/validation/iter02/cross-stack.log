@@ -1,0 +1,75 @@
+$ node scripts/test-auth-database.mjs --access --browser
+$ pnpm --filter "./packages/*" -r build
+Scope: 3 of 6 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/design-tokens build$ tsc -p tsconfig.json
+packages/design-tokens build: Done
+packages/theme build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/theme build: Done
+$ node ../../scripts/generate-prisma.mjs && tsc -p tsconfig.json
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 234ms
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter02_test_eebd9ec01c7e" at "127.0.0.1:3306"
+
+Migration 202611230001_auth_init marked as applied.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from ../../database/schema/schema.prisma.
+Datasource "db": MySQL database "iter02_test_eebd9ec01c7e" at "127.0.0.1:3306"
+
+2 migrations found in prisma/migrations
+
+Applying migration `202611230002_access_stores`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611230002_access_stores/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Populated ITER-01 to ITER-02 migration preserves rows and backfills OWNER/STAFF/calendar correctly.
+Controlled CLI bootstrap passed in isolated database; invitation output withheld.
+✔ real Taro UI → NestJS → isolated MySQL: create store, invite shareholder, join and revoke (5433.510913ms)
+✔ organization/store scope: anonymous, forged organization and unassigned store fail closed (974.177491ms)
+✔ fixed roles enforce read-only shareholders and reject management by manager/staff (952.192737ms)
+✔ cross-organization member/store IDs and injected fields cannot expand permissions (518.867089ms)
+✔ permissions are per-store: payroll and exports require independent explicit grants and field whitelist (289.325175ms)
+✔ member changes take effect with existing tokens and optimistic version rejects stale updates (287.833012ms)
+✔ membership suspension blocks old tokens and cannot be bypassed by joining again (274.488528ms)
+✔ owner/self protection prevents loss of the only administrator (137.183912ms)
+✔ disabled stores keep authorized history read-only and reject pending invite redemption (326.809893ms)
+✔ store creation is idempotent, grants only creator, and paginates without duplicates (236.30126ms)
+✔ calendar changes are future-effective and historical rule resolution is stable (141.210514ms)
+✔ invitation retries never persist/reveal the raw code again; revoke blocks redemption (242.821741ms)
+✔ invitation issuer invalidation prevents grants from being consumed later (178.700731ms)
+✔ revocation waits for an in-flight protected transaction, then fences later writes (474.998198ms)
+✔ first-login concurrency produces one case-sensitive identity and only token digests at rest (730.289958ms)
+✔ consent, schema, code replay and unauthenticated requests fail closed (89.184003ms)
+✔ one invitation admits one concurrent user; retry is idempotent and grants only assigned stores (339.315844ms)
+✔ invalid, expired and revoked invitations do not create membership or consume an invitation (260.049683ms)
+✔ a member cannot promote their role by redeeming another invitation (225.01928ms)
+✔ refresh rotates credentials; replay revokes the family and the revocation survives the error (181.276411ms)
+✔ concurrent reuse of one refresh credential cannot mint two active sessions (121.79542ms)
+✔ logout revokes current credentials, including expired access; account disabling blocks access (290.69708ms)
+✔ membership suspension removes organization/store context immediately (195.043261ms)
+✔ login throttling returns Retry-After without exchanging rejected input (80.801088ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7169.164177
+ITER02 isolated MySQL integration passed.
+已清理本次隔离测试库与一次性账号；开发数据库保持原样。

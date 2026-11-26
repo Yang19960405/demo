@@ -1,0 +1,13 @@
+{
+  "description": "多店账本：采购、库存与供应商往来",
+  "miniprogramRoot": "dist/",
+  "projectname": "store-ledger",
+  "appid": "wx7ea90fa74b4b01c8",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "condition": {}
+}

@@ -1,0 +1,24 @@
+import test from 'node:test';
+import { chromium, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { documentFixture } from './support/document-fixture.js';
+test('capture current daily purchase chain before usability changes', async t => {
+  const f=await documentFixture(t),directory='../../docs/design/usability-20261124/before';await mkdir(directory,{recursive:true});
+  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true});t.after(()=>browser.close());
+  const context=await browser.newContext({viewport:{width:390,height:844},locale:'zh-CN'});
+  await context.addInitScript(({tokens,userId,orgId,storeId})=>{localStorage.setItem('store-ledger:auth:v1',JSON.stringify({data:tokens}));localStorage.setItem('store-ledger:selection:v1:'+userId,JSON.stringify({data:{orgId,storeId}}));},{tokens:f.owner.tokens,userId:f.owner.context.user.id,orgId:f.org.orgId,storeId:f.org.storeId});
+  const page=await context.newPage();await page.route('**/api/v1/**',async route=>{const u=new URL(route.request().url());const r=await route.fetch({url:f.base+u.pathname+u.search});await route.fulfill({response:r});});
+  const steps:{file:string;description:string;height:number}[]=[];
+  async function capture(file:string,description:string,full=true){const height=await page.locator('.access-page').last().evaluate(e=>Math.ceil(e.getBoundingClientRect().height)+24);if(full)await page.setViewportSize({width:390,height:Math.max(height,844)});await page.screenshot({path:directory+'/'+file+'.png',fullPage:true});steps.push({file:file+'.png',description,height});await page.setViewportSize({width:390,height:844});}
+  await page.goto('http://127.0.0.1:5173/#/pages/store-home/index?orgId='+f.org.orgId);await expect(page.getByRole('button',{name:'采购、领用与记录',exact:true})).toBeVisible();await capture('01-home','选店之后还要在权限/管理入口中找到采购');
+  await page.getByRole('button',{name:'采购、领用与记录',exact:true}).click();await page.getByRole('button',{name:/^买货收货/}).click();
+  await page.getByRole('button',{name:/^供货商：/}).click();await page.getByRole('button',{name:'测试供货商',exact:true}).click();await page.getByRole('button',{name:'确定选择',exact:true}).click();
+  await page.getByRole('button',{name:'添加一项原料',exact:true}).click();await page.getByRole('button',{name:/^测试原料/}).click();await page.getByRole('button',{name:'确定选择',exact:true}).click();
+  await page.getByLabel('实收数量（kg）',{exact:true}).fill('30');await page.getByLabel('实际单价（元/kg）',{exact:true}).fill('12');await expect(page.getByText('¥360.00',{exact:true})).toBeVisible();await capture('02-filled','核心输入混在付款/配置/备注/票据/审计之间，提交按钮不可直接用');
+  await page.getByRole('button',{name:'保存草稿',exact:true}).click();await expect(page.getByRole('button',{name:'提交核对',exact:true})).toBeEnabled();await capture('03-saved','先保存，再提交，需要知道草稿与提交的区别');
+  await page.getByRole('button',{name:'提交核对',exact:true}).click();await expect(page.getByText('提交给复核人？',{exact:true})).toBeVisible();await capture('04-submit-confirm','提交按钮之后仍要再确认一次',false);await page.getByText('提交核对',{exact:true}).last().click();
+  await expect(page.locator('.auth-page__hero').getByText(/^待复核/)).toBeVisible();await page.getByRole('button',{name:'核对无误，确认入账',exact:true}).waitFor();await capture('05-review','本人有权记账仍进入第二轮复核画面');
+  await page.getByRole('button',{name:'核对无误，确认入账',exact:true}).click();await expect(page.getByText('确认入账？',{exact:true})).toBeVisible();await capture('06-post-confirm','入账按钮之后再次弹窗确认',false);await page.getByText('确认入账',{exact:true}).last().click();
+  await expect(page.locator('.auth-page__hero').getByText(/^已入账/)).toBeVisible();await capture('07-done','完成后缺少继续记下一笔的直接入口');
+  await writeFile(directory+'/steps.json',JSON.stringify({date:'2026-11-24',source:'current Taro + real NestJS/MySQL, synthetic fixtures, only WeChat exchange DI',steps,completionActionsAfterInput:5,buttonClicksFromStoreHome:13},null,2)+'\n');
+});

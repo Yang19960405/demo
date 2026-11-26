@@ -1,0 +1,6 @@
+page {
+  background: var(--color-page); color: var(--color-text);
+  font-family: var(--font-family); font-size: var(--font-body); line-height: var(--line-height);
+}
+view, button, text { box-sizing: border-box; }
+button { font-family: inherit; }

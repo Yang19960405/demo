@@ -1,0 +1,11 @@
+{
+  "project_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3",
+  "commit_sha": "374efb0ab1649c517ed88b798e2de6139a766759",
+  "archive": "/workspace/shared/store-ledger-iter13-preview.tar.gz",
+  "deployment_id": "appgdep_6b05662bce0c819186356286f4e1e28b",
+  "version_id": "appgprj_6b03e8fdd2048191b07a57a222d0aaa3~appgver_d8901d8107a4819195637d40f9eab67c",
+  "status": "succeeded",
+  "url": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site",
+  "review_url": "https://store-ledger-preview-1123-a7f6.dapperglade.chatgpt.site/review/iter13/index.html",
+  "audience": "original owner only; unchanged"
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "iteration": "ITER-02",
+  "automatedTests": {
+    "unitAndClient": 14,
+    "mysqlAndCrossStack": 24,
+    "browser": 18,
+    "total": 56
+  },
+  "populatedUpgradeProbe": "passed",
+  "controlledCliSmoke": "passed",
+  "builds": [
+    "api",
+    "weapp",
+    "h5"
+  ],
+  "wechatRealLoginVerified": false,
+  "wechatRealDeviceVerified": false,
+  "businessPayrollFilesExportImplemented": false,
+  "mainRepositoryCommitted": false,
+  "privatePreviewBackendConnected": false
+}

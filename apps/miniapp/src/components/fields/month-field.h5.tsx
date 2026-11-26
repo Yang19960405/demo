@@ -1,0 +1,4 @@
+import { useId } from 'react';
+import type { MonthFieldProps } from './month-field';
+import '../ui.scss';
+export default function MonthField({label,value,onChange,disabled=false}:MonthFieldProps){const id='month-'+useId().replace(/[^a-zA-Z0-9]/g,'');return <div className='ui-field'><label htmlFor={id}>{label}</label><input className='ui-field__input' id={id} type='month' min='2000-01' max='2100-12' value={value} disabled={disabled} onChange={e=>onChange(e.target.value)}/></div>;}
