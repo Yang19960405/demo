@@ -27,3 +27,8 @@ Name填写 `LEDGER_RELEASE_KEY`，Secret填写已准备的匹配公钥的私钥�
 ## 仍待完成
 
 服务器首次root安装/限定仓库Deployments写入令牌、实际附件链/目标机兼容与首个生产回执。GitHub发布密钥已验证，不再作为待办。当前环境对服务器22端口的普通TCP连接被拒绝，不能据此判断是远端服务还是网络策略原因；尚未SSH登录。固定源码/摘要的[一次安装脚本](../../deploy/bootstrap/install.sh)与[窄权限令牌说明](../../deploy/bootstrap/README.md)已准备。当前没有修改线上账目。
+
+
+## 首次下载故障与替代入口
+
+用户服务器截图为admin账号，raw.githubusercontent.com的curl在下载阶段报35/Connection reset by peer；提供的&&命令未启动安装器。已改为固定提交的GitHub Contents API（Accept: application/vnd.github.raw+json），本环境实际curl返回与已验证脚本完全相同的内容，并用bash -n检查命令语法。改用sudo -i执行安装器，避免admin权限和PM2_HOME差异。服务器侧安装、回执尚待实际执行，未提前标记完成。命令见[一次接入说明](../../deploy/bootstrap/README.md)。
