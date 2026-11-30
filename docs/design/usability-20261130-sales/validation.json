@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-11-30T20:33:29.514732+08:00",
+  "scope": "Sales entry hierarchy and inline channel configuration; isolated synthetic data only.",
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm build:h5",
+      "result": "passed",
+      "note": "Existing Webpack entry size warning remains."
+    },
+    {
+      "command": "pnpm --filter @store-ledger/miniapp build",
+      "result": "passed",
+      "nativeComponents": 7
+    },
+    {
+      "command": "node scripts/test-auth-database.mjs --sales",
+      "result": "passed",
+      "tests": 57
+    },
+    {
+      "command": "SALES_EVIDENCE_DIR=<isolated evidence> node scripts/test-auth-database.mjs --sales --sales-ui",
+      "result": "passed",
+      "tests": 10
+    },
+    {
+      "command": "impeccable detect --json --changed (cwd apps/miniapp)",
+      "result": "passed",
+      "findings": []
+    }
+  ],
+  "browserCases": [
+    "✔ real H5 owner: one amount → inline fee → post → original refund → 900/54/846 summary and receivable (6718.848408ms)",
+    "✔ real detail UI supports amount-only plus optional quantity pricing and a single final action (3204.213692ms)",
+    "✔ staff hands over sales once; authorized other reviewer sees fee and posts, shareholder stays read-only (4828.618361ms)",
+    "✔ uncertain response retains input and retries same command once; 320/390/1280 layouts keep final action visible (2883.328366ms)",
+    "✔ sales receipt automatically saves input and keeps failed file retry visible without requiring a note (2581.135815ms)",
+    "✔ empty channels offer direct setup; explicit zero preserves amount and posts once (3589.704397ms)",
+    "✔ channel percentage, base and period are explicit; uncertain creation retries the same request (3318.02518ms)",
+    "✔ staff without configured channels gets clear guidance and cannot create a fee rule (2146.688871ms)",
+    "✔ channel picker exposes creation and existing daily total leads directly to the original record (1480.52986ms)",
+    "✔ source-store channel setup and management retain the original entry workspace (1494.19854ms)"
+  ],
+  "mobileChecks": {
+    "viewports": [
+      320,
+      390,
+      1280
+    ],
+    "height": 844,
+    "horizontalOverflow": false,
+    "completionActionMinimumHeight": 48,
+    "amountAboveCompletionBar": true,
+    "initialMobileCompletionVisibleWithoutResize": true
+  },
+  "productionDeployed": false,
+  "productionBusinessWrites": false,
+  "notVerified": [
+    "WeChat device",
+    "Actual users usability trial",
+    "Deployment of this revision"
+  ]
+}

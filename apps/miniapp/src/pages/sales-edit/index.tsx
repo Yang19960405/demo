@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import { documentSaveSchema } from '@store-ledger/contracts';
-import type { DocumentAuditRecord, DocumentPreview, DocumentRecord, DocumentSave, ItemRecord, SaleInput, SalesContext, SalesPostingRecord, WorkflowPolicy } from '@store-ledger/contracts';
+import type { DocumentAuditRecord, DocumentPreview, DocumentRecord, DocumentSave, FeeRecord, ItemRecord, SaleInput, SalesContext, SalesPostingRecord, WorkflowPolicy } from '@store-ledger/contracts';
 import { allCatalog } from '../../services/catalog';
 import { documentApi } from '../../services/documents';
 import { salesApi } from '../../services/sales';
@@ -14,6 +14,8 @@ import type { ReceiptSource } from '../../services/files';
 import ReceiptUpload from '../../components/receipt-upload';
 import { businessNavigate, Button, Card, DateField, DecimalInput, Feedback, Field, Page, SelectionPanel, unitLabel, useOperation, useStorePage } from '../../features/ledger/shared';
 import { CustomFields, Quote, RuleNote } from '../../features/sales/shared';
+import ChannelSetup from '../../features/sales/channel-setup';
+import '../../features/sales/sales.scss';
 type Data = {
     doc: DocumentRecord;
     items: ItemRecord[];
@@ -40,7 +42,7 @@ export default function SalesEditPage() {
         key: string;
         input: DocumentSave;
         dirty: boolean;
-    } | null>(null), [picker, setPicker] = useState<Picker | null>(null), [showDate, setShowDate] = useState(false), [extras, setExtras] = useState(false), [quantities, setQuantities] = useState<string[]>([]), [validation, setValidation] = useState(''), [reason, setReason] = useState(''), [showReturn, setShowReturn] = useState(false), [showAudit, setShowAudit] = useState(false), [preview, setPreview] = useState<{
+    } | null>(null), [more, setMore] = useState(false), [channelSetup, setChannelSetup] = useState(false), [setupChannel, setSetupChannel] = useState(''), [quoteEpoch, setQuoteEpoch] = useState(0), [picker, setPicker] = useState<Picker | null>(null), [showDate, setShowDate] = useState(false), [extras, setExtras] = useState(false), [quantities, setQuantities] = useState<string[]>([]), [validation, setValidation] = useState(''), [reason, setReason] = useState(''), [showReturn, setShowReturn] = useState(false), [showAudit, setShowAudit] = useState(false), [preview, setPreview] = useState<{
         key: string;
         quote: DocumentPreview | null;
         error: string;
@@ -49,25 +51,42 @@ export default function SalesEditPage() {
         date: string;
         value: SalesContext;
     } | null>(null);
-    const keys = useRef<Record<string, string>>({}), modeDrafts = useRef<Record<string, Pick<SaleInput, 'amount' | 'lines'>>>({});
+    const contextSequence = useRef(0), keys = useRef<Record<string, string>>({}), modeDrafts = useRef<Record<string, Pick<SaleInput, 'amount' | 'lines'>>>({});
     const key = scope && row ? [scope.userId, scope.orgId, scope.store.id, row.id].join(':') : '', form = stored?.key === key ? stored : null, input = form?.input, sales = input?.sales, refund = row?.type === 'SALE_REFUND';
+    const activeForm = useRef({ key, date: input?.businessDate, version: row?.version }); activeForm.current = { key, date: input?.businessDate, version: row?.version };
     const draftScope = scope ? { userId: scope.userId, orgId: scope.orgId, storeId: scope.store.id } : null, kind = 'document:' + id;
     const editable = Boolean(scope && row && row.authorUserId === scope.userId && scope.store.actions.includes('record') && ['DRAFT', 'RETURNED'].includes(row.status));
     const selfPost = scope?.role === 'OWNER' && data?.policy.allowOwnerSelfReview, canReview = scope && row && scope.store.actions.includes('review') && (row.authorUserId !== scope.userId || selfPost);
     useEffect(() => { setPicker(null); setValidation(''); setReason(''); if (!row || !draftScope)
         return; const draft = documentSaveSchema.safeParse(workspace.draft(draftScope, kind)); const restored = draft.success && draft.data.version === row.version && Boolean(draft.data.sales); const value = restored ? draft.data : inputFor(row); setStored({ key, input: value, dirty: restored }); setQuantities(value.sales!.lines.filter(l => Boolean(l.quantity || l.unitPrice)).map(l => l.id)); if(stored?.key!==key)setExtras(Boolean(value.note) && !refund); }, [key, row?.version]);
-    const priceKey = input ? JSON.stringify([key, input.version, input.businessDate, input.sourceDocumentId, input.sales, refund ? input.note : '']) : '';
+    useEffect(() => { setMore(false); setChannelSetup(false); setShowDate(false); }, [key]);
+    const priceKey = input ? JSON.stringify([key, quoteEpoch, input.version, input.businessDate, input.sourceDocumentId, input.sales, refund ? input.note : '']) : '';
     useEffect(() => { let current = true; if (!scope || !row || !editable || !input)
         return; const value = input; const timer = setTimeout(() => { documentApi.preview(scope.orgId, scope.store.id, row.id, value).then(quote => { if (current)
         setPreview({ key: priceKey, quote, error: '' }); }).catch(error => { if (current)
         setPreview({ key: priceKey, quote: null, error: errorMessage(error) }); }); }, 350); return () => { current = false; clearTimeout(timer); }; }, [priceKey, editable]);
-    useEffect(() => { let current = true; if (!scope || !input?.businessDate)
-        return; const date = input.businessDate; salesApi.context(scope.orgId, scope.store.id, date).then(value => { if (current)
-        setDatedContext({ key, date, value }); }).catch(() => { if (current)
+    useEffect(() => { let current = true; const sequence = ++contextSequence.current; if (!scope || !input?.businessDate)
+        return; const date = input.businessDate; salesApi.context(scope.orgId, scope.store.id, date).then(value => { if (current && sequence === contextSequence.current)
+        setDatedContext({ key, date, value }); }).catch(() => { if (current && sequence === contextSequence.current)
         setDatedContext(null); }); return () => { current = false; }; }, [key, input?.businessDate]);
     const context = datedContext?.key === key && datedContext.date === input?.businessDate ? datedContext.value : data && data.context.businessDate === input?.businessDate ? data.context : null;
     const quote = editable ? (preview?.key === priceKey ? preview.quote?.sales : null) : data?.quote?.sales;
     const quoteError = preview?.key === priceKey ? preview.error : '';
+    const source = context?.sources.find(source => source.channel === sales?.channel);
+    const duplicateSummary = !refund && source?.mode === 'SUMMARY';
+    function openChannelSetup(channel = '') { setSetupChannel(channel); setChannelSetup(true); }
+    async function channelSaved(record: FeeRecord) {
+        if (!scope || !input?.businessDate || !row) return;
+        const snapshot = activeForm.current, revision = page.revision(), sequence = ++contextSequence.current;
+        const updated = await salesApi.context(scope.orgId, scope.store.id, input.businessDate);
+        if (contextSequence.current !== sequence || activeForm.current.key !== snapshot.key || activeForm.current.date !== snapshot.date || activeForm.current.version !== snapshot.version || page.revision() !== revision) return;
+        if (!updated.channels.includes(record.channel)) throw new ApiError('INPUT_VALIDATION_FAILED', '渠道已保存，但不适用于当前记账日期');
+        setDatedContext({ key, date: input.businessDate, value: updated });
+        const source = updated.sources.find(source => source.channel === record.channel);
+        if (source && source.mode !== sales?.mode) switchMode(source.mode, record.channel);
+        else saleChange({ channel: record.channel });
+        setQuoteEpoch(value => value + 1); setChannelSetup(false);
+    }
     function change(changes: Partial<DocumentSave>) { if (!form || !editable || !draftScope || operation.busy)
         return; const value = { ...form.input, ...changes, requestId: operationId() }; setValidation(''); setStored({ key, input: value, dirty: true }); workspace.saveDraft(draftScope, kind, value); }
     function saleChange(changes: Partial<SaleInput>) { if (sales)
@@ -155,11 +174,18 @@ export default function SalesEditPage() {
  <View className='ledger-context'><Text>{scope.store.name}</Text><Button className='ledger-quiet-button' disabled={operation.busy} onClick={() => setShowDate(!showDate)}>{input.businessDate} · 改日期</Button></View>{showDate && <DateField label={refund ? '退款记在哪一天？' : '记哪一天的营业额？'} value={input.businessDate ?? ''} disabled={operation.busy} onChange={value => change({ businessDate: value || null })}/>}
  {row.returnReason && <Feedback kind='conflict' title={'需要修改：' + row.returnReason}/>}
  {refund ? <Card title='原销售记录'><Text>{data.source?.businessDate} · {sales.channel}</Text><Text>原销售 ¥{data.source?.total} · 已退 ¥{data.sourcePosting?.refunded}</Text><Text className='auth-page__heading'>还可退 ¥{data.sourcePosting?.refundable}</Text></Card> : <>
- <Button className='ledger-supplier' disabled={operation.busy || !context?.channels.length} onClick={() => setPicker({ kind: 'channel' })}><Text>售卖渠道</Text><Text className='auth-page__heading'>{sales.channel || '点这里选择'} · 更换</Text></Button>
- {context?.sources.some(s => s.channel === sales.channel) && <Text className='auth-page__hint'>这个渠道这天已{context.sources.find(s => s.channel === sales.channel)?.mode === 'SUMMARY' ? '记过总额，请看原记录，避免再记一次' : '按商品记账，继续按商品填写'}。</Text>}
- {!context?.channels.length && <Text className='auth-page__hint'>还没有这个日期的售卖渠道，请负责人先设置扣费；没有扣点也可设为0。</Text>}
- <View className='ledger-context'><Text className='auth-page__heading'>{sales.mode === 'SUMMARY' ? '只记今天总额' : '按商品记'}</Text><Button className='ledger-quiet-button' disabled={operation.busy || Boolean(context?.sources.some(s => s.channel === sales.channel))} onClick={() => switchMode(sales.mode === 'SUMMARY' ? 'DETAIL' : 'SUMMARY')}>{sales.mode === 'SUMMARY' ? '改为按商品记' : '改为只记总额'}</Button></View>
+ <View className={'sales-channel' + (context?.channels.length ? ' sales-channel--configured' : '')}>
+   {context?.channels.length ? <><Button className='sales-channel__select' disabled={operation.busy} onClick={() => setPicker({ kind: 'channel' })}><View className='sales-channel__value'><Text className='sales-caption'>售卖渠道</Text><Text className='sales-section-title'>{sales.channel || '选择售卖渠道'}</Text></View><Text className='sales-caption'>{sales.channel ? '更换' : '请选择'}</Text></Button>
+     {scope.store.actions.includes('configure') && <Button className='sales-quiet' disabled={operation.busy} onClick={() => openChannelSetup()}>添加渠道</Button>}
+   </> : <><Text className='sales-section-title'>{context ? '先添加售卖渠道' : '正在读取售卖渠道'}</Text><Text className='sales-caption'>{scope.store.actions.includes('configure') ? '例如：超市收银、外卖、自营' : '请负责人设置渠道，已填金额会保留。'}</Text>{context && scope.store.actions.includes('configure') && <Button className='auth-page__action' disabled={operation.busy} onClick={() => openChannelSetup()}>添加渠道</Button>}</>}
+ </View>
+ {source && <View className='sales-source-note'><Text className='sales-caption'>{duplicateSummary ? '这个渠道当天已有总额，请查看原记录。' : '这个渠道当天按商品记账。'}</Text></View>}
  </>}
+ <View className='sales-amount-card'>
+ {!refund && <View className='sales-modes'>
+   <Button className={'sales-mode' + (sales.mode === 'SUMMARY' ? ' sales-mode--selected' : '')} accessibleName='改为只记总额' selected={sales.mode === 'SUMMARY'} disabled={operation.busy || Boolean(source)} onClick={() => switchMode('SUMMARY')}>只记总额</Button>
+   <Button className={'sales-mode' + (sales.mode === 'DETAIL' ? ' sales-mode--selected' : '')} accessibleName='改为按商品记' selected={sales.mode === 'DETAIL'} disabled={operation.busy || Boolean(source)} onClick={() => switchMode('DETAIL')}>按商品记</Button>
+ </View>}
  {(refund || sales.mode === 'SUMMARY') ? <DecimalInput label={refund ? '这次退了多少钱？' : '今天卖了多少钱？'} unit='元' value={sales.amount} placeholder={refund ? '填写实际退款金额' : '没有销售可填0'} disabled={operation.busy} onChange={amount => saleChange({ amount })}/> : <>
  {sales.lines.map(line => {
                         const old = row.data.sales?.lines.find(l => l.id === line.id), item = data.items.find(i => i.id === line.itemId), name = old?.snapshot.name ?? item?.name ?? '商品', unit = unitLabel(old && old.unitId === line.unitId ? old.snapshot.unitName : item?.units.find(u => u.unitId === line.unitId)?.name ?? '单位'), expanded = quantities.includes(line.id), automatic = Boolean(line.quantity && line.unitPrice);
@@ -174,11 +200,19 @@ export default function SalesEditPage() {
  {expanded && <>{(item?.units.length ?? 0) > 1 && <Button className='ledger-quiet-button' disabled={operation.busy} onClick={() => setPicker({ kind: 'unit', id: line.id })}>按{unit}填写 · 换单位</Button>}<View className='ledger-entry-fields'><DecimalInput label='卖了多少' unit={unit} scale={6} value={line.quantity} disabled={operation.busy} onChange={quantity => lineChange(line.id, { quantity, amount: line.unitPrice ? '' : line.amount })}/><DecimalInput label={'每' + unit + '多少钱'} unit='元' scale={8} value={line.unitPrice} disabled={operation.busy} onChange={unitPrice => lineChange(line.id, { unitPrice, amount: unitPrice ? '' : line.amount })}/></View></>}
  </View>;
                     })}<Button className='access-page__card' disabled={operation.busy} onClick={() => setPicker({ kind: 'item' })}>{sales.lines.length ? '再加一种商品' : '选择卖了哪些商品'}</Button></>}
+ </View>
  {refund && <Field label='为什么退款？（必填）' value={input.note} placeholder='例如：顾客退货' max={500} disabled={operation.busy} onChange={note => change({ note })}/>}
  <CustomFields fields={row.data.fields} values={input.customValues} extras={extras} disabled={operation.busy} onChange={(id, value) => change({ customValues: { ...input.customValues, [id]: value } })} onChoice={id => setPicker({ kind: 'field', id })}/>
- <Button className='ledger-disclosure' disabled={operation.busy} onClick={() => setExtras(!extras)}>{extras ? '收起补充内容' : '票据和补充内容（选填）'}</Button>{extras && <View className='ledger-section'>{!refund && <Field label='补充说明（选填）' value={input.note} placeholder='有需要说明的事写在这里' max={500} disabled={operation.busy} onChange={note => change({ note })}/>}<ReceiptUpload key={row.id + scope.userId} disabled={operation.busy} onUpload={upload}/><Button className='auth-page__link' disabled={operation.busy} onClick={() => void finish(true)}>先存着，下次再填</Button></View>}
- {scope.store.actions.includes('configure') && (!context?.channels.length || sales.mode === 'DETAIL' && !data.items.length) && <Button className='auth-page__link' onClick={() => businessNavigate(!context?.channels.length ? 'fee-rules' : 'catalog-edit', scope.orgId, undefined, !context?.channels.length ? {} : { kind: 'PRODUCT' })}>{!context?.channels.length ? '设置这个渠道的扣费（无扣费可设0）' : '添加售卖商品'}</Button>}
- <View className='ledger-complete sales-complete'><Text className='auth-page__hint'>{input.businessDate} · {sales.channel || '渠道待选'}</Text>{quote ? <Quote quote={quote} refund={refund}/> : <><Text className='auth-page__heading'>{quoteError || '填好后自动计算合计与扣费'}</Text><Text className='auth-page__hint'>{refund ? '退款沿用原单扣费规则。' : '金额与数量可按实际情况填写。'}</Text></>}<Button className='auth-page__action' disabled={operation.busy} loading={operation.busy} onClick={() => void finish()}>{selfPost ? (refund ? '确认记录退款' : '确认记账') : '交给负责人'}</Button></View>
+ <View className='sales-secondary-actions'><Button className='sales-quiet' accessibleName={extras ? '收起补充内容' : '票据、备注（选填）'} expanded={extras} disabled={operation.busy} onClick={() => setExtras(!extras)}>{extras ? '收起票据备注' : '票据、备注'}</Button><Button className='sales-quiet' expanded={more} disabled={operation.busy} onClick={() => setMore(!more)}>{more ? '收起其他操作' : '更多操作'}</Button></View>{extras && <View className='ledger-section'>{!refund && <Field label='补充说明（选填）' value={input.note} placeholder='有需要说明的事写在这里' max={500} disabled={operation.busy} onChange={note => change({ note })}/>}<ReceiptUpload key={row.id + scope.userId} disabled={operation.busy} onUpload={upload}/></View>}
+ {scope.store.actions.includes('configure') && sales.mode === 'DETAIL' && !data.items.length && <Button className='access-page__card' onClick={() => businessNavigate('catalog-edit', scope.orgId, undefined, { kind: 'PRODUCT' })}>添加售卖商品</Button>}
+ <View className='ledger-complete sales-complete'>
+   <View className='sales-total'><Text>{refund ? '本次退款' : '本次营业额'}</Text><Text className='sales-total__value'>{quote ? '¥' + (refund ? quote.refunds : quote.gross) : !sales.channel ? '先选渠道' : quoteError ? '暂未算出' : sales.amount || sales.lines.length ? '核算中' : '待填写'}</Text></View>
+   {quote && <View className='sales-caption sales-settlement'><View><Text>{refund ? '扣费退回' : '扣费'}</Text><Text className='sales-settlement__amount'>{quote.fee === null ? '待设置' : '¥' + (refund ? quote.fee.replace(/^-/, '') : quote.fee)}</Text></View><View><Text>{refund ? '应收减少' : '预计应结'}</Text><Text className='sales-settlement__amount'>{quote.expected === null ? '待核对' : '¥' + (refund ? quote.expected.replace(/^-/, '') : quote.expected)}</Text></View></View>}
+   {quote && <Text className='sales-caption'>{refund ? '记录退款，不会发起支付。' : '预计应结不是实际到账。'}{quote.rule ? ` ${quote.rule.percentage.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1')}% · ${quote.rule.period === 'MONTHLY' ? '按月合计' : '按日合计'}` : ''}</Text>}
+   {quoteError && sales.channel && (sales.amount || sales.lines.length > 0) && <Text className='sales-error'>{quoteError}</Text>}
+   {quote && !quote.rule && scope.store.actions.includes('configure') && !refund && <Button className='sales-quiet' onClick={() => openChannelSetup(sales.channel)}>设置这个渠道的扣点</Button>}
+   <Button className='auth-page__action' disabled={operation.busy || !sales.channel} loading={operation.busy} onClick={() => { if (duplicateSummary && source) businessNavigate('sales-edit', scope.orgId, source.documentId, { sourceStoreId: scope.store.id }); else void finish(); }}>{duplicateSummary ? '查看已记营业额' : selfPost ? (refund ? '确认记录退款' : '确认记账') : '交给负责人'}</Button>
+ </View>
  </> : <>
  <View className='auth-page__hero'><Text className='auth-page__hero-title'>{row.status === 'POSTED' ? '已记好了' : row.status === 'SUBMITTED' ? (canReview ? '等你确认' : '已交给负责人') : '需要修改'}</Text><Text>{scope.store.name} · {row.businessDate} · {row.data.sales?.channel}</Text></View>
  <Card title={refund ? '这笔退款' : '这笔营业额'}><View className='ledger-detail'><Text className='ledger-amount'>¥{row.total}</Text>{row.data.sales?.lines.map(line => <View className='ledger-detail' key={line.id}><Text>{line.snapshot.name} · ¥{line.amount}</Text>{line.quantity && <Text>{line.quantity}{unitLabel(line.snapshot.unitName)}{line.unitPrice ? ' · 每' + unitLabel(line.snapshot.unitName) + ' ¥' + line.unitPrice : ''}</Text>}</View>)}{row.data.note && <Text>说明：{row.data.note}</Text>}{row.data.fields.map(f => <Text key={f.id}>{f.name}：{row.data.customValues[f.id] || '未填'}</Text>)}</View></Card>
@@ -191,7 +225,9 @@ export default function SalesEditPage() {
  {row.files.map(file => <Button className='access-page__card' disabled={operation.busy} key={file.id} onClick={() => void operation.run(() => openReceipt(scope.orgId, scope.store.id, row.id, file))}>{file.name} · 查看票据</Button>)}
  {!editable && <><Button className='auth-page__link' onClick={() => setShowAudit(!showAudit)}>{showAudit ? '收起修改记录' : '看谁改过这笔'}</Button>{showAudit && data.audits.map(a => <Text className='auth-page__hint' key={a.id}>{a.actorName} · {a.action === 'post' ? '确认记账' : a.action === 'submit' ? '交给负责人' : a.action === 'return' ? '发回修改' : a.action === 'FILE' ? '添加票据' : '保存内容'} · {new Date(new Date(a.createdAt).getTime() + 28800000).toISOString().slice(0, 16).replace('T', ' ')}</Text>)}</>}
  {!editable && <Button className='access-page__card' onClick={() => businessNavigate('store-home', scope.orgId)}>回到门店</Button>}
- <Button className='auth-page__link' onClick={() => businessNavigate('sales', scope.orgId)}>看营业额与退款</Button>
- <SelectionPanel immediate open={Boolean(picker)} title={picker?.kind === 'channel' ? '选择售卖渠道' : picker?.kind === 'item' ? '选择卖了哪些商品' : picker?.kind === 'unit' ? '选择单位' : '选择一项'} options={options} value={null} onConfirm={choose} onClose={() => setPicker(null)}/>
- {row&&scope&&<Button className='access-page__card' onClick={()=>businessNavigate('trace',scope.orgId,row.id,{kind:'DOCUMENT',sourceStoreId:scope.store.id})}>查看这笔账的来龙去脉</Button>}<DocumentClosingActions scope={scope} doc={row} busy={operation.busy} report={page.report}/></View>}</Page>;
+ {!editable && <Button className='auth-page__link' onClick={() => businessNavigate('sales', scope.orgId)}>看营业额与退款</Button>}
+ {editable && more && <View className='sales-more ledger-section'><Button className='access-page__card' disabled={operation.busy} onClick={() => void finish(true)}>先存着，下次再填</Button><Button className='access-page__card' onClick={() => businessNavigate('sales', scope.orgId)}>看营业额与退款</Button>{scope.store.actions.includes('configure') && <Button className='access-page__card' onClick={() => businessNavigate('fee-rules', scope.orgId, undefined, { sourceStoreId: scope.store.id })}>管理渠道与扣点</Button>}</View>}
+ {channelSetup && editable && !refund && scope.store.actions.includes('configure') && <ChannelSetup key={key + input?.businessDate} scope={scope} date={input?.businessDate ?? ''} channel={setupChannel} onClose={() => setChannelSetup(false)} onSaved={channelSaved} />}
+ <SelectionPanel immediate open={Boolean(picker)} title={picker?.kind === 'channel' ? '选择售卖渠道' : picker?.kind === 'item' ? '选择卖了哪些商品' : picker?.kind === 'unit' ? '选择单位' : '选择一项'} options={options} value={picker?.kind === 'channel' ? sales?.channel ?? null : null} onConfirm={choose} onClose={() => setPicker(null)} {...(picker?.kind === 'channel' && scope.store.actions.includes('configure') ? { onCreate: () => { setPicker(null); openChannelSetup(); }, createLabel: '添加售卖渠道' } : {})}/>
+ {(!editable || more)&&row&&scope&&<Button className='access-page__card' onClick={()=>businessNavigate('trace',scope.orgId,row.id,{kind:'DOCUMENT',sourceStoreId:scope.store.id})}>查看这笔账的来龙去脉</Button>}{(!editable || more) && <DocumentClosingActions scope={scope} doc={row} busy={operation.busy} report={page.report}/>}</View>}</Page>;
 }

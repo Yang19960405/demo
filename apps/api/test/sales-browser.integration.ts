@@ -5,24 +5,24 @@ import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { chromium, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import type { LoginResult } from '@store-ledger/contracts';
+import type { DocumentRecord, LoginResult, StoreProfile } from '@store-ledger/contracts';
 import { salesFixture } from './support/sales-fixture.js';
-const evidence = '../../docs/architecture/validation/iter07';
-async function ui(t: TestContext) {
+const evidence = process.env.SALES_EVIDENCE_DIR ?? '../../docs/architecture/validation/iter07';
+async function ui(t: TestContext, configured = true) {
     const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium', headless: true });
     t.after(() => browser.close());
     const f = await salesFixture(t);
-    await f.rule();
+    if (configured) await f.rule();
     await mkdir(evidence, { recursive: true });
     async function pageFor(user: LoginResult = f.owner) { const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'zh-CN' }); await context.addInitScript(({ tokens, userId, orgId, storeId }) => { localStorage.setItem('store-ledger:auth:v1', JSON.stringify({ data: tokens })); localStorage.setItem('store-ledger:selection:v1:' + userId, JSON.stringify({ data: { orgId, storeId } })); }, { tokens: user.tokens, userId: user.context.user.id, orgId: f.org.orgId, storeId: f.org.storeId }); const page = await context.newPage(); await page.route('**/api/v1/**', async (route) => { const u = new URL(route.request().url()); const response = await route.fetch({ url: f.base + u.pathname + u.search }); await route.fulfill({ response }); }); return page; }
     const page = await pageFor();
     const go = (page: Page, route: string, id?: string) => page.goto('http://127.0.0.1:5173/#/pages/' + route + '/index?orgId=' + f.org.orgId + (id ? '&id=' + id : ''));
     return { ...f, page, pageFor, go };
 }
-async function shot(page: Page, name: string, full = false) { await page.waitForLoadState('networkidle'); if (full) {
+async function shot(page: Page, name: string, full = false) { await page.waitForLoadState('networkidle'); await page.evaluate(() => { (document.activeElement as HTMLElement)?.blur(); window.scrollTo(0, 0); }); if (full) {
     const height = await page.locator('.access-page').last().evaluate(e => Math.ceil(e.getBoundingClientRect().height) + 24);
     await page.setViewportSize({ width: 390, height: Math.max(height, 844) });
-} await page.screenshot({ path: evidence + '/' + name + '.png', fullPage: true }); if (full)
+} await page.screenshot({ path: evidence + '/' + name + '.png', fullPage: full }); if (full)
     await page.setViewportSize({ width: 390, height: 844 }); }
 async function begin(f: Awaited<ReturnType<typeof ui>>, page = f.page) { await f.go(page, 'store-home'); await page.getByRole('button', { name: /^记营业额/ }).click(); await expect(page.getByLabel('今天卖了多少钱？（元）', { exact: true })).toBeVisible(); }
 async function done(page: Page) { await page.getByRole('button', { name: '确认记账', exact: true }).click(); await expect(page.getByText('已记好了', { exact: true })).toBeVisible(); }
@@ -67,6 +67,8 @@ test('uncertain response retains input and retries same command once; 320/390/12
     await begin(f);
     await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('1000');
     await expect(page.getByText('¥940.00', { exact: true })).toBeVisible();
+    const initialAction = await page.getByRole('button', { name: '确认记账', exact: true }).boundingBox();
+    assert.ok(initialAction && initialAction.y + initialAction.height <= 844, 'completion is visible at the initial mobile size without resizing');
     for (const width of [320, 390, 1280]) {
         await page.setViewportSize({ width, height: 844 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -94,7 +96,139 @@ test('uncertain response retains input and retries same command once; 320/390/12
 
 
 test('sales receipt automatically saves input and keeps failed file retry visible without requiring a note',{timeout:60000},async t=>{
- const f=await ui(t),page=f.page;await begin(f);await f.go(page,'sales');await expect(page.getByText('超市 · 金额还没确认',{exact:true})).toBeVisible();await page.getByRole('button',{name:/^当天总额 · 没填完/}).click();await page.getByLabel('今天卖了多少钱？（元）',{exact:true}).fill('1000');await page.getByRole('button',{name:'票据和补充内容（选填）',exact:true}).click();
+ const f=await ui(t),page=f.page;await begin(f);await f.go(page,'sales');await expect(page.getByText('超市 · 金额还没确认',{exact:true})).toBeVisible();await page.getByRole('button',{name:/^当天总额 · 没填完/}).click();await page.getByLabel('今天卖了多少钱？（元）',{exact:true}).fill('1000');await page.getByRole('button',{name:'票据、备注（选填）',exact:true}).click();
  let attempts=0;await page.route('**/documents/*/files',async route=>{if(route.request().method()==='POST'&&++attempts===1){await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:{code:'DEPENDENCY_UNAVAILABLE',message:'票据暂时没有传上来，请重试',retryable:true},meta:{requestId:randomUUID()}})});return;}const u=new URL(route.request().url());const response=await route.fetch({url:f.base+u.pathname+u.search});await route.fulfill({response});});
  const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Zl1sAAAAASUVORK5CYII=','base64');await page.getByLabel('选择票据文件',{exact:true}).setInputFiles({name:'前台营业报表.png',mimeType:'image/png',buffer:bytes});await expect(page.getByRole('button',{name:'重试上传这张票据',exact:true})).toBeVisible();await expect(page.getByLabel('今天卖了多少钱？（元）',{exact:true})).toHaveValue('1000');await expect(page.getByLabel('补充说明（选填）',{exact:true})).toHaveValue('');await page.getByRole('button',{name:'重试上传这张票据',exact:true}).click();await expect(page.getByRole('button',{name:'前台营业报表.png · 查看票据',exact:true})).toBeVisible();await done(page);assert.equal(await f.db.privateAttachment.count({where:{storeId:f.org.storeId}}),1);assert.equal(await f.db.salesPosting.count({where:{storeId:f.org.storeId}}),1);
+});
+
+
+test('empty channels offer direct setup; explicit zero preserves amount and posts once', { timeout: 60000 }, async t => {
+    const f = await ui(t, false), page = f.page;
+    await begin(f);
+    await expect(page.getByText('先添加售卖渠道', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '确认记账', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: '查看这笔账的来龙去脉', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '这张不需要了，取消草稿', exact: true })).toHaveCount(0);
+    await shot(page, '11-empty-channel');
+    await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('1000');
+    await page.getByRole('button', { name: '添加渠道', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: '添加售卖渠道', exact: true });
+    await dialog.getByLabel('渠道名称', { exact: true }).fill('超市收银');
+    await dialog.getByRole('button', { name: '保存并选用', exact: true }).click();
+    await expect(dialog.getByText('请选择“不扣点”或“按比例扣”', { exact: true })).toBeVisible();
+    assert.equal(await f.db.feeRule.count({ where: { storeId: f.org.storeId } }), 0);
+    await dialog.getByRole('button', { name: '不扣点', exact: true }).click();
+    await shot(page, '12-add-channel');
+    await dialog.getByRole('button', { name: '保存并选用', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('.sales-channel__select')).toContainText('超市收银');
+    await expect(page.getByLabel('今天卖了多少钱？（元）', { exact: true })).toHaveValue('1000');
+    await expect(page.locator('.sales-settlement').getByText('¥0.00', { exact: true })).toBeVisible();
+    await expect(page.locator('.sales-settlement').getByText('¥1000.00', { exact: true })).toBeVisible();
+    for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({ width, height: 844 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        const input = await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).boundingBox();
+        const footer = await page.locator('.sales-complete').boundingBox();
+        const action = await page.getByRole('button', { name: '确认记账', exact: true }).boundingBox();
+        assert.ok(input && footer && input.y + input.height <= footer.y, 'amount remains above the fixed completion bar');
+        assert.ok(action && action.height >= 48 && action.y + action.height <= 844);
+        await shot(page, '13-configured-' + width);
+    }
+    await done(page);
+    const rule = await f.db.feeRule.findFirstOrThrow({ where: { storeId: f.org.storeId } });
+    assert.equal(rule.rate.toFixed(8), '0.00000000');
+    assert.equal(await f.db.salesPosting.count({ where: { storeId: f.org.storeId } }), 1);
+});
+
+test('channel percentage, base and period are explicit; uncertain creation retries the same request', { timeout: 60000 }, async t => {
+    const f = await ui(t), page = f.page;
+    await begin(f);
+    await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('1000');
+    await expect(page.getByText('¥940.00', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '添加渠道', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: '添加售卖渠道', exact: true });
+    await dialog.getByLabel('渠道名称', { exact: true }).fill('外卖');
+    await dialog.getByRole('button', { name: '按比例扣', exact: true }).click();
+    await dialog.getByLabel('扣几个点（%）', { exact: true }).fill('10');
+    await dialog.getByRole('button', { name: '修改', exact: true }).click();
+    await dialog.getByRole('button', { name: '退款前金额', exact: true }).click();
+    await dialog.getByRole('button', { name: '按月合计', exact: true }).click();
+    await expect(dialog.getByLabel('从哪天生效', { exact: true })).toHaveValue(f.today);
+    const requests: unknown[] = [];
+    await page.route('**/catalog/fee-rules', async route => {
+        requests.push(route.request().postDataJSON());
+        const url = new URL(route.request().url()), response = await route.fetch({ url: f.base + url.pathname + url.search });
+        assert.equal(response.status(), 200);
+        if (requests.length === 1) await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'DEPENDENCY_UNAVAILABLE', message: '暂未收到渠道保存结果，请重试', retryable: true }, meta: { requestId: randomUUID() } }) });
+        else await route.fulfill({ response });
+    });
+    await dialog.getByRole('button', { name: '保存并选用', exact: true }).click();
+    await expect(dialog.getByText('暂未收到渠道保存结果，请重试', { exact: true })).toBeVisible();
+    await expect(dialog.getByLabel('渠道名称', { exact: true })).toHaveValue('外卖');
+    await dialog.getByRole('button', { name: '保存并选用', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    assert.equal(requests.length, 2); assert.deepEqual(requests[0], requests[1]);
+    await expect(page.getByLabel('今天卖了多少钱？（元）', { exact: true })).toHaveValue('1000');
+    await expect(page.getByText('¥900.00', { exact: true })).toBeVisible();
+    await expect(page.locator('.sales-complete')).toContainText('10%');
+    await shot(page, '14-percentage-channel');
+    const rule = await f.db.feeRule.findFirstOrThrow({ where: { storeId: f.org.storeId, channel: '外卖' } });
+    assert.equal(rule.rate.toFixed(8), '0.10000000'); assert.equal(rule.base, 'GROSS_SALES'); assert.equal(rule.period, 'MONTHLY');
+    assert.equal(await f.db.feeRule.count({ where: { storeId: f.org.storeId } }), 2);
+    await done(page);
+});
+
+test('staff without configured channels gets clear guidance and cannot create a fee rule', { timeout: 60000 }, async t => {
+    const f = await ui(t, false), staff = await f.member('STAFF'), page = await f.pageFor(staff);
+    await begin(f, page);
+    await expect(page.getByText('请负责人设置渠道，已填金额会保留。', { exact: true })).toBeVisible();
+    await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('500');
+    await expect(page.getByRole('button', { name: '交给负责人', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: '添加渠道', exact: true })).toHaveCount(0);
+    const response = await f.request(f.catalog + '/fee-rules', { requestId: randomUUID(), channel: '越权测试', base: 'NET_SALES', percentage: '0', period: 'DAILY', startsOn: f.today, endsBefore: null }, staff.tokens.accessToken);
+    assert.equal(response.status, 403); assert.equal(await f.db.feeRule.count({ where: { storeId: f.org.storeId } }), 0);
+    await shot(page, '15-staff-needs-channel');
+});
+
+test('channel picker exposes creation and existing daily total leads directly to the original record', { timeout: 60000 }, async t => {
+    const f = await ui(t), page = f.page;
+    await f.rule({ channel: '外卖', percentage: '0' });
+    const sale = await f.posted('1000'), draft = await f.create();
+    await f.go(page, 'sales-edit', draft.id);
+    await page.locator('.sales-channel__select').click();
+    await page.getByRole('dialog', { name: '选择售卖渠道', exact: true }).getByRole('button', { name: '添加售卖渠道', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: '添加售卖渠道', exact: true })).toBeVisible();
+    await page.getByRole('dialog', { name: '添加售卖渠道', exact: true }).getByRole('button', { name: '取消', exact: true }).click();
+    await page.locator('.sales-channel__select').click();
+    await page.getByRole('dialog', { name: '选择售卖渠道', exact: true }).getByRole('button', { name: '超市', exact: true }).click();
+    await expect(page.getByText('这个渠道当天已有总额，请查看原记录。', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '查看已记营业额', exact: true }).click();
+    await expect(page.getByText('已记好了', { exact: true })).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(sale.id));
+    assert.equal(await f.db.salesPosting.count({ where: { storeId: f.org.storeId } }), 1);
+});
+
+test('source-store channel setup and management retain the original entry workspace', { timeout: 60000 }, async t => {
+    const f = await ui(t), page = f.page;
+    const response = await f.request<StoreProfile>('/orgs/' + f.org.orgId + '/stores', { requestId: randomUUID(), name: '另一测试店', location: '', managerName: '', businessDayStart: '00:00' }, f.token);
+    assert.equal(response.status, 200); const store = response.data!;
+    const created = await f.request<DocumentRecord>('/orgs/' + f.org.orgId + '/stores/' + store.id + '/workflow/documents', { requestId: randomUUID(), type: 'SALE', businessDate: f.today }, f.token);
+    assert.equal(created.status, 200);
+    await page.goto('http://127.0.0.1:5173/#/pages/sales-edit/index?orgId=' + f.org.orgId + '&id=' + created.data!.id + '&sourceStoreId=' + store.id);
+    await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('250');
+    await page.getByRole('button', { name: '添加渠道', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: '添加售卖渠道', exact: true });
+    await dialog.getByLabel('渠道名称', { exact: true }).fill('本店收银');
+    await dialog.getByRole('button', { name: '不扣点', exact: true }).click();
+    await dialog.getByRole('button', { name: '保存并选用', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    assert.equal(await f.db.feeRule.count({ where: { storeId: store.id, channel: '本店收银' } }), 1);
+    assert.equal(await f.db.feeRule.count({ where: { storeId: f.org.storeId, channel: '本店收银' } }), 0);
+    await page.getByRole('button', { name: '更多操作', exact: true }).click();
+    await page.getByRole('button', { name: '管理渠道与扣点', exact: true }).click();
+    await expect(page.getByText('售卖渠道与扣点', { exact: true })).toBeVisible();
+    await expect(page.getByText('另一测试店', { exact: true }).last()).toBeVisible();
+    await expect(page.locator('.access-page').last().getByText('本店收银', { exact: true })).toBeVisible();
+    assert.equal(await page.evaluate(user => JSON.parse(localStorage.getItem('store-ledger:selection:v1:' + user)!).data.storeId, f.owner.context.user.id), f.org.storeId);
 });

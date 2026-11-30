@@ -6,7 +6,7 @@ import { feeInputSchema, feeReplaceSchema, feePreviewSchema } from '@store-ledge
 import { Page, Button, Consent, useAccessPage, useOperation } from '../../features/stores/shared';
 import { selectedCatalogStore } from '../../features/catalog/shared';
 import { catalogApi } from '../../services/catalog';
-import { operationId, workspace } from '../../services/access';
+import { accessApi, operationId, workspace } from '../../services/access';
 import { ApiError } from '../../services/api';
 import DecimalInput from '../../components/fields/decimal-input';
 import TextField from '../../components/fields/text-field';
@@ -17,8 +17,8 @@ type Data = { scope: StoreAccess; records: PageResult<FeeRecord> };
 type Form = { userId: string; storeId: string; requestId: string; replaceId: string | null; version: number; channel: string; base: 'NET_SALES' | 'GROSS_SALES'; percentage: string; period: 'DAILY' | 'MONTHLY'; startsOn: string; endsBefore: string; finite: boolean; grossSales: string; refunds: string };
 const baseLabels = { NET_SALES: '退款后的净营业额', GROSS_SALES: '退款前的销售额' }, periodLabels = { DAILY: '按日合计计提', MONTHLY: '按月合计计提' };
 export default function FeeRulesPage() {
-  const { orgId } = useRouter().params;
-  const page = useAccessPage<Data>(orgId, true, async (context, org) => { const scope = await selectedCatalogStore(context, org); return { scope, records: await catalogApi.fees(scope.orgId, scope.store.id) }; });
+  const { orgId, sourceStoreId } = useRouter().params;
+  const page = useAccessPage<Data>(orgId, true, async (context, org) => { const scope = sourceStoreId && org ? await accessApi.storeContext(org.orgId, sourceStoreId) : await selectedCatalogStore(context, org); return { scope, records: await catalogApi.fees(scope.orgId, scope.store.id) }; });
   const state = page.state, operation = useOperation(page.report, page.revision, page.clearError), [form, setForm] = useState<Form | null>(null), [trial, setTrial] = useState<FeePreviewResult | null>(null), [picker, setPicker] = useState<'base' | 'period' | null>(null);
   const scope = state ? { userId: state.context.user.id, orgId: state.data.scope.orgId, storeId: state.data.scope.store.id } : null;
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function FeeRulesPage() {
   }
   async function more() { if (!state?.data.records.nextCursor) return; const result = await operation.run(() => catalogApi.fees(state.data.scope.orgId, state.data.scope.store.id, state.data.records.nextCursor!)); if (result) page.updateData({ ...state.data, records: { items: [...state.data.records.items, ...result.items], nextCursor: result.nextCursor } }); }
   function reload() { if (scope) workspace.clearDraft(scope, 'fee-rule'); setForm(null); setTrial(null); void page.reload(); }
-  return <Page title={form && form.storeId === scope?.storeId ? form.replaceId ? '调整后续扣费' : '新增扣费规则' : '超市扣费规则'} loading={page.loading} error={page.error} reload={reload}>{state && <>
+  return <Page title={form && form.storeId === scope?.storeId ? form.replaceId ? '调整后续扣费' : '添加售卖渠道' : '售卖渠道与扣点'} loading={page.loading} error={page.error} reload={reload}>{state && <>
     <Text className='auth-page__heading'>{state.data.scope.store.name}</Text>
     {form && form.userId === scope?.userId && form.storeId === scope?.storeId ? <>
       {form.replaceId && <Text className='ui-field__hint'>原费率保留到新规则开始前；新日期须为未来日期，已记账的旧单据保持原快照。</Text>}
