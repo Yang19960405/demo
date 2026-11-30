@@ -8,6 +8,8 @@
 
 新增Web账号密码登录：无需微信配置，负责人开户后成员可在同一H5登录，保留已有门店/角色权限。[开户与部署步骤](docs/deployment/web-password.md) · [验证交接](docs/development/web-password.md)。原Sites地址仍是未连接后端的静态预览，不是正式业务入口。
 
+CI/CD已实现[一条指令交付](docs/development/ci-delivery.md)：`pnpm release`跟踪准确版本的检查、成品签名和服务器回执；原生PM2代理自动拉取、备份、更新与兼容恢复。本地已演练，真实GitHub发布授权/服务器首次接入及生产全链验收仍待完成，见[一次接入](docs/deployment/ci-delivery.md)及[方案](docs/deployment/ci-cd-plan.md)。用户另行服务器的网页/API已实测可达，原Sites仍为静态预览，两者不要混淆。
+
 ## 本地启动
 
 先安装 Node.js 24、pnpm 11.25.0 和带 Compose v2 的 Docker。
@@ -57,6 +59,10 @@ pnpm dev:miniapp
 | `pnpm test:documents` | 单据/复核/私有票据及身份/配置的隔离MySQL验证 |
 | `pnpm test:inventory:browser` | 49项隔离MySQL/真实前后端检查；先启动H5 |
 | `pnpm build` | 共享包 → API → 微信小程序 → H5 |
+| `pnpm release` | 明确发布已同步master的版本，等待可信服务器回执；首次接入后使用 |
+| `pnpm delivery:setup` | AI首次配置签名Secret并生成固定SHA/摘要的服务器接入脚本 |
+| `pnpm delivery:ci` | 执行完整隔离CI，需本地Docker/MySQL与浏览器 |
+| `pnpm test:delivery` | 交付协议与命令测试；真实PM2演练需候选包参数 |
 | `pnpm db:stop` | 停止本地数据库，保留数据卷 |
 | `pnpm db:validate` / `pnpm db:generate` | 真实Prisma工具入口；当前环境已通过，受限机器需配置验证后的引擎 |
 

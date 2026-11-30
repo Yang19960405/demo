@@ -41,7 +41,7 @@ export function configureHttp(app: INestApplication,config:AppConfig): void {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     const started=performance.now();if(config.accessLogs)response.on('finish',()=>console.info(JSON.stringify({event:'http',requestId:response.locals.requestId,method:request.method,route:request.route?.path??'unmatched',status:response.statusCode,durationMs:Math.round(performance.now()-started)})));
-    if(config.maintenance&&!['/api/v1/health/live','/api/v1/health/ready'].includes(request.path)){response.status(503).json({error:{code:errorCodes.dependencyUnavailable,message:'系统正在维护，已填写内容会保留，请稍后重试',retryable:true},meta:{requestId:response.locals.requestId!}});return;}
+    if(config.maintenance&&!['/api/v1/health/live','/api/v1/health/ready','/api/v1/health/version'].includes(request.path)){response.status(503).json({error:{code:errorCodes.dependencyUnavailable,message:'系统正在维护，已填写内容会保留，请稍后重试',retryable:true},meta:{requestId:response.locals.requestId!}});return;}
     next();
   });
   app.useGlobalFilters(new ApiExceptionFilter());

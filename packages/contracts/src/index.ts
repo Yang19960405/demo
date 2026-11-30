@@ -27,6 +27,7 @@ export interface ApiFailure {
   error: { code: ErrorCode; message: string; retryable: boolean; fields?: { path: string; message: string }[] };
   meta: ResponseMeta;
 }
+export interface BuildVersionStatus { sha: string | null }
 export interface HealthStatus { status: 'ok' }
 export interface ReadinessStatus { status: 'ready' }
 export function isHealthResponse(value: unknown): value is ApiSuccess<HealthStatus> {

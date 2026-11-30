@@ -63,11 +63,16 @@
     "test:password": "node scripts/test-auth-database.mjs --password",
     "test:password:ui": "node scripts/test-auth-database.mjs --password-ui",
     "auth:password": "pnpm --filter @store-ledger/api auth:password",
-    "test:password:upgrade": "node scripts/test-password-upgrade.mjs"
+    "test:password:upgrade": "node scripts/test-password-upgrade.mjs",
+    "release": "node scripts/delivery/release.mjs",
+    "delivery:ci": "node scripts/delivery/ci.mjs",
+    "test:delivery": "python3 -m unittest discover -s tests/delivery -p test_*.py -v && node --test tests/delivery/*.test.mjs",
+    "delivery:setup": "node scripts/delivery/setup.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
     "@types/node": "24.10.1",
+    "pm2": "7.1.2",
     "typescript": "6.0.3"
   }
 }

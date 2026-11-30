@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-30",
+  "scope": "OPS-DELIVERY",
+  "source": "uncommitted workspace based on d583806f1a64e9f3d49e5ad74b8caffb3d632325; local-only artifact, never published",
+  "environment": {
+    "node": "24.19.0",
+    "pnpm": "11.25.0",
+    "prisma": "7.10.1",
+    "prismaEngine": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
+    "mysql": "isolated MySQL 8.4 Docker container",
+    "pm2": "7.1.2",
+    "nginx": "real pinned nginx container, loopback; no production connection"
+  },
+  "checks": {
+    "pnpm_check": "passed",
+    "protocol_python": {
+      "discovered": 24,
+      "passed": 23,
+      "skipped": 1,
+      "skipReason": "native candidate rehearsal is separate"
+    },
+    "release_setup_node": {
+      "passed": 3
+    },
+    "actionlint": "passed, v1.7.7 checksum verified",
+    "python_compileall": "passed",
+    "full_delivery_ci": "passed first complete run; rerunning final production-H5 server change",
+    "portable_candidate": "final smoke caught dev-server output deletion; fixed CI to serve production H5, rebuild pending",
+    "native_pm2_mysql_nginx_backup_restore": "rerunning latest sources"
+  },
+  "external": {
+    "github_workflow": "not yet run for this change",
+    "signing_secret": "not configured",
+    "server_installer": "not executed on real server",
+    "production_callback": "not verified",
+    "offsite_backup": "not configured",
+    "github_api_cli": "blocked by cloud egress policy; GitHub connector reads work"
+  }
+}

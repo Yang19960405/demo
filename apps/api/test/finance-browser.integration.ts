@@ -12,7 +12,7 @@ import { documentFixture } from './support/document-fixture.js';
 import { expensesFixture } from './support/expenses-fixture.js';
 const evidence='../../docs/architecture/validation/iter10';
 async function ui<T extends Omit<Awaited<ReturnType<typeof businessFixture>>,'unit'>>(t:TestContext,factory:(t:TestContext)=>Promise<T>){
- const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true});t.after(()=>browser.close());const f=await factory(t);await mkdir(evidence,{recursive:true});
+ const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium',headless:true});t.after(()=>browser.close());const f=await factory(t);await mkdir(evidence,{recursive:true});
  async function pageFor(user:LoginResult=f.owner){const context=await browser.newContext({viewport:{width:390,height:844},locale:'zh-CN'});await context.addInitScript(({tokens,userId,orgId,storeId})=>{localStorage.setItem('store-ledger:auth:v1',JSON.stringify({data:tokens}));localStorage.setItem('store-ledger:selection:v1:'+userId,JSON.stringify({data:{orgId,storeId}}));},{tokens:user.tokens,userId:user.context.user.id,orgId:f.org.orgId,storeId:f.org.storeId});const page=await context.newPage();await page.route('**/api/v1/**',async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:f.base+u.pathname+u.search});await route.fulfill({response});});return page;}
  const page=await pageFor(),go=(page:Page,route:string,id?:string)=>page.goto('http://127.0.0.1:5173/#/pages/'+route+'/index?orgId='+f.org.orgId+(id?'&id='+id:''));return{...f,page,pageFor,go};
 }

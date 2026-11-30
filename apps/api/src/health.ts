@@ -1,7 +1,8 @@
 import { Controller, Get, Inject, ServiceUnavailableException } from '@nestjs/common';
-import type { ApiSuccess, HealthStatus, ReadinessStatus } from '@store-ledger/contracts';
+import type { ApiSuccess, HealthStatus, ReadinessStatus, BuildVersionStatus } from '@store-ledger/contracts';
 import { mkdir,writeFile,unlink } from 'node:fs/promises';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { APP_CONFIG } from './config.js';
 import type { AppConfig } from './config.js';
@@ -9,10 +10,13 @@ import { Res } from '@nestjs/common';
 import { DATABASE_CHECK } from './database.js';
 import type { DatabaseCheck } from './database.js';
 
+const buildVersion = (() => { try { const value = JSON.parse(readFileSync(new URL('./release-version.json', import.meta.url), 'utf8')); return /^[a-f0-9]{40}$/.test(value.sha) ? value.sha as string : null; } catch { return null; } })();
 interface ResponseContext { locals: { requestId: string } }
 @Controller('health')
 export class HealthController {
   constructor(@Inject(DATABASE_CHECK) private readonly check: DatabaseCheck,@Inject(APP_CONFIG)private readonly config:AppConfig) {}
+  @Get('version')
+  version(@Res({ passthrough: true }) response: ResponseContext): ApiSuccess<BuildVersionStatus> { return { data: { sha: buildVersion }, meta: { requestId: response.locals.requestId } }; }
   @Get('live')
   live(@Res({ passthrough: true }) response: ResponseContext): ApiSuccess<HealthStatus> {
     return { data: { status: 'ok' }, meta: { requestId: response.locals.requestId } };

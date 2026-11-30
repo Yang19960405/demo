@@ -13,7 +13,7 @@ if (!url || !/^\/iter02_test_[a-f0-9]{12}$/.test(new URL(url).pathname)) throw n
 test('real H5 password flow: login, create shareholder, preserve permission boundaries, reset and self-change', async t => {
   const config = loadConfig({ NODE_ENV: 'test', DATABASE_URL: url }), db = createPrisma(url!);
   const app = await createApp(config); await app.listen(0, '127.0.0.1'); const api = await app.getUrl();
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true });
+  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium', headless: true });
   t.after(async () => { await browser.close(); await app.close(); await db.$disconnect(); });
   const username = '老板' + randomUUID().slice(0, 8), password = 'Synthetic-' + randomUUID();
   const org = await provisionPasswordOwner(db, { username, password, organizationName: '浏览器隔离测试账本', storeName: '示例熟食店' });
