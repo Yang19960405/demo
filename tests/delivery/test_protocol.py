@@ -94,6 +94,16 @@ class ProtocolTests(unittest.TestCase):
   with self.assertRaises(DeliveryError):f.tick()
   self.assertFalse(any(e[0]=='backup' for e in f.events))
   self.assertEqual(f.posts[-1],('failure',None,'preflight'))
+ def test_unexpected_error_after_apply_handoff_never_deletes_running_release(self):
+  f=self.fixture()
+  def committed_then_interrupted(m,target,before,compatible):
+   f.client.data['current']={'id':m['id'],'sha':m['sha'],'web':str(target/'web')}
+   f.client.data['active']=None
+   raise DeliveryError('synthetic interruption after durable commit')
+  with patch.object(f.client,'apply',side_effect=committed_then_interrupted):
+   with self.assertRaises(DeliveryError):f.tick()
+  self.assertTrue((Path(f.cfg['releasesDir'])/f.m['id']/'api/dist/main.js').is_file())
+  self.assertFalse(any(p[0]=='failure' for p in f.posts))
  def test_receipt_channel_required_before_stop(self):
   f=self.fixture();f.fail_receipt=True
   with self.assertRaises(DeliveryError):f.tick()

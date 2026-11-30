@@ -142,6 +142,7 @@ class Agent:
     if target.exists():fail('候选目录已存在，需核对上次发布现场')
     if shutil.disk_usage(target.parent).free<max(2*1024**3,m['archiveBytes']*5):fail('可用磁盘不足，保留现有版本')
     safe_extract(td/'ledger.tar.gz',target)
+    preflight=True
     try:
      if migrations(target/'database/migrations')!=m['migrations']:fail('包内迁移与签名清单不一致')
      if ENGINE not in run([target/'migration/schema-engine','--version']).decode():fail('目标平台不能运行匹配引擎')
@@ -153,9 +154,10 @@ class Agent:
      if download_only or self.cfg.get('downloadOnly',False):
       shutil.rmtree(target);return {'status':'verified','id':m['id']}
      self.receipt(m,'in_progress',(self.data.get('current') or {}).get('sha'),'preflight',strict=True)
+     preflight=False
      return self.apply(m,target,before,compatible)
     except Exception:
-     if not self.data.get('active'):
+     if preflight:
       shutil.rmtree(target,ignore_errors=True)
       self.receipt(m,'failure',(self.data.get('current') or {}).get('sha'),'preflight')
      raise
