@@ -12,6 +12,10 @@ on:
         description: Publish the tested Web/API package
         type: boolean
         default: false
+      checkSigning:
+        description: Verify the release key only, without deployment
+        type: boolean
+        default: false
       sha:
         description: Exact master commit (required for release)
         type: string
@@ -21,7 +25,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ inputs.release && 'production-release' || format('verify-{0}', github.ref) }}
+  group: ${{ inputs.checkSigning && 'signing-check' || (inputs.release && 'production-release' || format('verify-{0}', github.ref)) }}
   cancel-in-progress: ${{ !inputs.release }}
 jobs:
   prepare:
@@ -34,6 +38,7 @@ jobs:
       docs: ${{ steps.mode.outputs.docs }}
       release: ${{ steps.mode.outputs.release }}
       reuse: ${{ steps.mode.outputs.reuse }}
+      signing: ${{ steps.mode.outputs.signing }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -44,7 +49,7 @@ jobs:
         run: python3 scripts/delivery/prepare-workflow.py
   verify:
     needs: prepare
-    if: needs.prepare.outputs.docs != 'true' && needs.prepare.outputs.reuse == ''
+    if: needs.prepare.outputs.signing != 'true' && needs.prepare.outputs.docs != 'true' && needs.prepare.outputs.reuse == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -96,9 +101,23 @@ jobs:
           retention-days: 14
       - if: always()
         run: pnpm db:stop
+  check-signing:
+    needs: prepare
+    if: needs.prepare.outputs.signing == 'true' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && github.repository == 'Yang19960405/demo'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+      - name: Verify key against trusted public key
+        env:
+          LEDGER_RELEASE_KEY: ${{ secrets.LEDGER_RELEASE_KEY }}
+        run: python3 scripts/delivery/check_signing.py
   required:
     name: CI / required
-    needs: [prepare, verify]
+    needs: [prepare, verify, check-signing]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -107,9 +126,17 @@ jobs:
           DOCS: ${{ needs.prepare.outputs.docs }}
           REUSE: ${{ needs.prepare.outputs.reuse }}
           VERIFY: ${{ needs.verify.result }}
+          SIGNING: ${{ needs.prepare.outputs.signing }}
+          SIGNING_RESULT: ${{ needs.check-signing.result }}
         run: |
           test "$PREPARE" = success
-          if [ "$DOCS" = true ] || [ -n "$REUSE" ]; then test "$VERIFY" = skipped; else test "$VERIFY" = success; fi
+          if [ "$SIGNING" = true ]; then
+            test "$VERIFY" = skipped
+            test "$SIGNING_RESULT" = success
+          else
+            test "$SIGNING_RESULT" = skipped
+            if [ "$DOCS" = true ] || [ -n "$REUSE" ]; then test "$VERIFY" = skipped; else test "$VERIFY" = success; fi
+          fi
   publish:
     needs: [prepare, verify, required]
     if: always() && needs.required.result == 'success' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && github.repository == 'Yang19960405/demo' && needs.prepare.outputs.release == 'true'
