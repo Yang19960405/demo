@@ -42,3 +42,10 @@ CI.A/B/C整阶段完成与具体剩余项在[任务清单](../../../development/
 ## 最终增量保护
 
 9df2a9b只增加预检/应用交接状态隔离，防止更新器接管后异常被外层当成预检失败而删除可能运行中的版本。新增故障注入验证及全部交付协议测试已通过（25项Python发现、1项原生演练单独运行、3项Node）；该增量不改API/H5或打包逻辑。最新推送会按工作流自动复验，前述GitHub成功证据对应明确1812280快照，不能冒充后续SHA的运行结果。
+
+
+## 后续接入复核：网络已恢复
+
+用户完成环境操作后，当前实例revision3、unrestricted/enforced、observations_current=true；实际gh访问仓库成功，Actions运行可读。最新master 4bc6144的运行46372608637已completed/success，包含最终清理保护。
+
+实际再次执行delivery:setup和单独gh secret set，GitHub返回HTTP403、Resource not accessible by integration；Actions管理设置和Secrets元数据也被拒绝。网络阻塞已解除，当前剩余阻塞是GitHub集成的Secrets管理权限，发布密钥没有写入。为所有者准备600权限的本地密钥交接文件，不写入源码、日志或聊天正文；保存入口与后续核验见[接入复核](../../../development/ci-access-followup.md)。真实服务器仍未安装代理或发布。

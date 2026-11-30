@@ -18,7 +18,7 @@ try{
  writeFileSync('.cache/delivery/install-on-server.sh',script,{mode:0o700});chmodSync('.cache/delivery/install-on-server.sh',0o700);
  console.log('固定版本与摘要的接入脚本已准备：'+resolve('.cache/delivery/install-on-server.sh'));
  const repo=JSON.parse(run('gh',['api','repos/Yang19960405/demo']));if(!repo.permissions?.admin)throw new Error('首次配置需要本仓库管理授权。');
- const permissions=JSON.parse(run('gh',['api','repos/Yang19960405/demo/actions/permissions']));if(!permissions.enabled)throw Error('GitHub Actions尚未开启，需账号所有者首次启用。');
+ const workflow=JSON.parse(run('gh',['api','repos/Yang19960405/demo/actions/workflows/verify.yml']));if(workflow.state!=='active')throw Error('Delivery工作流尚未启用，需账号所有者首次启用。');
  run('gh',['secret','set','LEDGER_RELEASE_KEY','--repo','Yang19960405/demo'],readFileSync(key));
  console.log('GitHub发布签名已配置。固定版本服务器接入脚本：'+resolve('.cache/delivery/install-on-server.sh')+'\n安装时仅需一次窄权限部署状态令牌，勿发送到聊天；实际接入前还会验证服务器下载通道。');
 }catch(error){console.error(error.message);process.exitCode=1;}
