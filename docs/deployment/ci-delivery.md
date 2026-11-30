@@ -54,6 +54,6 @@ systemctl list-timers ledger-delivery.timer ledger-delivery-backup.timer
 
 轮询为每五分钟（另加少量随机错峰）；备份为北京时间每日03:30及每次更新前；两者共用排他锁。当前每天备份存本机，未承诺15分钟RPO或异地容灾；异地副本需要真实存储目的地及授权，当前没有自动配置。不会擅自删除经营账/票据或历史备份；磁盘空间不足时停止发版并保留当前服务。
 
-单份备份含一致数据库和私有附件，已有认证加密及**仅空目标**恢复。恢复工具 `scripts/delivery/native_backup.py` 的 `restore` 接收600权限配置文件，配置字段见其代码及隔离演练；不得把备份直接恢复到现用账库。迁移失败/不可判断兼容时保留维护，AI依据回执处理，不强行撤销DDL或覆盖新账。
+单份备份含一致数据库和私有附件，已有认证加密及**仅空目标**恢复。维护者使用 `python3 /opt/store-ledger-delivery/current/native_backup.py restore --config /root/ledger-restore.json`；JSON使用 `env_file` 指定新的空库配置，另填 `archive`、独立记录的 `expected_sha256`、`backup_private_key`、新 `files_root`，文件权限600。恢复工具 `scripts/delivery/native_backup.py` 的 `restore` 接收600权限配置文件，配置字段见其代码及隔离演练；不得把备份直接恢复到现用账库。迁移失败/不可判断兼容时保留维护，AI依据回执处理，不强行撤销DDL或覆盖新账。
 
 当前IP网站使用HTTP，域名备案/正式HTTPS单独处理；GitHub下载、签名、Deployment回执使用HTTPS。首次目标机仍需实际验证附件重定向下载、引擎与libc/OpenSSL、可恢复备份，以及一条命令发布的准确生产回执。不得把本地演练或Release上传成功当现场完成。

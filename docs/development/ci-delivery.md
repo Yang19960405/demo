@@ -36,6 +36,6 @@
 
 ## 验证与剩余条件
 
-实际结果和环境边界见[验证报告](../architecture/validation/ci-delivery/report.md)。本地候选包含尚未提交改动时，仅用于隔离验证；不能把其旧HEAD标识当可发布成品。GitHub工作流会从准确、干净提交重新构建。
+GitHub PR #1及合并master的运行46371011882均已通过，后者还实际完成云端成品打包/登录/原生备份恢复/上传；发布按预期跳过。最终清理保护另有本地故障注入及协议回归，具体源SHA边界见报告。实际结果和环境边界见[验证报告](../architecture/validation/ci-delivery/report.md)。本地候选包含尚未提交改动时，仅用于隔离验证；不能把其旧HEAD标识当可发布成品。GitHub工作流会从准确、干净提交重新构建。
 
 真实GitHub Secret、服务器窄权限回执令牌、首次root安装、目标机实际附件下载/引擎兼容及首个生产回执均必须真实核验；本地通过不能替代它们。[一次接入说明](../deployment/ci-delivery.md)给出具体步骤。
