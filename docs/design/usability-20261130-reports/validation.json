@@ -62,7 +62,7 @@
   ],
   "not_verified": [
     "WeChat device and screen reader",
-    "Real users usability trial",
-    "Production rollout of these changes"
-  ]
+    "Real users usability trial"
+  ],
+  "production_verification": "production-acceptance.json"
 }

@@ -34,7 +34,7 @@
 
 - [x] REPORT-UX.TECH/CODE — 利润与关键数据分层、重复提醒合并、待办直接核对、计算和低频说明展开；最高优先级交互提示词补充“先结果、再待办、后详情”。
 - [x] REPORT-UX.VERIFY-LOCAL — 15项报表集成、6项H5流程、类型/API/微信/H5构建及320/390/1280宽检查通过，见[截图与验证](../design/usability-20261130-reports/README.md)。重复回归不加入旧总数。
-- [ ] REPORT-UX.PRODUCTION — 本轮未执行“打包发布”，线上仍为此前版本；真实手机与人员试用继续保留。ITER完成数不变。
+- [x] REPORT-UX.PRODUCTION — 按用户“发布下”发布ledger-16-df8f34ffe7d1，19:39:28服务器healthy、网页/API完整SHA一致，pnpm release返回0；[发布证据](../design/usability-20261130-reports/release.md)。真实手机与人员试用继续保留，ITER完成数不变。
 
 ## AUTH-WEB：账号密码补充（2026年11月30日）
 
