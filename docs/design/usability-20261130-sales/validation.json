@@ -30,6 +30,11 @@
       "command": "impeccable detect --json --changed (cwd apps/miniapp)",
       "result": "passed",
       "findings": []
+    },
+    {
+      "command": "EXPORTS_EVIDENCE_DIR=<isolated evidence> node scripts/test-auth-database.mjs --exports --exports-ui",
+      "result": "passed",
+      "tests": 6
     }
   ],
   "browserCases": [
@@ -62,5 +67,11 @@
     "WeChat device",
     "Actual users usability trial",
     "Deployment of this revision"
-  ]
+  ],
+  "cross_module_followup": {
+    "failedRun": 46419895897,
+    "cause": "Export receipt browser flow retained the former sales receipt button name.",
+    "fix": "Use the current 票据、备注（选填） entry; preserve real upload, protected trace and original-byte checks.",
+    "localRegressionPassed": 6
+  }
 }
