@@ -14,6 +14,8 @@ GitHub完成检查、构建/验包、签名后，服务器每五分钟主动HTTP
 
 ## 首次接入：AI先做
 
+当前发布密钥已经用户手动保存，并通过GitHub实际签名校验。若集成仍不能管理Secrets，无需继续尝试写入相同密钥。可由AI显式调用同一工作流`checkSigning=true, release=false`验证；此模式仅在受信master读取Secret，不部署或生成业务成品。
+
 1. 将代码和公钥提交到关联仓库，核验GitHub Actions实际运行。首次发布Secret名为 `LEDGER_RELEASE_KEY`，值为与仓库公钥匹配的Ed25519私钥。检查任务不能读取该Secret。
 2. 凭已有仓库管理授权运行 `pnpm delivery:setup`：私钥只从被忽略的 `.cache/delivery-keys/release-private.pem` 经标准输入写入GitHub Secret，不进入命令参数、源码或日志。首次私钥若丢失/公钥不匹配则停止，不自动换掉服务器信任公钥。需要轮换时按单独配置变更处理。
 3. 命令生成 `.cache/delivery/install-on-server.sh`，内容固定源码完整SHA与下载SHA256，只下载并执行这一版。该文件权限700，不含发布私钥或服务器令牌。AI将实际生成的文件交给服务器控制台使用，不能复制未替换的占位命令假装已接入。
@@ -21,6 +23,8 @@ GitHub完成检查、构建/验包、签名后，服务器每五分钟主动HTTP
 云端首次配置需要 `api.github.com` HTTPS访问与GitHub管理授权；GitHub连接器能读仓库不代表命令行 `gh` 已取得相同网络能力。网络被平台拒绝时不能通过改URL绕过策略。
 
 ## 首次接入：服务器控制台一次执行
+
+已提供[固定源码/摘要安装脚本](../../deploy/bootstrap/install.sh)和[限定Deployments权限的令牌说明](../../deploy/bootstrap/README.md)。脚本固定于已验证的4bc6144源码，保持同一公钥，不要求生产服务器编译或安装开发依赖。
 
 目前没有可用SSH控制通道，因此这一步需要有root控制台的人运行一次已经生成、可核验的脚本。脚本会交互读取一个GitHub fine-grained token：仅限 `Yang19960405/demo`，**Deployments: read and write**；Metadata保留平台默认读取即可，不需要仓库内容写入。值使用不回显输入或服务器600权限文件，不能发到聊天。
 

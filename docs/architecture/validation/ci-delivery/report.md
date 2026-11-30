@@ -49,3 +49,9 @@ CI.A/B/C整阶段完成与具体剩余项在[任务清单](../../../development/
 用户完成环境操作后，当前实例revision3、unrestricted/enforced、observations_current=true；实际gh访问仓库成功，Actions运行可读。最新master 4bc6144的运行46372608637已completed/success，包含最终清理保护。
 
 实际再次执行delivery:setup和单独gh secret set，GitHub返回HTTP403、Resource not accessible by integration；Actions管理设置和Secrets元数据也被拒绝。网络阻塞已解除，当前剩余阻塞是GitHub集成的Secrets管理权限，发布密钥没有写入。为所有者准备600权限的本地密钥交接文件，不写入源码、日志或聊天正文；保存入口与后续核验见[接入复核](../../../development/ci-access-followup.md)。真实服务器仍未安装代理或发布。
+
+## 发布密钥实际校验通过
+
+随后用户完成Secret保存。[GitHub运行46386835734](https://github.com/Yang19960405/demo/actions/runs/46386835734)，源b01800d：prepare、check-signing、required成功，普通verify与publish跳过。实际用LEDGER_RELEASE_KEY签名随机消息并用仓库公钥验证，没有打印密钥、生成正式Release/Deployment或触碰服务器。这解除发布密钥配置待办，不冒充正式发布或目标机安装已验收。新增模式的30项Python检查（含1项原生演练单独运行）和3项Node检查、actionlint均通过。
+
+当前服务器22端口普通TCP连接返回ConnectionRefusedError，未作SSH登录或远程变更；一次安装脚本已固定到已验证4bc6144源码和SHA256，并确认其公钥与校验通过的公钥完全相同。接下来需要目标机实际安装、下载/兼容与正式回执验证。

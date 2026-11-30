@@ -8,12 +8,15 @@
 
 ## CI/CD一条指令发布（2026年11月30日实现）
 
-最新接入复核：当前运行环境网络revision3已生效，GitHub API与Actions读取成功；最新4bc6144的master运行46372608637全部成功。发布密钥写入仍被GitHub集成以HTTP403拒绝（Resource not accessible by integration），需要仓库所有者在GitHub保存一次LEDGER_RELEASE_KEY；未完成前CI.A签名发布/CI.B真实接入/CI.C生产回执继续未勾。见[接入复核](ci-access-followup.md)。
+最新进展：GitHub发布密钥已经用户保存并通过实际随机消息签名/公钥验证（b01800d，运行46386835734）；当前进入CI.B真实服务器首次接入，固定[安装脚本](../../deploy/bootstrap/install.sh)与[令牌说明](../../deploy/bootstrap/README.md)已准备。下方早先Secrets403为历史阻塞，不再归因为网络。
+
+此前接入复核：网络revision3生效，4bc6144的master运行46372608637成功；集成写入Secret被HTTP403拒绝后，用户已手动保存并通过上述签名校验。CI.A正式签名Release/CI.B真实接入/CI.C生产回执继续未勾。见[接入复核](ci-access-followup.md)。
 
 按用户最新“最好不要我操作……一条打包命令ai直接全流程接管”收敛[CI/CD方案](../deployment/ci-cd-plan.md)：日常一句“打包发布”，AI处理提交/检查/成品/发布/等待回执，服务器自动备份更新。不再让用户逐次选版本、点批准或贴日志；首次接入/权限仍据实处理。用户随后“开始实现吧”已授权实施。现已编码并隔离验证，真实接入分开记录，原ITER完成数不变。
 
 - [x] CI.PLAN — 核对现有工作流与累计测试，完成一份交付工作流、一个发布入口/服务器代理、准确SHA与授权、自动版本/验包、签名、原生备份/迁移/兼容回退、可信Deployment回执和一次接入方案；文档命令/链接及状态已静态核对，未执行新CI。
 - [x] CI.A.CODE — 一份Delivery工作流、发布/首次配置命令、可携带成品、签名和Deployment回执已实现。
+- [x] CI.A.SIGNING-KEY — 用户保存LEDGER_RELEASE_KEY，GitHub实际只校验模式成功，签名公钥匹配；无业务部署，真实正式Release/服务器回执继续未验。
 - [x] CI.B.CODE — 原生PM2代理、一致加密备份、受限恢复、签名验包、回执重试、安装中断恢复、systemd轮询/日备份与版本清理已实现。
 - [x] CI.VERIFY-LOCAL — 类型/构建、协议/命令测试、成品真实登录、真实PM2/Nginx/MySQL/备份空目标恢复及启动失败恢复已通过；完整生产H5 CI、最终成品真实登录和原生演练均通过，详见报告。
 - [x] CI.A.VERIFY-CHECKS — PR #1最终代码d3f6a9a的GitHub运行46369389524通过prepare/verify/CI required，已合并master为1812280；普通PR的publish按预期跳过。master运行46371011882亦通过完整CI/打包/成品登录/原生备份恢复/上传成品，签名发布未验；随后清理保护9df2a9b已通过本地故障注入及协议回归，后续推送按工作流自动复验。
