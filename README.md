@@ -8,7 +8,7 @@
 
 新增Web账号密码登录：无需微信配置，负责人开户后成员可在同一H5登录，保留已有门店/角色权限。[开户与部署步骤](docs/deployment/web-password.md) · [验证交接](docs/development/web-password.md)。原Sites地址仍是未连接后端的静态预览，不是正式业务入口。
 
-CI/CD已实现[一条指令交付](docs/development/ci-delivery.md)：`pnpm release`跟踪准确版本的检查、成品签名和服务器回执；原生PM2代理自动拉取、备份、更新与兼容恢复。本地已演练，真实GitHub发布授权/服务器首次接入及生产全链验收仍待完成，见[一次接入](docs/deployment/ci-delivery.md)及[方案](docs/deployment/ci-cd-plan.md)。用户另行服务器的网页/API已实测可达，原Sites仍为静态预览，两者不要混淆。
+CI/CD已完成[真实发布验收](docs/deployment/first-release-20261130.md)：`pnpm release`已跑通检查、成品签名、服务器备份/更新与准确版本回执；同版本重试不重复部署。[账本入口](http://123.56.156.229)。日常对AI说“打包发布”即可；普通push/build不自动上线。异地备份/备份私钥独立保管与域名HTTPS仍单列，见[任务清单](docs/development/task-board.md)。
 
 ## 本地启动
 

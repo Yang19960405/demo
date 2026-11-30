@@ -55,3 +55,14 @@ CI.A/B/C整阶段完成与具体剩余项在[任务清单](../../../development/
 随后用户完成Secret保存。[GitHub运行46386835734](https://github.com/Yang19960405/demo/actions/runs/46386835734)，源b01800d：prepare、check-signing、required成功，普通verify与publish跳过。实际用LEDGER_RELEASE_KEY签名随机消息并用仓库公钥验证，没有打印密钥、生成正式Release/Deployment或触碰服务器。这解除发布密钥配置待办，不冒充正式发布或目标机安装已验收。新增模式的30项Python检查（含1项原生演练单独运行）和3项Node检查、actionlint均通过。
 
 当前服务器22端口普通TCP连接返回ConnectionRefusedError，未作SSH登录或远程变更；一次安装脚本已固定到已验证4bc6144源码和SHA256，并确认其公钥与校验通过的公钥完全相同。接下来需要目标机实际安装、下载/兼容与正式回执验证。
+
+
+## 首次生产发布验收通过
+
+[运行46392570652](https://github.com/Yang19960405/demo/actions/runs/46392570652)固定dde05d60cedd3f62c3e0648b4cfd4ea22449f578，prepare/verify/required/publish全部成功。实际执行`pnpm release`返回0，发布ledger-13-dde05d60cedd，Deployment 8162275470。签名清单及64字节签名已再次用仓库公钥核验，成品165,587,276字节，摘要1413ce4bbc586210d52e4f2a5569e551712157289ab954867f3954953a0f81cc，12条迁移清单；未导出生产账或创建测试单据。
+
+GitHub回执北京时间17:48:57 queued，18:00:17 preflight/in_progress，18:00:23 healthy/success，实际SHA与发布ID匹配。用户systemctl截图显示服务17:54:39开始、18:00:24以deployed/0退出，timer enabled/active(waiting)；因此前期等待主要在拉取与预检阶段，不能把queued直接判为服务失败。inactive(dead)为oneshot执行结束的正常状态。
+
+18:01复验首页/live/ready/API version/H5 version均200，两个版本JSON均为目标SHA；390×844真实HTTP生产登录页无脚本错误，账号/密码框与登录按钮正常，截图见[production-login.png](production-login.png)，没有提交账号密码。再执行同版本pnpm release返回已上线且退出0，生产Deployment仍仅一条，未重复发版。
+
+证据见[production-acceptance.json](production-acceptance.json)与[首次发布交接](../../../deployment/first-release-20261130.md)。健康回执在程序顺序上位于一致加密备份、迁移核验、API/H5/Nginx检查之后；没有将生产备份下载到云端解密或做生产故障注入，空目标恢复与失败分支证据来自前述隔离演练。每日备份调度已配置，首个夜间执行未独立观察；异地副本、备份私钥独立保管及域名HTTPS仍未在本轮完成。
