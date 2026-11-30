@@ -4,15 +4,18 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import type { AuthContext } from '@store-ledger/contracts';
 import { invitationCodeSchema } from '@store-ledger/contracts';
 import Button from '../../components/platform-button';
+import { passwordApi } from '../../services/password';
 import { authApi, credentials, errorMessage } from '../../services/api';
 import '../../features/auth/auth.scss';
 const roleNames = { OWNER: '负责人', MANAGER: '店长', STAFF: '成员', SHAREHOLDER: '股东' };
 export default function AccountPage() {
+  const [username, setUsername] = useState<string | null>(null);
   const [context, setContext] = useState<AuthContext | null>(null);
   const [invitation, setInvitation] = useState('');
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const working = useRef(false);
   useDidShow(() => {
     if (!credentials()) { void Taro.redirectTo({ url: '/pages/login/index' }); return; }
+    void passwordApi.profile().then(p => setUsername(p.username)).catch(() => {});
     authApi.me().then(setContext).catch(failure => { setError(errorMessage(failure)); if (!credentials()) void Taro.redirectTo({ url: '/pages/login/index' }); });
   });
   async function action(kind: 'join' | 'logout') {
@@ -33,6 +36,7 @@ export default function AccountPage() {
     {context?.memberships.filter(m => m.role === 'OWNER').map(m => <View className='auth-page__card' key={'manage-' + m.id}><Text className='auth-page__heading'>{m.organization.name} · 管理</Text><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/store-manage/index?orgId=${m.organization.id}` })}>管理门店</Button><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/members/index?orgId=${m.organization.id}` })}>成员与邀请</Button></View>)}
     {context?.needsInvitation && <View className='auth-page__field'><Text>填写邀请码加入门店</Text><Input className='auth-page__input' value={invitation} maxlength={40} placeholder='填写负责人给你的邀请码' onInput={event => setInvitation(event.detail.value)} /><Button className={`auth-page__action${busy ? ' auth-page__action--disabled' : ''}`} disabled={busy} loading={busy} onClick={() => void action('join')}>加入门店</Button></View>}
     {error && <Text className='auth-page__error' aria-live='polite'>{error}</Text>}
+    {username && <View className='auth-page__card'><Text>登录账号：{username}</Text><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: '/pages/password-change/index' })}>修改密码</Button></View>}
     <Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: '/pages/help/index' })}>使用帮助与隐私</Button>
     <Button className='auth-page__link' disabled={busy} loading={busy} onClick={() => void action('logout')}>{busy ? '正在处理…' : '退出登录'}</Button>
   </View>;

@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "databaseTests": {
+    "passed": 34,
+    "failed": 0,
+    "includesExistingAuth": 10,
+    "includesExistingAccess": 13,
+    "newPasswordTests": 11
+  },
+  "realBrowserFlow": {
+    "passed": 1,
+    "failed": 0,
+    "viewportWidths": [
+      320,
+      390,
+      1280
+    ]
+  },
+  "populatedUpgrade": {
+    "from": 11,
+    "to": 12,
+    "passed": true,
+    "existingOwnerCliBinding": true
+  },
+  "unitAndClient": {
+    "api": 9,
+    "foundation": 3,
+    "client": 10,
+    "failed": 0
+  },
+  "existingH5": {
+    "passed": 23,
+    "failed": 0
+  },
+  "typecheck": true,
+  "builds": [
+    "api",
+    "weapp",
+    "h5"
+  ],
+  "nativeComponentsVerified": 7,
+  "designDetectorFindings": 0,
+  "tenAccountConcurrentLogin": {
+    "p95Ms": 582,
+    "productionBenchmark": false
+  },
+  "developmentMigration": {
+    "backupBeforeApply": true,
+    "privateBackupExcludedFromGit": true,
+    "migrationCount": 12
+  },
+  "productionDeployed": false,
+  "realOwnerInitialized": false,
+  "realWechatVerified": false
+}

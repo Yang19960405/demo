@@ -6,7 +6,7 @@ export interface AppConfig {
   fileStorageRoot: string; exportRetentionHours:number; exportTicketSeconds:number;
   maintenance:boolean; accessLogs:boolean; databasePoolSize:number; databaseRsaPublicKeyFile:string; trustedProxies:string[];
   auth: {
-    appId: string; appSecret: string; termsVersion: string; privacyVersion: string;
+    passwordEnabled: boolean; appId: string; appSecret: string; termsVersion: string; privacyVersion: string;
     termsText: string; privacyText: string; accessSeconds: number; refreshDays: number;
   };
 }
@@ -29,15 +29,16 @@ export function loadConfig(input: NodeJS.ProcessEnv): AppConfig {
     if (!/^\d+$/.test(value) || Number(value) < minimum || Number(value) > maximum) throw new Error('会话有效期配置无效');
     return Number(value);
   };
+  const flag=(key:string,fallback:boolean)=>{const v=env[key];if(v===undefined||v==='')return fallback;if(!['true','false'].includes(v))throw new Error(key+'必须为true或false');return v==='true';};
   const auth = {
+    passwordEnabled: flag('AUTH_PASSWORD_ENABLED', true),
     appId: env.WECHAT_APP_ID ?? '', appSecret: env.WECHAT_APP_SECRET ?? '',
     termsVersion: env.AUTH_TERMS_VERSION ?? '', privacyVersion: env.AUTH_PRIVACY_VERSION ?? '',
     termsText: env.AUTH_TERMS_TEXT ?? '', privacyText: env.AUTH_PRIVACY_TEXT ?? '',
     accessSeconds: bounded(env.AUTH_ACCESS_SECONDS, 900, 60, 3600), refreshDays: bounded(env.AUTH_REFRESH_DAYS, 30, 1, 90),
   };
   if (Boolean(auth.appId) !== Boolean(auth.appSecret)) throw new Error('微信登录配置不完整');
-  const flag=(key:string,fallback:boolean)=>{const v=env[key];if(v===undefined||v==='')return fallback;if(!['true','false'].includes(v))throw new Error(key+'必须为true或false');return v==='true';};
-  if(environment==='production'&&(!/^wx[a-f0-9]{16}$/.test(auth.appId)||auth.appSecret.length<16||!auth.termsVersion.trim()||!auth.privacyVersion.trim()||!auth.termsText.trim()||!auth.privacyText.trim()||!env.FILE_STORAGE_ROOT||!isAbsolute(env.FILE_STORAGE_ROOT)))throw new Error('生产环境需要完整微信/协议配置及绝对持久文件目录');
+  if(environment==='production'&&((Boolean(auth.appId)&&(!/^wx[a-f0-9]{16}$/.test(auth.appId)||auth.appSecret.length<16||!auth.termsVersion.trim()||!auth.privacyVersion.trim()||!auth.termsText.trim()||!auth.privacyText.trim()))||(!auth.passwordEnabled&&!auth.appId)||!env.FILE_STORAGE_ROOT||!isAbsolute(env.FILE_STORAGE_ROOT)))throw new Error('生产环境需要可用登录方式、微信启用时的完整协议配置及绝对持久文件目录');
   const trustedProxies=(env.TRUST_PROXY_CIDRS??'').split(',').map(v=>v.trim()).filter(Boolean);if(trustedProxies.length>20||trustedProxies.some(v=>{const parts=v.split('/');if(parts.length>2)return true;const [address,prefix]=parts;const kind=isIP(address??'');return !kind||(prefix!==undefined&&(!/^\d+$/.test(prefix)||Number(prefix)>(kind===4?32:128)));}))throw new Error('TRUST_PROXY_CIDRS必须是明确的IP或网段');
   if(env.DATABASE_RSA_PUBLIC_KEY_FILE&&!isAbsolute(env.DATABASE_RSA_PUBLIC_KEY_FILE))throw new Error('数据库认证公钥必须使用绝对挂载路径');
   return { databaseRsaPublicKeyFile:env.DATABASE_RSA_PUBLIC_KEY_FILE??'',trustedProxies,maintenance:flag('MAINTENANCE_MODE',false),accessLogs:flag('HTTP_ACCESS_LOGS',environment==='production'),databasePoolSize:bounded(env.DATABASE_POOL_SIZE,5,1,50),host, port: Number(port), environment: environment as AppConfig['environment'], databaseUrl: database.toString(), fileStorageRoot: resolve(env.FILE_STORAGE_ROOT || '.cache/private-files'),exportRetentionHours:bounded(env.EXPORT_RETENTION_HOURS,24,1,168),exportTicketSeconds:bounded(env.EXPORT_TICKET_SECONDS,300,60,900), auth };

@@ -159,3 +159,7 @@ reports领域以统一Decimal投影销售/成本/费用/现金/时点库存，ex
 ## ITER-14实际增量
 
 `deploy/docker/Dockerfile`拆分API与H5构建，生成API/迁移/HTTPS三镜像；生产Compose持久数据库/私有文件/认证公钥/证书。`scripts/ops`放部署与恢复、TLS和数据库公钥卷初始化、监测及隔离压测；`apps/api/src/ops`为可在生产镜像运行的初始化/到期清理命令。runtime-environment/config/health/http负责挂载配置、生产门禁、维护与安全日志；access/reports/documents补一致只读与批量读取。新增release单元/集成与百万行压测，没有业务表/迁移或新UI路由。运维与试点文档在docs/deployment，完整验收状态只看task-board。
+
+## 2026-11-30 AUTH-WEB增量
+
+在auth内新增password-crypto/service/controller/initialization及受控ops/password-admin，不另建服务；contracts/password.ts提供输入与返回契约。PasswordCredential为第61模型，第12迁移，沿用User/Session/RefreshCredential和AccessService。H5登录使用原login入口，新增password-change/password-account两路由（累计38）；复用自有主题、角色/门店授权卡片，密码不进入workspace草稿。微信入口保留。技术/命令与证据见[Web账号密码交接](../development/web-password.md)。

@@ -4,6 +4,7 @@ import Taro from '@tarojs/taro';
 import type { AuthConfiguration } from '@store-ledger/contracts';
 import { invitationCodeSchema } from '@store-ledger/contracts';
 import Button from '../../components/platform-button';
+import PasswordLogin from '../../features/auth/password-login';
 import Consent from '../../components/consent';
 import TextField from '../../components/fields/text-field';
 import { authApi, credentials, errorMessage } from '../../services/api';
@@ -11,7 +12,8 @@ import { wechatCode } from '../../features/auth/wechat-code';
 import receipt from '../../assets/receipt.generated.svg';
 import '../../features/auth/auth.scss';
 const isWeb = process.env.TARO_ENV === 'h5';
-export default function LoginPage() {
+export default function LoginPage() { return isWeb ? <PasswordLogin /> : <WechatLogin />; }
+function WechatLogin() {
   const [configuration, setConfiguration] = useState<AuthConfiguration | null>(null);
   const [invitation, setInvitation] = useState('');
   const [accepted, setAccepted] = useState(false);

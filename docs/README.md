@@ -38,3 +38,5 @@
 
 
 当前新增交付：[01登录与受邀加入](development/iter01-auth.md)、[本地验证报告](architecture/validation/iter01/report.md)、[AR-01引擎解决证据](architecture/validation/iter01/engine-provenance.md)。用户选择暂不提供微信/隐私配置，TECH/CODE/LOCAL完成，真实微信VERIFY/DONE保留待验收。
+
+最新新增：[Web账号密码技术](architecture/modules/web-password.md) · [开发交接/验证](development/web-password.md) · [启动/负责人开户/部署](deployment/web-password.md)。

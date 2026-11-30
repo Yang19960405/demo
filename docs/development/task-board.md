@@ -6,6 +6,17 @@
 
 [整体架构工作页](../architecture/overall-architecture.md) · [分模块技术方案](../architecture/modules/README.md) · [UI模块与职责](module-plan.md) · [设计分包](../design/ui-v1/modules/README.md)
 
+## AUTH-WEB：账号密码补充（2026年11月30日）
+
+在原ITER-01增加Web分支，不要求微信配置；不把01真实微信、03手机或14生产试点计为完成。交接见[Web账号密码](web-password.md)。
+
+- [x] AUTH-WEB.TECH — 10人单实例、负责人统一开户/权限、现有微信User绑定、哈希/会话/限流/事务、接口及迁移/回滚边界已形成[技术方案](../architecture/modules/web-password.md)。
+- [x] AUTH-WEB.CODE — H5真实登录/开户/设置密码/本人改密、受控负责人CLI、共享契约、第12迁移及无微信生产配置已接入。
+- [x] AUTH-WEB.VERIFY-LOCAL — 34项真实MySQL、1条完整真实H5流程、11→12带数据升级和CLI绑定通过，构建与既有UI最终证据见[验证报告](../architecture/validation/web-password/report.md)。
+- [x] AUTH-WEB.DONE-LOCAL — 代码、本地验证与部署/开户文档交付；原Sites静态地址未接后端，正式HTTPS和负责人初始化待实际部署，不冒称已在线。
+
+当前结构更新为61模型/12迁移/38路由/7原生组件；上方235项及60/11/36为上一交付历史，不与本轮重复回归混加。原11/15轮DONE计数保留，新增Web分支独立记录。
+
 ## 03—06交付后的易用性修订（2026年11月24日）
 
 - [x] UX.TECH — 记录用户原话、用当前实际页面走查前后流程，区分老板本人确认、店员提交和他人确认，保持原权限/本人复核策略/期间与事务。见[易用性交接](../design/usability-20261124/README.md)。

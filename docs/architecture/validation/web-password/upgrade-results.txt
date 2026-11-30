@@ -1,0 +1,1 @@
+PASS: populated 11→12 upgrade preserves financial amount/author, WeChat identity, owner/store grants and consent/session; existing owner CLI binds same User without duplicating organization or leaking password.

@@ -13,7 +13,7 @@ export const refreshRequestSchema = z.strictObject({ refreshToken: z.string().re
 export const logoutRequestSchema = z.strictObject({ refreshToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional() });
 export type LoginRequest = z.infer<typeof loginRequestSchema>;
 export interface AuthConfiguration {
-  wechatConfigured: boolean; legalReady: boolean;
+  wechatConfigured: boolean; legalReady: boolean; passwordLoginEnabled?: boolean;
   terms: { version: string; text: string } | null;
   privacy: { version: string; text: string } | null;
 }

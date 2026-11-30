@@ -6,6 +6,8 @@
 
 技术：Node.js 24、pnpm 11.25.0、NestJS 12.6.0、Taro 4.3.3、React 18.3.1、TypeScript 6.0.3、MySQL 8.4。当前环境已用同版本官方源码编译引擎打通 Prisma Client 与身份迁移；下载域仍受限，[构建证据](docs/architecture/validation/iter01/engine-provenance.md)。
 
+新增Web账号密码登录：无需微信配置，负责人开户后成员可在同一H5登录，保留已有门店/角色权限。[开户与部署步骤](docs/deployment/web-password.md) · [验证交接](docs/development/web-password.md)。原Sites地址仍是未连接后端的静态预览，不是正式业务入口。
+
 ## 本地启动
 
 先安装 Node.js 24、pnpm 11.25.0 和带 Compose v2 的 Docker。
@@ -38,16 +40,18 @@ pnpm dev:h5
 pnpm dev:miniapp
 ```
 
-微信开发者工具导入 **apps/miniapp**（其 `miniprogramRoot` 是 `dist/`）。已配置用户提供的 AppID `wx7ea90fa74b4b01c8`，也可直接导入[03—06微信编译包](/workspace/shared/store-ledger-iter06-wechat-preview.zip)，步骤见[真机预览说明](docs/development/wechat-preview.md)。默认页面为“登录与加入门店”；H5仅预览界面，真实微信登录在小程序中使用。基础验证页保留在/#/pages/foundation/index；没有硬编码营业额或假登录。开发者工具本地联调可临时关闭合法域名校验，提交前应开启并配置真实 HTTPS 合法域名。真机无法访问电脑的 `127.0.0.1`；将 `TARO_APP_API_BASE_URL` 设置为可达的 API 地址后重建，正式环境必须 HTTPS。微信真机尚未验收。
+微信开发者工具导入 **apps/miniapp**（其 `miniprogramRoot` 是 `dist/`）。已配置用户提供的 AppID `wx7ea90fa74b4b01c8`，也可直接导入[03—06微信编译包](/workspace/shared/store-ledger-iter06-wechat-preview.zip)，步骤见[真机预览说明](docs/development/wechat-preview.md)。小程序默认页面为“登录与加入门店”，真实微信登录仍在小程序中使用；H5默认“登录账本”，可使用账号密码，先按Web部署说明初始化或绑定负责人。基础验证页保留在/#/pages/foundation/index；没有硬编码营业额或假登录。开发者工具本地联调可临时关闭合法域名校验，提交前应开启并配置真实 HTTPS 合法域名。真机无法访问电脑的 `127.0.0.1`；将 `TARO_APP_API_BASE_URL` 设置为可达的 API 地址后重建，正式环境必须 HTTPS。微信真机尚未验收。
 
 ## 常用命令
 
 | 命令 | 作用 |
 | --- | --- |
-| `pnpm check` | 类型检查、16个基础/客户端自动测试、API/微信/H5构建 |
+| `pnpm check` | 类型检查、API/基础/客户端自动测试、API/微信/H5构建 |
 | `pnpm test:db` | 使用本机 `.env` 做真实数据库 HTTP 就绪/凭证失败测试；需数据库已启动 |
 | `pnpm dev:h5` / `pnpm build:h5` | H5 开发预览 / 产物构建（apps/miniapp/dist-h5） |
 | `pnpm test:h5` | 23项浏览器检查，权限场景使用明确的接口测试样例；基础健康检查连真实API，需H5和API已启动 |
+| `pnpm test:password` / `pnpm test:password:ui` | 真实隔离MySQL账号密码与auth/access回归 / 完整真实H5流程，后者先启动H5 |
+| `pnpm test:password:upgrade` | 11→12带历史财务、微信身份、权限和会话升级及受控CLI绑定 |
 | `pnpm test:access` | 随机隔离MySQL中的13项权限与10项登录回归，含带01数据升级迁移检查 |
 | `pnpm test:access:browser` | 上述23项加真实Taro→NestJS→MySQL操作流程；先启动H5，微信交换仅在测试DI中替代 |
 | `pnpm test:documents` | 单据/复核/私有票据及身份/配置的隔离MySQL验证 |

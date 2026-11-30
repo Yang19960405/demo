@@ -1,0 +1,55 @@
+packages/design-tokens build: Done
+packages/contracts build: Done
+packages/theme build: Done
+packages/design-tokens typecheck: Done
+packages/theme typecheck: Done
+packages/contracts typecheck: Done
+apps/api typecheck: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 921ms
+apps/miniapp typecheck: Done
+apps/api typecheck: Done
+packages/design-tokens build: Done
+packages/contracts build: Done
+packages/theme build: Done
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 865ms
+✔ configuration fails closed without exposing credentials (2.197387ms)
+✔ HTTP envelopes, dependency failure, malformed JSON, request IDs and shutdown (161.004161ms)
+✔ production config rejects incomplete credentials, legal text, relative storage and permissive proxy syntax (7.504014ms)
+✔ mounted secrets are loaded privately and direct/file conflicts fail without content leaks (16.69183ms)
+✔ maintenance refuses business calls, keeps liveness and readiness, never logs body, query or supplied request IDs (133.62097ms)
+✔ readiness tests private file access; an invalid path fails while liveness remains available (44.684657ms)
+✔ untrusted forwarded IP cannot rotate login rate-limit identity; only configured local proxy may forward it (348.505677ms)
+✔ password-only production config starts without WeChat credentials or fake consent text (0.727702ms)
+✔ official WeChat gateway limits origin, time, redirects and returned identity (27.550069ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+✔ platform theme converts logical dimensions once and maps native navigation (42.848748ms)
+✔ workspace boundaries remain platform independent (7.052613ms)
+✔ one theme override reaches controls, cards, sheet and native Vant mappings without mutating default (1.057302ms)
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+✔ parallel expired requests share one refresh; late 401 uses the already rotated token (1.652336ms)
+✔ old refresh completion cannot replace or erase a new account session (0.664828ms)
+✔ old account response is discarded after an account change (0.499642ms)
+✔ revoked credentials clear locally; transient refresh failure preserves retryability (0.432443ms)
+✔ failed logout retains proof for retry and successful logout clears it (0.407636ms)
+✔ pending old-account logout cannot erase a new account login (0.239916ms)
+✔ binary transfers share refresh with JSON requests and discard responses after an account change (0.406244ms)
+✔ drafts isolate user, organization, store and scene, including delimiter-like IDs (2.057959ms)
+✔ switching stores never copies a draft and selection stays account-scoped (0.522096ms)
+✔ old/malformed local drafts expire and clearing one draft preserves other stores (0.4439ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+packages/design-tokens build: Done
+packages/contracts build: Done
+packages/theme build: Done
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 1.51s
+✔ Webpack
+  Compiled successfully in 9.11s
+Verified 7 native components and their relative runtime dependencies.
+✔ Webpack
+  Compiled successfully in 24.59s
+WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+webpack 5.91.0 compiled with 1 warning in 24593 ms

@@ -1,4 +1,4 @@
-import type { TokenPair, AuthContext, LoginResult, AuthConfiguration, LoginRequest } from '@store-ledger/contracts';
+import type { TokenPair, AuthContext, LoginResult, AuthConfiguration, LoginRequest, PasswordLogin } from '@store-ledger/contracts';
 export class ApiError extends Error { constructor(readonly code: string, message: string) { super(message); } }
 export interface AuthTransport {
   read(): unknown; write(tokens: TokenPair): void; clear(): void;
@@ -33,7 +33,7 @@ async function refresh(): Promise<void> {
 }
 async function authorizedOperation<T>(operation: (token: string) => Promise<T>): Promise<T> {
   const current = credentials();
-  if (!current) throw new ApiError('AUTH_UNAUTHENTICATED', '请先微信登录');
+  if (!current) throw new ApiError('AUTH_UNAUTHENTICATED', '请先登录');
   const generation = authGeneration;
   const stateChanged = () => new ApiError('AUTH_STATE_CHANGED', '账号状态已变化，请重新操作');
   try {
@@ -62,17 +62,19 @@ async function authorizedOperation<T>(operation: (token: string) => Promise<T>):
   }
 }
 const authorized = <T>(path: string, method: 'GET' | 'POST' | 'PATCH', body?: object) => authorizedOperation<T>(token => send<T>(path, method, body, token));
-const authApi = {
-  configuration: () => send<AuthConfiguration>('/auth/config', 'GET'),
-  async login(input: LoginRequest) {
+async function signIn(path: string, input: object) {
     const generation = authGeneration;
-    const result = await send<LoginResult>('/auth/wechat/login', 'POST', input);
+    const result = await send<LoginResult>(path, 'POST', input);
     if (generation !== authGeneration) {
       await send('/auth/logout', 'POST', { refreshToken: result.tokens.refreshToken }, result.tokens.accessToken).catch(() => {});
       throw new ApiError('AUTH_STATE_CHANGED', '账号状态已变化，请重新操作');
     }
     authGeneration++; save(result.tokens); return result.context;
-  },
+  }
+const authApi = {
+  configuration: () => send<AuthConfiguration>('/auth/config', 'GET'),
+  async login(input: LoginRequest) { return signIn('/auth/wechat/login', input); },
+  async passwordLogin(input: PasswordLogin) { return signIn('/auth/password/login', input); },
   me: () => authorized<AuthContext>('/auth/me', 'GET'),
   join: (invitationCode: string) => authorized<AuthContext>('/auth/join', 'POST', { invitationCode }),
   async logout() {

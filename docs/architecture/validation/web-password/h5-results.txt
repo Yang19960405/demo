@@ -1,0 +1,31 @@
+$ playwright test
+
+Running 23 tests using 1 worker
+
+(node:10068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/access-ui.spec.ts:66:5 › owner selects a store and enters current context with matching scoped selection (1.3s)
+  ✓   2 tests/e2e/access-ui.spec.ts:76:5 › shareholder sees read-only context and cannot request management pages through direct navigation (1.1s)
+  ✓   3 tests/e2e/access-ui.spec.ts:87:5 › revoked selected store clears the selection and shows an actionable refusal (775ms)
+  ✓   4 tests/e2e/access-ui.spec.ts:94:5 › failed store creation retains input and retries with the same operation key (859ms)
+  ✓   5 tests/e2e/access-ui.spec.ts:107:5 › member editor keeps changes on conflict, then reloads authoritative data (898ms)
+  ✓   6 tests/e2e/access-ui.spec.ts:119:5 › invitation specifies store/role independently and never saves its secret code in storage (991ms)
+  ✓   7 tests/e2e/access-ui.spec.ts:134:43 › member permission cards and controls fit at 320px (678ms)
+  ✓   8 tests/e2e/access-ui.spec.ts:134:43 › member permission cards and controls fit at 390px (680ms)
+  ✓   9 tests/e2e/access-ui.spec.ts:134:43 › member permission cards and controls fit at 1280px (767ms)
+  ✓  10 tests/e2e/auth-ui.spec.ts:3:5 › Web login is independent of WeChat and never sends a WeChat login request (717ms)
+  ✓  11 tests/e2e/auth-ui.spec.ts:18:5 › anonymous account page returns to login without displaying account context (808ms)
+  ✓  12 tests/e2e/auth-ui.spec.ts:26:7 › login is readable without horizontal overflow at 320px (831ms)
+  ✓  13 tests/e2e/auth-ui.spec.ts:26:7 › login is readable without horizontal overflow at 1280px (718ms)
+  ✓  14 tests/e2e/components-ui.spec.ts:2:5 › decimal editing preserves precision and rejects scientific notation without coercion (542ms)
+  ✓  15 tests/e2e/components-ui.spec.ts:11:5 › selection sheet cancels safely, traps focus, handles keyboard and restores focus (884ms)
+  ✓  16 tests/e2e/components-ui.spec.ts:25:43 › shared controls and sheet fit 320px with enlarged text (617ms)
+  ✓  17 tests/e2e/components-ui.spec.ts:25:43 › shared controls and sheet fit 390px with enlarged text (629ms)
+  ✓  18 tests/e2e/components-ui.spec.ts:25:43 › shared controls and sheet fit 1280px with enlarged text (714ms)
+  ✓  19 tests/e2e/h5-preview.spec.ts:4:7 › renders usable H5 and reaches the real API at 320px (701ms)
+  ✓  20 tests/e2e/h5-preview.spec.ts:4:7 › renders usable H5 and reaches the real API at 390px (624ms)
+  ✓  21 tests/e2e/h5-preview.spec.ts:4:7 › renders usable H5 and reaches the real API at 1280px (755ms)
+  ✓  22 tests/e2e/h5-preview.spec.ts:23:5 › failed connection keeps a clear retry action and then recovers (702ms)
+  ✓  23 tests/e2e/h5-preview.spec.ts:34:5 › keyboard activation exposes loading and prevents further activation until complete (694ms)
+
+  23 passed (19.7s)

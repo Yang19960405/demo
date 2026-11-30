@@ -10,6 +10,8 @@ import type { DatabaseCheck } from './database.js';
 import { configureHttp } from './http.js';
 import { DatabaseService } from './prisma.js';
 import { AuthService } from './modules/auth/service.js';
+import { PasswordService } from './modules/auth/password-service.js';
+import { PasswordController } from './modules/auth/password-controller.js';
 import { AuthController } from './modules/auth/controller.js';
 import { OfficialWechatGateway, WECHAT_GATEWAY } from './modules/auth/wechat.js';
 import type { WechatGateway } from './modules/auth/wechat.js';
@@ -42,11 +44,11 @@ import { ExpensesController } from './modules/expenses/controller.js';
 
 export async function createApp(config: AppConfig, overrides?: { databaseCheck?: DatabaseCheck; wechatGateway?: WechatGateway }) {
   @Module({
-    controllers: [HealthController, AuthController, AccessContextController, AccessController, CatalogController, DocumentController, InventoryController, SalesController, ExpensesController, FinanceController, ClosingController, ReportsController, ExportsController, TraceController],
+    controllers: [HealthController, AuthController, PasswordController, AccessContextController, AccessController, CatalogController, DocumentController, InventoryController, SalesController, ExpensesController, FinanceController, ClosingController, ReportsController, ExportsController, TraceController],
     providers: [
       { provide: APP_CONFIG, useValue: config },
       { provide: DATABASE_CHECK, useValue: overrides?.databaseCheck ?? (() => checkDatabase(config.databaseUrl,config.databaseRsaPublicKeyFile)) },
-      DatabaseService, AuthService, AccessService, CatalogService, DocumentService, DocumentFiles, InventoryService, SettlementsService, SalesService, ExpensesService, FinanceService, ClosingService, CorrectionsService, ReportsService, ExportsService, TraceService,
+      DatabaseService, AuthService, PasswordService, AccessService, CatalogService, DocumentService, DocumentFiles, InventoryService, SettlementsService, SalesService, ExpensesService, FinanceService, ClosingService, CorrectionsService, ReportsService, ExportsService, TraceService,
       {provide:DOCUMENT_CONTENT,useFactory:(sales:SalesService,expenses:ExpensesService)=>({create:(tx:Parameters<typeof sales.create>[0],s:Parameters<typeof sales.create>[1],i:Parameters<typeof sales.create>[2])=>isExpense(i.type)?expenses.create(tx,s,i):sales.create(tx,s,i),prepare:(tx:Parameters<typeof sales.prepare>[0],s:Parameters<typeof sales.prepare>[1],r:Parameters<typeof sales.prepare>[2],i:Parameters<typeof sales.prepare>[3])=>isExpense(r.type)?expenses.prepare(tx,s,r,i):sales.prepare(tx,s,r,i),validate:(r:Parameters<typeof sales.validate>[0])=>isExpense(r.type)?expenses.validate(r):sales.validate(r),preview:(tx:Parameters<typeof sales.preview>[0],s:Parameters<typeof sales.preview>[1],r:Parameters<typeof sales.preview>[2])=>isExpense(r.type)?expenses.preview(tx,s,r):sales.preview(tx,s,r),visible:expenses.visible.bind(expenses)}),inject:[SalesService,ExpensesService]},
       { provide: DOCUMENT_POSTER, useFactory: (inventory: InventoryService,sales:SalesService,expenses:ExpensesService) => (tx:Parameters<typeof inventory.post>[0],scope:Parameters<typeof inventory.post>[1],row:Parameters<typeof inventory.post>[2]) => isExpense(row.type)?expenses.post(tx,scope,row):isSales(row.type)?sales.post(tx,scope,row):inventory.post(tx,scope,row), inject: [InventoryService,SalesService,ExpensesService] },
       { provide: WECHAT_GATEWAY, useValue: overrides?.wechatGateway ?? new OfficialWechatGateway(config) },

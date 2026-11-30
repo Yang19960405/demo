@@ -1,27 +1,18 @@
 import { test, expect } from '@playwright/test';
 
-test('login preview preserves invitation through help navigation and never forges a WeChat login', async ({ page }) => {
+test('Web login is independent of WeChat and never sends a WeChat login request', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  let loginRequests = 0;
-  page.on('request', request => { if (request.url().includes('/auth/wechat/login')) loginRequests++; });
+  let wechatRequests = 0;
+  page.on('request', request => { if (request.url().includes('/auth/wechat/login')) wechatRequests++; });
+  await page.route('**/auth/config', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ data: { passwordLoginEnabled: true, wechatConfigured: false, legalReady: false, terms: null, privacy: null }, meta: { requestId: 'ui-only' } }) }));
   await page.goto('/');
-  await expect(page.locator('.login-page').getByText('登录与加入门店', { exact: true })).toBeVisible();
-  const invitation = page.getByPlaceholder('填写负责人给你的邀请码');
-  await invitation.fill('ABCD-EFGH-JKMP');
-  const checkbox = page.getByRole('checkbox');
-  await expect(checkbox).not.toBeChecked();
-  await checkbox.check();
-  await expect(checkbox).toBeChecked();
-  await expect(page.getByRole('button', { name: '微信登录并加入', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: '隐私说明', exact: true }).click();
-  await expect(page.locator('.help-page').getByText('帮助与隐私', { exact: true })).toBeVisible();
-  await expect(page.getByText('隐私说明待经营方确认后提供，需写明收集内容、用途和联系处理方式。配置完成前不开放正式登录。', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: '返回', exact: true }).click();
-  await expect(page.locator('.login-page')).toBeVisible();
-  await expect(invitation).toHaveValue('ABCD-EFGH-JKMP');
-  await expect(checkbox).toBeChecked();
-  await expect(page.getByText('网页当前用于界面预览，请在微信小程序中完成微信登录。', { exact: true })).toBeVisible();
-  expect(loginRequests).toBe(0);
+  await expect(page.locator('.login-page .auth-page__title')).toBeVisible();
+  await expect(page.getByRole('button', { name: '登录账本', exact: true })).toBeEnabled();
+  await page.getByRole('button', { name: '登录账本', exact: true }).click();
+  await expect(page.getByText('请填写账号和密码', { exact: true })).toBeVisible();
+  await expect(page.getByPlaceholder('填写登录密码')).toHaveAttribute('type', 'password');
+  await expect(page.getByRole('checkbox')).toHaveCount(0);
+  expect(wechatRequests).toBe(0);
 });
 
 test('anonymous account page returns to login without displaying account context', async ({ page }) => {
@@ -36,7 +27,7 @@ for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
-    const button = page.getByRole('button', { name: '微信登录并加入', exact: true });
+    const button = page.getByRole('button', { name: '登录账本', exact: true });
     await expect(button).toBeVisible();
     expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(48);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

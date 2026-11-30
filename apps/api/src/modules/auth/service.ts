@@ -21,7 +21,7 @@ export class AuthService {
   private get db() { return this.database.client; }
   configuration(): AuthConfiguration {
     const a = this.config.auth;
-    return { wechatConfigured: Boolean(a.appId && a.appSecret), legalReady: Boolean(a.termsVersion && a.privacyVersion && a.termsText && a.privacyText),
+    return { passwordLoginEnabled: a.passwordEnabled, wechatConfigured: Boolean(a.appId && a.appSecret), legalReady: Boolean(a.termsVersion && a.privacyVersion && a.termsText && a.privacyText),
       terms: a.termsVersion && a.termsText ? { version: a.termsVersion, text: a.termsText } : null,
       privacy: a.privacyVersion && a.privacyText ? { version: a.privacyVersion, text: a.privacyText } : null };
   }
@@ -39,6 +39,14 @@ export class AuthService {
     const result: TokenPair = { accessToken: newToken(), refreshToken: newToken(),
       accessExpiresAt: new Date(Math.min(now.getTime() + a.accessSeconds * 1000, end.getTime())).toISOString(), sessionExpiresAt: end.toISOString() };
     return result;
+  }
+  // Internal helper; callers must fence password verification and account status in this transaction.
+  async openPasswordSession(tx: Prisma.TransactionClient, userId: string): Promise<LoginResult> {
+    const context = await this.context(tx, userId), tokens = this.tokens(new Date());
+    await tx.session.create({ data: { id: randomUUID(), userId, authMethod: 'PASSWORD', accessDigest: digest(tokens.accessToken),
+      accessExpiresAt: new Date(tokens.accessExpiresAt), absoluteExpiresAt: new Date(tokens.sessionExpiresAt),
+      refreshCredentials: { create: { digest: digest(tokens.refreshToken), expiresAt: new Date(tokens.sessionExpiresAt) } } } });
+    return { context, tokens };
   }
   async login(input: LoginRequest): Promise<LoginResult> {
     const settings = this.configuration();

@@ -1,7 +1,9 @@
 import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
-import { joinRequestSchema, loginRequestSchema, logoutRequestSchema, refreshRequestSchema } from '@store-ledger/contracts';
+import { passwordLoginSchema, joinRequestSchema, loginRequestSchema, logoutRequestSchema, refreshRequestSchema } from '@store-ledger/contracts';
 import type { ApiSuccess } from '@store-ledger/contracts';
 import type { ZodType } from 'zod';
+import { digest } from './crypto.js';
+import { PasswordService } from './password-service.js';
 import { AuthService } from './service.js';
 import { AuthError } from './error.js';
 type Request = { ip?:string;headers: { authorization?: string }; socket: { remoteAddress?: string } };
@@ -20,11 +22,11 @@ function bearer(request: Request): string {
 @Controller('auth')
 export class AuthController {
   private readonly buckets = new Map<string, { count: number; until: number }>();
-  constructor(@Inject(AuthService) private readonly service: AuthService) {}
-  private limit(request: Request, operation: string, maximum: number) {
+  constructor(@Inject(AuthService) private readonly service: AuthService, @Inject(PasswordService) private readonly passwords: PasswordService) {}
+  private limit(request: Request, operation: string, maximum: number, identity?: string) {
     const now = Date.now();
     for (const [key, bucket] of this.buckets) if (bucket.until <= now) this.buckets.delete(key);
-    const key = operation + ':' + (request.ip ?? request.socket.remoteAddress ?? 'unknown');
+    const key = operation + ':' + (identity ?? request.ip ?? request.socket.remoteAddress ?? 'unknown');
     const bucket = this.buckets.get(key) ?? { count: 0, until: now + 60000 };
     if (this.buckets.size >= 10000 || bucket.count >= maximum) throw new AuthError('RATE_LIMITED', 429, '操作有些频繁，请稍后再试', undefined, Math.max(1, Math.ceil((bucket.until - now) / 1000)));
     bucket.count++; this.buckets.set(key, bucket);
@@ -33,6 +35,11 @@ export class AuthController {
   @Get('config') configuration(@Res({ passthrough: true }) response: Response) { return this.response(this.service.configuration(), response); }
   @Post('wechat/login') @HttpCode(200) async login(@Body() body: unknown, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
     this.limit(request, 'login', 20); return this.response(await this.service.login(parse(loginRequestSchema, body)), response);
+  }
+  @Post('password/login') @HttpCode(200) async passwordLogin(@Body() body: unknown, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    this.limit(request, 'password-ip', 20); const input = parse(passwordLoginSchema, body);
+    this.limit(request, 'password-account', 10, digest(input.username));
+    return this.response(await this.passwords.login(input), response);
   }
   @Get('me') async me(@Req() request: Request, @Res({ passthrough: true }) response: Response) { return this.response(await this.service.me(bearer(request)), response); }
   @Post('join') @HttpCode(200) async join(@Body() body: unknown, @Req() request: Request, @Res({ passthrough: true }) response: Response) {

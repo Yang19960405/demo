@@ -23,6 +23,7 @@ model User {
   displayName String? @map("display_name") @db.VarChar(80)
   status ActiveState @default(ACTIVE)
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  passwordCredential PasswordCredential?
   identities WechatIdentity[]
   memberships Membership[]
   sessions Session[]
@@ -42,6 +43,7 @@ model WechatIdentity {
 }
 model Organization {
   exports ExportTask[]
+  passwordCredentials PasswordCredential[]
   id String @id @db.Char(36)
   name String @db.VarChar(100)
   status ActiveState @default(ACTIVE)
@@ -347,6 +349,17 @@ model AccessAudit {
   @@index([orgId, createdAt])
   @@map("access_audits")
 }
+model PasswordCredential {
+  userId String @id @map("user_id") @db.Char(36)
+  orgId String @map("org_id") @db.Char(36)
+  username String @unique @db.VarChar(32)
+  passwordHash String @map("password_hash") @db.VarChar(256)
+  version Int @default(1)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  @@index([orgId])
+  @@map("password_credentials")
+}
 model Session {
   id String @id @db.Char(36)
   userId String @map("user_id") @db.Char(36)
@@ -354,9 +367,10 @@ model Session {
   accessExpiresAt DateTime @map("access_expires_at") @db.DateTime(3)
   absoluteExpiresAt DateTime @map("absolute_expires_at") @db.DateTime(3)
   revokedAt DateTime? @map("revoked_at") @db.DateTime(3)
-  termsVersion String @map("terms_version") @db.VarChar(64)
-  privacyVersion String @map("privacy_version") @db.VarChar(64)
-  consentedAt DateTime @map("consented_at") @db.DateTime(3)
+  authMethod String @default("WECHAT") @map("auth_method") @db.VarChar(16)
+  termsVersion String? @map("terms_version") @db.VarChar(64)
+  privacyVersion String? @map("privacy_version") @db.VarChar(64)
+  consentedAt DateTime? @map("consented_at") @db.DateTime(3)
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
   refreshCredentials RefreshCredential[]

@@ -15,7 +15,8 @@
     "db:migrate": "node --env-file=../../.env node_modules/prisma/build/index.js migrate deploy --config prisma.config.ts",
     "auth:bootstrap": "node --env-file=../../.env --import tsx scripts/auth-admin.ts bootstrap",
     "auth:invite": "node --env-file=../../.env --import tsx scripts/auth-admin.ts invite",
-    "auth:cleanup": "node --env-file=../../.env --import tsx scripts/cleanup-login-codes.ts"
+    "auth:cleanup": "node --env-file=../../.env --import tsx scripts/cleanup-login-codes.ts",
+    "auth:password": "node --env-file=../../.env --import tsx src/ops/password-admin.ts"
   },
   "dependencies": {
     "@nestjs/common": "12.6.0",

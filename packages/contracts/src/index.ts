@@ -12,6 +12,7 @@ export const errorCodes = {
   dependencyUnavailable: 'DEPENDENCY_UNAVAILABLE', internal: 'INTERNAL_ERROR',
   payloadTooLarge: 'REQUEST_TOO_LARGE',
   unauthenticated: 'AUTH_UNAUTHENTICATED', forbidden: 'AUTH_FORBIDDEN', revoked: 'AUTH_SESSION_REVOKED',
+  invalidCredentials: 'AUTH_INVALID_CREDENTIALS', usernameUnavailable: 'USERNAME_UNAVAILABLE',
   authNotConfigured: 'AUTH_NOT_CONFIGURED', invalidCode: 'AUTH_INVALID_CODE',
   wechatUnavailable: 'AUTH_WECHAT_UNAVAILABLE', consentRequired: 'CONSENT_REQUIRED',
   consentChanged: 'CONSENT_VERSION_CHANGED', invitationInvalid: 'INVITATION_INVALID',
@@ -41,3 +42,5 @@ export * from './finance.js';
 export * from './closing.js';
 export * from './reports.js';
 export * from './exports.js';
+
+export * from './password.js';

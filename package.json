@@ -59,7 +59,11 @@
     "test:release:only": "node scripts/test-auth-database.mjs --release --release-only",
     "ops:backup": "python3 scripts/ops/backup.py backup",
     "ops:restore": "python3 scripts/ops/backup.py restore",
-    "ops:keygen": "python3 scripts/ops/backup.py keygen"
+    "ops:keygen": "python3 scripts/ops/backup.py keygen",
+    "test:password": "node scripts/test-auth-database.mjs --password",
+    "test:password:ui": "node scripts/test-auth-database.mjs --password-ui",
+    "auth:password": "pnpm --filter @store-ledger/api auth:password",
+    "test:password:upgrade": "node scripts/test-password-upgrade.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
