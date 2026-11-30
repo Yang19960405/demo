@@ -1,34 +1,141 @@
-name: Verify source (no deployment)
+name: Delivery
+run-name: Delivery ${{ inputs.requestId || github.sha }}
 on:
- pull_request:
- push:
-  branches: [main, master]
- workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '20 20 * * 0'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Publish the tested Web/API package
+        type: boolean
+        default: false
+      sha:
+        description: Exact master commit (required for release)
+        type: string
+      requestId:
+        description: Request UUID supplied by pnpm release
+        type: string
 permissions:
- contents: read
+  contents: read
+concurrency:
+  group: ${{ inputs.release && 'production-release' || format('verify-{0}', github.ref) }}
+  cancel-in-progress: ${{ !inputs.release }}
 jobs:
- verify:
-  runs-on: ubuntu-24.04
-  timeout-minutes: 30
-  steps:
-   - uses: actions/checkout@v4
-   - uses: actions/setup-node@v4
-     with:
-      node-version: '24'
-   - run: npm install --global pnpm@11.25.0
-   - run: pnpm install --frozen-lockfile
-   - name: Create isolated development credentials
-     run: |
-      node --input-type=module <<'JS'
-      import {writeFileSync} from 'node:fs';
-      import {randomBytes} from 'node:crypto';
-      const password=randomBytes(24).toString('hex'),root=randomBytes(24).toString('hex');
-      writeFileSync('.env',`NODE_ENV=development\nHOST=127.0.0.1\nPORT=3000\nMYSQL_PORT=3306\nMYSQL_DATABASE=store_ledger\nMYSQL_USER=store_ledger\nMYSQL_PASSWORD=${password}\nMYSQL_ROOT_PASSWORD=${root}\nDATABASE_URL=mysql://store_ledger:${password}@127.0.0.1:3306/store_ledger\n`,{mode:0o600});
-      JS
-   - run: pnpm db:up
-   - run: pnpm check
-   - run: pnpm test:exports
-   # Browser and container/backup/performance rehearsals have explicit operator commands;
-   # no production secrets, no publishing, no pretending those jobs ran on GitHub yet.
-   - if: always()
-     run: pnpm db:stop
+  prepare:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.mode.outputs.sha }}
+      docs: ${{ steps.mode.outputs.docs }}
+      release: ${{ steps.mode.outputs.release }}
+      reuse: ${{ steps.mode.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/delivery/prepare-workflow.py
+  verify:
+    needs: prepare
+    if: needs.prepare.outputs.docs != 'true' && needs.prepare.outputs.reuse == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.19.0'
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm setup:local
+      - name: Prepare and verify matching Prisma engine
+        run: |
+          node scripts/delivery/prepare-engine.mjs
+          echo "PRISMA_SCHEMA_ENGINE_BINARY=$PWD/.cache/delivery/schema-engine" >> "$GITHUB_ENV"
+      - name: Install locked browser
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          node --input-type=module -e "import {chromium} from '@playwright/test';import {appendFileSync} from 'node:fs';appendFileSync(process.env.GITHUB_ENV,'PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH='+chromium.executablePath()+'\n')"
+      - name: Full isolated verification
+        run: pnpm delivery:ci
+      - name: Prepare portable candidate
+        if: github.event_name != 'pull_request'
+        env:
+          DELIVERY_SHA: ${{ needs.prepare.outputs.sha }}
+        run: python3 scripts/delivery/pack.py --output .cache/delivery/candidate --sha "$DELIVERY_SHA" --engine "$PRISMA_SCHEMA_ENGINE_BINARY"
+      - name: Verify unpacked candidate
+        if: github.event_name != 'pull_request'
+        run: node scripts/delivery/smoke.mjs .cache/delivery/candidate
+      - name: Real PM2 / MySQL / encrypted recovery rehearsal
+        if: github.event_name != 'pull_request'
+        run: LEDGER_CANDIDATE_DIR=.cache/delivery/candidate python3 -m unittest discover -s tests/delivery -p test_native.py -v
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: success() && github.event_name != 'pull_request'
+        with:
+          name: candidate-${{ needs.prepare.outputs.sha }}
+          path: .cache/delivery/candidate/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Sanitized test evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: failed-test-screenshots-${{ github.run_id }}
+          path: |
+            test-results/**/*.png
+            docs/architecture/validation/web-password/*.png
+          retention-days: 14
+      - if: always()
+        run: pnpm db:stop
+  required:
+    name: CI / required
+    needs: [prepare, verify]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          PREPARE: ${{ needs.prepare.result }}
+          DOCS: ${{ needs.prepare.outputs.docs }}
+          REUSE: ${{ needs.prepare.outputs.reuse }}
+          VERIFY: ${{ needs.verify.result }}
+        run: |
+          test "$PREPARE" = success
+          if [ "$DOCS" = true ] || [ -n "$REUSE" ]; then test "$VERIFY" = skipped; else test "$VERIFY" = success; fi
+  publish:
+    needs: [prepare, verify, required]
+    if: always() && needs.required.result == 'success' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && github.repository == 'Yang19960405/demo' && needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      deployments: write
+      actions: read
+    steps:
+      # Publisher code comes from the trusted workflow commit, never from a PR artifact.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: candidate-${{ needs.prepare.outputs.sha }}
+          path: candidate
+          run-id: ${{ needs.prepare.outputs.reuse || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Sign and publish the exact tested bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEDGER_RELEASE_KEY: ${{ secrets.LEDGER_RELEASE_KEY }}
+          DELIVERY_SHA: ${{ needs.prepare.outputs.sha }}
+          REQUEST_ID: ${{ inputs.requestId }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/ledger-release-key.pem"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$LEDGER_RELEASE_KEY" > "$key"
+          python3 scripts/delivery/publish.py --directory candidate --key "$key" --sha "$DELIVERY_SHA" --request "$REQUEST_ID"

@@ -9,7 +9,7 @@ import type { LoginResult } from '@store-ledger/contracts';
 import { salesFixture } from './support/sales-fixture.js';
 const evidence = '../../docs/architecture/validation/iter07';
 async function ui(t: TestContext) {
-    const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true });
+    const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium', headless: true });
     t.after(() => browser.close());
     const f = await salesFixture(t);
     await f.rule();

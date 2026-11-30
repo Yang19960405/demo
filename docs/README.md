@@ -10,6 +10,8 @@
 
 实施方式保持整体架构→登录注册→权限→逐模块方案/编码/验证。[任务清单](development/task-board.md)是唯一进度入口，当前11/15轮DONE（00、02、04—08、10—13）；01真实微信/03手机条件单列，09暂缓不计完成。Prisma当前环境的官方源码构建与实际ORM验证见01证据；旧下载403记录保留为历史。未实施的[模块工作页](architecture/modules/README.md)仍需在所属轮次细化。
 
+最新交付：[CI/CD实现](development/ci-delivery.md) · [一次接入](deployment/ci-delivery.md) · [方案](deployment/ci-cd-plan.md) · [验证](architecture/validation/ci-delivery/report.md)。发布命令/签名成品/原生服务器代理及隔离演练已实现；真实GitHub授权和服务器首次接入/生产回执按任务清单单列。
+
 ## 阅读顺序
 
 1. [原始需求与补充原文](requirements/original-requirements.md)：用户原话，只追加。
