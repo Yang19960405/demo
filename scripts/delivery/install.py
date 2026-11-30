@@ -51,8 +51,10 @@ def install(v):
  modules=[Path(p['pm_exec_path']).parent/'config.js',Path(p['pm_cwd'])/'apps/api/dist/config.js',env.parent/'apps/api/dist/config.js']
  config_module=next((m.resolve().as_uri() for m in modules if m.is_file()),None)
  if not config_module:fail('未能找到当前API配置模块，未接管服务')
- code="const {loadConfig}=await import("+json.dumps(config_module)+");const c=loadConfig(process.env);process.stdout.write(JSON.stringify({port:c.port,host:c.host,files:c.fileStorageRoot}));"
- meta=json.loads(run(['node','--env-file='+str(env),'--input-type=module','-e',code],cwd=p['pm_cwd']))
+ code="const {loadConfig}=await import("+json.dumps(config_module)+");const c=loadConfig(process.env);process.stdout.write(JSON.stringify({port:c.port,host:c.host,files:c.fileStorageRoot,database:c.databaseUrl}));"
+ runtime_env={**os.environ,**{k:str(v) for k,v in baseline['env'].items() if isinstance(v,(str,int,float))}}
+ meta=json.loads(run(['node','--env-file='+str(env),'--input-type=module','-e',code],cwd=p['pm_cwd'],env=runtime_env))
+ if meta['database']!=environment(env):fail('PM2数据库配置与私有env文件不一致，未接管或备份其他账库')
  if meta['host'] not in ['127.0.0.1','localhost']:fail('API需要本机监听配置，未自动开放端口')
  files=Path(meta['files']).resolve()
  if v.files_root and Path(v.files_root).resolve()!=files:fail('票据路径与实际API配置不一致')

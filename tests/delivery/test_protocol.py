@@ -143,7 +143,8 @@ class ProtocolTests(unittest.TestCase):
   self.assertEqual(sorted(p.name for p in root.iterdir()),sorted(ids[-3:]+['manual-data']))
   self.assertEqual((unknown/'receipt').read_text(),'preserve');self.assertTrue(f.legacy.exists())
  def test_process_spec_preserves_existing_memory_and_restart_guards(self):
-  f=self.fixture();f.client.data['baseline']['process'].update(max_memory_restart=536870912,restart_delay=2500,node_args='--max-old-space-size=384 --env-file /old.env')
+  f=self.fixture();f.client.data['baseline']['process'].update(max_memory_restart=536870912,restart_delay=2500,node_args='--max-old-space-size=384 --env-file /old.env',env={'DATABASE_POOL_SIZE':'3'})
   spec=f.client.process_spec(f.root/'candidate')
   self.assertEqual(spec['max_memory_restart'],536870912);self.assertEqual(spec['restart_delay'],2500)
   self.assertIn('--max-old-space-size=384',spec['node_args']);self.assertNotIn('/old.env',spec['node_args']);self.assertIn('--env-file='+f.cfg['envFile'],spec['node_args'])
+  self.assertEqual(spec['env']['DATABASE_POOL_SIZE'],'3')

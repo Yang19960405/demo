@@ -53,7 +53,7 @@ class Agent:
    if arg in ['--env-file','--env-file-if-exists']:skip=True;continue
    if arg.startswith(('--env-file=','--env-file-if-exists=')):continue
    flags.append(arg)
-  return {**{k:baseline[k] for k in PM2_OPTIONS if k in baseline},'name':self.cfg['processName'],'script':str(target/'api/dist/main.js'),'cwd':str(target/'api'),'interpreter':'node','node_args':['--env-file='+self.cfg['envFile'],*flags],'env':{'NODE_ENV':'production','HOST':'127.0.0.1','PORT':str(self.cfg.get('port',3000))},'kill_timeout':baseline.get('kill_timeout',15000)}
+  return {**{k:baseline[k] for k in PM2_OPTIONS if k in baseline},'name':self.cfg['processName'],'script':str(target/'api/dist/main.js'),'cwd':str(target/'api'),'interpreter':'node','node_args':['--env-file='+self.cfg['envFile'],*flags],'env':{**baseline.get('env',{}),'NODE_ENV':'production','HOST':'127.0.0.1','PORT':str(self.cfg.get('port',3000))},'kill_timeout':baseline.get('kill_timeout',15000)}
  def health(self,commit=None):
   deadline=time.monotonic()+self.cfg.get('healthSeconds',60)
   opener=urllib.request.build_opener(urllib.request.ProxyHandler({})) # loopback only

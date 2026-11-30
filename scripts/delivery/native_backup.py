@@ -34,7 +34,7 @@ def restore(cfg):
 def environment(env_file):
  # Only the required DB URL is captured privately. Never print the result or raw child errors.
  child={k:v for k,v in os.environ.items() if not k.startswith(('DATABASE_','WECHAT_','AUTH_'))}
- code="const f=require('node:fs');let u=process.env.DATABASE_URL;if(process.env.DATABASE_URL_FILE)u=f.readFileSync(process.env.DATABASE_URL_FILE,'utf8').trim();if(!u)process.exit(1);process.stdout.write(u);"
+ code="const f=require('node:fs');let u=process.env.DATABASE_URL;if(process.env.DATABASE_URL_FILE)u=f.readFileSync(process.env.DATABASE_URL_FILE,'utf8').trim();if(!u)process.exit(1);process.stdout.write(new URL(u).toString());"
  return run(['node','--env-file='+str(private(env_file)),'-e',code],env=child).decode()
 
 def main():
