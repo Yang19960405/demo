@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30T19:18:39.859991+08:00",
+  "scope": "Reports presentation and shared button accessibility. Synthetic isolated MySQL accounts only; no production writes or release.",
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm build:h5",
+      "result": "passed",
+      "note": "Existing Webpack entry size warning remains."
+    },
+    {
+      "command": "pnpm --filter @store-ledger/miniapp build",
+      "result": "passed",
+      "note": "7 native components verified; no WeChat device claim."
+    },
+    {
+      "command": "node scripts/test-auth-database.mjs --reports --reports-only",
+      "result": "passed",
+      "tests": 15
+    },
+    {
+      "command": "REPORTS_EVIDENCE_DIR=<isolated evidence> node scripts/test-auth-database.mjs --reports --reports-ui",
+      "result": "passed",
+      "tests": 6
+    },
+    {
+      "command": "impeccable detect --json --changed (cwd apps/miniapp)",
+      "result": "passed",
+      "findings": []
+    }
+  ],
+  "browser_checks": [
+    "✔ real report overview shows reference profit and one-tap signed sales source with original receipt access (3766.576804ms)",
+    "✔ daily, categories, product unknown quantities and cutoff inventory use clear mobile cards (2826.743018ms)",
+    "✔ all-store comparison can filter one store without switching the entry workspace (2618.987684ms)",
+    "✔ shareholder sees wage total but no personal source or restricted cash details in real drilldown (3083.310622ms)",
+    "✔ missing values differ from zero and mobile filters retain input on failed validation without overflow (1752.36924ms)",
+    "✔ incomplete month keeps core figures and pending counts visible, with a direct review action (1860.429208ms)"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 844,
+      "overflow": false,
+      "profit_and_pending_notice_in_first_viewport": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "profit_and_pending_notice_in_first_viewport": true
+    },
+    {
+      "width": 1280,
+      "height": 844,
+      "overflow": false,
+      "profit_and_pending_notice_in_first_viewport": true
+    }
+  ],
+  "not_verified": [
+    "WeChat device and screen reader",
+    "Real users usability trial",
+    "Production rollout of these changes"
+  ]
+}

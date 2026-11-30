@@ -1,27 +1,125 @@
 import { useState } from 'react';
-import Taro,{useRouter} from '@tarojs/taro';
-import { Text,View } from '@tarojs/components';
-import type { ReportFilter,ReportKind } from '@store-ledger/contracts';
+import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '@tarojs/components';
+import type { ReportFilter, ReportKind, ReportQuality } from '@store-ledger/contracts';
 import { reportFilterSchema } from '@store-ledger/contracts';
-import { reportsApi,reportQuery } from '../../services/reports';
-import { businessNavigate,Button,Card,Consent,DateField,Feedback,Page,useStorePage } from '../../features/ledger/shared';
-import { amount,ProfitBreakdown,reportParams,today } from '../../features/reports/shared';
-export default function ReportsPage(){const p=useRouter().params,filter:ReportFilter={start:p.start??today().slice(0,7)+'-01',end:p.end??today(),...(p.storeIds?{storeIds:p.storeIds.split(',')}:{})};const page=useStorePage(p.orgId,s=>reportsApi.get(s.orgId,filter)),scope=page.state?.data.scope,data=page.state?.data.value;const[versions,setVersions]=useState(false),[custom,setCustom]=useState(false),[start,setStart]=useState(filter.start),[end,setEnd]=useState(filter.end),[ids,setIds]=useState<string[]|undefined>(filter.storeIds),[validation,setValidation]=useState(''),[view,setView]=useState<'overview'|'days'|'products'|'expenses'|'stock'>('overview');
- function apply(f:ReportFilter){const parsed=reportFilterSchema.safeParse(f);if(!scope||!parsed.success||f.end>today()){setValidation('请选择正确日期、至少一家门店，最多366天');return;}void Taro.redirectTo({url:'/pages/reports/index?orgId='+scope.orgId+'&'+reportQuery(parsed.data)});}
- function quick(kind:'today'|'week'|'month'){const end=today(),d=new Date(end);if(kind==='week')d.setUTCDate(d.getUTCDate()-6);apply({...filter,start:kind==='month'?end.slice(0,7)+'-01':kind==='today'?end:d.toISOString().slice(0,10),end});}
- function entries(kind:ReportKind){if(scope&&data)businessNavigate('report-entries',scope.orgId,undefined,{...reportParams(data.filter),kind,token:data.token});}
- return <Page title='经营概览与报表' loading={page.loading} error={page.error} reload={page.reload}>{scope&&data&&<>
- <View className='ledger-context'><Text className='auth-page__heading'>{data.stores.length===1?data.stores[0]!.name:'所选 '+data.stores.length+' 家店'}</Text><Text>{data.filter.start} 至 {data.filter.end}</Text></View>
- <View className='reports-shortcuts'>{(['today','week','month'] as const).map((v,i)=><Button key={v} className='access-page__card' onClick={()=>quick(v)}>{['今天','近7天','本月'][i]}</Button>)}</View><Button className='ledger-disclosure' onClick={()=>setCustom(!custom)}>{custom?'收起筛选':'换日期或门店'}</Button>
- {custom&&<View className='ledger-section'><DateField label='从哪天开始看' value={start} onChange={setStart} max={today()}/><DateField label='看到哪一天' value={end} onChange={setEnd} max={today()}/><Consent checked={!ids} onChange={checked=>setIds(checked?undefined:data.filter.storeIds)}>全部已授权门店</Consent>{data.availableStores.map(s=><Consent key={s.id} checked={!ids||ids.includes(s.id)} onChange={checked=>{const current=ids??data.availableStores.map(v=>v.id);setIds(checked?[...current,s.id]:current.filter(v=>v!==s.id));}}>{s.name}</Consent>)}<Button className='auth-page__action' onClick={()=>apply({start,end,...(ids?{storeIds:ids}:{})})}>查看这些账目</Button>{validation&&<Feedback kind='error' title={validation}/>}</View>}
- <Card title={data.quality.verified?'所选日期已经核定':'先看已登记的经营数'} tone='sales'><View className='ledger-detail'><Text className='ledger-amount'>经营利润 {amount(data.metrics.profit)}</Text><Text>净营业额 {amount(data.metrics.netSales)} · 原料成本 ¥{data.metrics.consumption}</Text><Text>合同扣费 ¥{data.metrics.contractFees} · 费用工资 ¥{data.metrics.expenses}</Text><Text>{data.quality.verified?'有效关账版本覆盖所选营业日':'未录齐或未结账时，利润只是参考，不能当最终核定'}</Text></View></Card>
- {data.quality.messages.length>0&&<Card title='这些地方还要核对' tone='default'><View className='ledger-detail'>{data.quality.messages.map(m=><Text key={m}>{m}</Text>)}<Text>未记录营业额 {data.quality.missingSalesDays} 天 · 未核对用量 {data.quality.missingUsageDays} 天</Text><Text>未完成记录 {data.quality.pendingDocuments} 笔 · 暂估 {data.quality.estimateCount} 笔</Text></View><Button className='auth-page__link' onClick={()=>businessNavigate('closing',scope.orgId,undefined,{sourceStoreId:data.stores.find(s=>!s.quality.verified)?.id??scope.store.id})}>去核对未结齐门店的账</Button></Card>}
- <View className='reports-tabs'>{(['overview','days','products','expenses','stock'] as const).map((v,i)=><Button key={v} className={'access-page__card'+(view===v?' access-page__card--selected':'')} onClick={()=>setView(v)}>{['看汇总','每天的账','商品销量','费用分类','截止库存'][i]}</Button>)}</View>
- {view==='overview'&&<><Card title='利润怎样算出来' tone='default'><ProfitBreakdown m={data.metrics}/></Card><View className='ledger-home-links'><Button className='access-page__card' onClick={()=>entries('SALES')}>营业额与退款明细</Button><Button className='access-page__card' onClick={()=>entries('COST')}>原料成本明细</Button><Button className='access-page__card' onClick={()=>entries('EXPENSE')}>费用与工资明细</Button><Button className='access-page__card' onClick={()=>entries('CASH')}>实际收付款明细</Button></View><Card title='应结与实际收付分开看'><View className='ledger-detail'><Text>本期预计应结 {amount(data.metrics.expectedSettlement)}</Text><Text>已记录实际收款 {data.metrics.cashRestricted?'需相关权限后查看':amount(data.metrics.cashIn)}</Text><Text>已记录实际付款 {data.metrics.cashRestricted?'需相关权限后查看':amount(data.metrics.cashOut)}</Text><Text className='auth-page__hint'>应结不是已到账，收付款不是利润；期初和余额更正不当作经营收付。</Text></View></Card><Text className='auth-page__heading'>每家店放在一起看</Text>{data.stores.map(s=><Card key={s.id} title={s.name} onClick={()=>apply({...data.filter,storeIds:[s.id]})}><View className='ledger-detail'><Text>净营业额 {amount(s.metrics.netSales)} · 利润 {amount(s.metrics.profit)}</Text><Text>原料 ¥{s.metrics.consumption} · 费用 ¥{s.metrics.expenses}</Text><Text>{s.quality.verified?'已核定':'尚未全部核定'} · 点这里只看这家店</Text></View></Card>)}</>}
- {view==='days'&&<><Text className='auth-page__hint'>费用按月分到每天；期末库存是当天余额，不能每天相加。</Text>{data.daily.map(d=><Card key={d.date} title={d.date} onClick={()=>apply({...data.filter,start:d.date,end:d.date})}><View className='ledger-detail'><Text>净营业额 {amount(d.metrics.netSales)} · 利润 {amount(d.metrics.profit)}</Text><Text>原料 ¥{d.metrics.consumption} · 费用 ¥{d.metrics.expenses} · 截止库存 {d.metrics.hasStock?'¥'+d.metrics.stockValue:'尚未记录'}</Text></View></Card>)}</>}
- {view==='products'&&<><Text className='auth-page__hint'>只统计明确记到商品的销售；未填写数量不会推算销量。退款未指定商品，单独列出。</Text>{data.products.length===0&&<Feedback kind='empty' title='还没有记录到具体商品' detail='日汇总营业额仍计入总额，不会凭金额猜商品销量。'/>}{data.products.map(s=><Card key={s.itemId+s.name+s.unitName} title={s.name}><Text>已记销售 ¥{s.gross} · 数量 {s.quantityComplete?s.quantity+' '+s.unitName:'未完整记录'}</Text></Card>)}<Text>未分到商品的营业额 ¥{data.unassignedSales}</Text><Text>未分到商品的退款 ¥{data.unassignedRefunds}</Text></>}
- {view==='expenses'&&<><Text className='auth-page__hint'>包含工资、暂估冲回与更正；付款不会再算费用。</Text>{data.categories.length===0&&<Feedback kind='empty' title='这段日期还没有费用记录'/>}{data.categories.map(c=><Card key={c.name} title={c.name}><Text>¥{c.amount}</Text></Card>)}<Button className='access-page__card' onClick={()=>entries('EXPENSE')}>看费用来源与票据</Button></>}
- {view==='stock'&&<><Text className='auth-page__hint'>截止 {data.filter.end} 已记出入库的余额；不是实际盘点结果，也不把每天库存相加。</Text>{data.stocks.length===0&&<Feedback kind='empty' title='还没有库存记录'/>}{data.stocks.map(s=><Card key={s.storeId+s.itemId} title={s.name}><View className='ledger-detail'><Text>{s.storeName}</Text><Text>{s.quantity} {s.unitName} · 价值 ¥{s.value}</Text></View></Card>)}</>}
- <Button className='ledger-disclosure' onClick={()=>setVersions(!versions)}>{versions?'收起结账版本':'查看核定版本与更正状态'}</Button>{versions&&<View className='ledger-section'>{data.stores.map(s=><View key={s.id} className='ledger-detail'><Text className='auth-page__heading'>{s.name}</Text>{s.versions.length===0&&<Text>所选日期还没有结账版本</Text>}{s.versions.map(v=><Button key={v.grain+v.key} className='access-page__card' onClick={()=>businessNavigate('closing',scope.orgId,undefined,{sourceStoreId:s.id,grain:v.grain,key:v.key})}>{v.key} · {v.grain==='MONTH'?'月结':'日结'} · 版本{v.version} · {v.current&&v.recordId?'当前有效':'尚无有效核定'} · 查看依据</Button>)}</View>)}<Text className='auth-page__hint'>日结保存当天入账，报表月费用按天分摊；所选月份全部月结后才标为已核定。旧快照和重开历史可在对应结账记录中查看。</Text></View>}{data.canExport&&<Button className='access-page__card' onClick={()=>businessNavigate('exports',scope.orgId,undefined,{...reportParams(data.filter),token:data.token})}>导出当前这些账目</Button>}<Text className='auth-page__hint'>个人工资和跨店来源按权限下钻。数据变化请刷新；本页筛选不会切换录入门店。</Text>
- </>}</Page>;
+import { reportsApi, reportQuery } from '../../services/reports';
+import { businessNavigate, Button, Card, Consent, DateField, Feedback, Page, useStorePage } from '../../features/ledger/shared';
+import { amount, ProfitBreakdown, reportParams, today } from '../../features/reports/shared';
+import '../../features/reports/reports.scss';
+
+function Metric({ label, value }: { label: string; value: string | null }) {
+  return <View className='reports-metric'><Text className='reports-label'>{label}</Text><Text className='reports-metric__value'>{value === null ? '未登记' : amount(value)}</Text></View>;
+}
+
+function QualityNotice({ quality: q, onReview }: { quality: ReportQuality; onReview: () => void }) {
+  const [open, setOpen] = useState(false);
+  const issues = [
+    { label: '营业额待补', value: `${q.missingSalesDays} 天`, count: q.missingSalesDays },
+    { label: '更正待处理', value: `${q.pendingCorrections} 笔`, count: q.pendingCorrections },
+    { label: '单据待处理', value: `${q.pendingDocuments} 笔`, count: q.pendingDocuments },
+    { label: '用量待核对', value: `${q.missingUsageDays} 天`, count: q.missingUsageDays },
+    { label: '暂估待确认', value: `${q.estimateCount} 笔`, count: q.estimateCount },
+    { label: '结账要求', value: '未设置', count: q.policyMissing ? 1 : 0 },
+  ].filter(issue => issue.count > 0);
+  return <View className='reports-notice'>
+    <View className='reports-notice__top'><Button className='reports-notice__toggle' expanded={open} onClick={() => setOpen(!open)}>
+      <View className='reports-notice__heading'><Text className='reports-section-title'>账目待核对</Text><Text className='reports-toggle-label'>{open ? '收起' : '详情'}{issues.length > 2 ? ` · ${issues.length}项` : ''}</Text></View>
+      {issues.length ? issues.slice(0, 2).map(issue => <Text key={issue.label} className='reports-caption'>{issue.label} {issue.value}</Text>) : <Text className='reports-caption'>尚未完成结账核定</Text>}
+    </Button><Button className='reports-notice__review' onClick={onReview}>去核对</Button></View>
+    {open && <View className='reports-notice__details'>
+      {issues.map(issue => <View key={issue.label} className='reports-value-row'><Text>{issue.label}</Text><Text className='reports-number'>{issue.value}</Text></View>)}
+      {!issues.length && <Text>账目已登记，结账后才能核定利润。</Text>}
+      <Text className='reports-caption'>缺漏天数按各店合计；当前利润尚未核定。</Text>
+    </View>}
+  </View>;
+}
+
+type ReportView = 'overview' | 'days' | 'products' | 'expenses' | 'stock';
+const views: { id: ReportView; label: string; name: string }[] = [
+  { id: 'overview', label: '汇总', name: '看汇总' }, { id: 'days', label: '每天', name: '每天的账' },
+  { id: 'products', label: '商品', name: '商品销量' }, { id: 'expenses', label: '费用', name: '费用分类' },
+  { id: 'stock', label: '库存', name: '截止库存' },
+];
+
+export default function ReportsPage() {
+  const p = useRouter().params;
+  const filter: ReportFilter = { start: p.start ?? today().slice(0, 7) + '-01', end: p.end ?? today(), ...(p.storeIds ? { storeIds: p.storeIds.split(',') } : {}) };
+  const page = useStorePage(p.orgId, s => reportsApi.get(s.orgId, filter));
+  const scope = page.state?.data.scope, data = page.state?.data.value;
+  const [versions, setVersions] = useState(false), [custom, setCustom] = useState(false), [calculation, setCalculation] = useState(false), [cash, setCash] = useState(false);
+  const [start, setStart] = useState(filter.start), [end, setEnd] = useState(filter.end), [ids, setIds] = useState<string[] | undefined>(filter.storeIds);
+  const [validation, setValidation] = useState(''), [view, setView] = useState<ReportView>('overview');
+  function apply(f: ReportFilter) {
+    const parsed = reportFilterSchema.safeParse(f);
+    if (!scope || !parsed.success || f.end > today()) { setValidation('请选择正确日期、至少一家门店，最多366天'); return; }
+    void Taro.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&' + reportQuery(parsed.data) });
+  }
+  function quick(kind: 'today' | 'week' | 'month') {
+    const end = today(), d = new Date(end); if (kind === 'week') d.setUTCDate(d.getUTCDate() - 6);
+    apply({ ...filter, start: kind === 'month' ? end.slice(0, 7) + '-01' : kind === 'today' ? end : d.toISOString().slice(0, 10), end });
+  }
+  function isQuick(kind: 'today' | 'week' | 'month') {
+    const end = today(), d = new Date(end); if (kind === 'week') d.setUTCDate(d.getUTCDate() - 6);
+    const start = kind === 'month' ? end.slice(0, 7) + '-01' : kind === 'today' ? end : d.toISOString().slice(0, 10);
+    return filter.start === start && filter.end === end;
+  }
+  function entries(kind: ReportKind) { if (scope && data) businessNavigate('report-entries', scope.orgId, undefined, { ...reportParams(data.filter), kind, token: data.token }); }
+  function review() { if (scope && data) businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: data.stores.find(s => !s.quality.verified)?.id ?? scope.store.id }); }
+  return <Page title='经营概览' loading={page.loading} error={page.error} reload={page.reload}>{scope && data && <View className='reports-page'>
+    <View className='reports-filter'>
+      <View className='reports-filter__top'><Text className='reports-section-title'>{data.stores.length === 1 ? data.stores[0]!.name : '所选 ' + data.stores.length + ' 家店'}</Text><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '换日期或门店'}</Button></View>
+      <Text className='reports-caption'>{data.filter.start} 至 {data.filter.end}</Text>
+      <View className='reports-shortcuts'>{(['today', 'week', 'month'] as const).map((v, i) => <Button key={v} className={'reports-period' + (isQuick(v) ? ' reports-period--selected' : '')} selected={isQuick(v)} onClick={() => quick(v)}>{['今天', '近7天', '本月'][i]}</Button>)}</View>
+      {custom && <View className='ledger-section reports-filter__fields'>
+        <DateField label='从哪天开始看' value={start} onChange={setStart} max={today()} /><DateField label='看到哪一天' value={end} onChange={setEnd} max={today()} />
+        <Consent checked={!ids} onChange={checked => setIds(checked ? undefined : data.filter.storeIds)}>全部已授权门店</Consent>
+        {data.availableStores.map(s => <Consent key={s.id} checked={!ids || ids.includes(s.id)} onChange={checked => { const current = ids ?? data.availableStores.map(v => v.id); setIds(checked ? [...current, s.id] : current.filter(v => v !== s.id)); }}>{s.name}</Consent>)}
+        <Button className='auth-page__action' onClick={() => apply({ start, end, ...(ids ? { storeIds: ids } : {}) })}>查看这些账目</Button>{validation && <Feedback kind='error' title={validation} />}
+      </View>}
+    </View>
+
+    <View className='reports-summary'>
+      <View className='reports-summary__heading'><Text className='reports-label'>经营利润</Text><Text className='reports-status'>{data.quality.verified ? '已核定' : '待核对'}</Text></View>
+      <Text className={'reports-profit-value' + (data.metrics.profit === null ? ' reports-profit-value--missing' : '')}>{data.metrics.profit === null ? '暂未算出' : amount(data.metrics.profit)}</Text>
+      {!data.quality.verified && <Text className='reports-caption'>{data.metrics.profit === null ? '补齐营业额后显示' : '仅供参考，尚未核定'}</Text>}
+      <View className='reports-metrics'>
+        <Metric label='净营业额' value={data.metrics.netSales} /><Metric label='原料成本' value={data.metrics.consumption} />
+        <Metric label='费用工资' value={data.metrics.expenses} /><Metric label='合同扣费' value={data.metrics.contractFees} />
+      </View>
+      <Button className='reports-disclosure' expanded={calculation} onClick={() => setCalculation(!calculation)}><Text>利润怎么算</Text><Text className='reports-toggle-label'>{calculation ? '收起' : '展开'}</Text></Button>
+      {calculation && <ProfitBreakdown m={data.metrics} />}
+    </View>
+
+    {!data.quality.verified && <QualityNotice quality={data.quality} onReview={review} />}
+    <View className='reports-tabs'>{views.map(v => <Button key={v.id} accessibleName={v.name} selected={view === v.id} className={'reports-tab' + (view === v.id ? ' reports-tab--selected' : '')} onClick={() => setView(v.id)}>{v.label}</Button>)}</View>
+
+    {view === 'overview' && <>
+      {data.stores.length > 1 && <View className='reports-section'><Text className='reports-section-title'>门店对比</Text>{data.stores.map(s => <Card key={s.id} title={s.name} onClick={() => apply({ ...data.filter, storeIds: [s.id] })}>
+        <View className='reports-value-row'><Text className='reports-label'>经营利润</Text><Text className='reports-store-profit'>{s.metrics.profit === null ? '暂未算出' : amount(s.metrics.profit)}</Text></View>
+        <View className='reports-value-row reports-caption'><Text>净营业额 {s.metrics.netSales === null ? '未登记' : amount(s.metrics.netSales)}</Text><Text>{s.quality.verified ? '已核定' : '待核对'} · 查看</Text></View>
+      </Card>)}</View>}
+      <View className='reports-section'><Text className='reports-section-title'>查明细</Text><View className='ledger-home-links'>
+        <Button className='access-page__card' onClick={() => entries('SALES')}>营业额与退款明细</Button><Button className='access-page__card' onClick={() => entries('COST')}>原料成本明细</Button>
+        <Button className='access-page__card' onClick={() => entries('EXPENSE')}>费用与工资明细</Button><Button className='access-page__card' onClick={() => entries('CASH')}>实际收付款明细</Button>
+      </View></View>
+      <View><Button className='reports-disclosure' expanded={cash} onClick={() => setCash(!cash)}><Text>收付款概况</Text><Text className='reports-toggle-label'>{cash ? '收起' : '展开'}</Text></Button>{cash && <View className='reports-section reports-expanded'>
+        <View className='reports-value-row'><Text>预计应结</Text><Text className='reports-number'>{amount(data.metrics.expectedSettlement)}</Text></View>
+        <View className='reports-value-row'><Text>实际收款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashIn)}</Text></View>
+        <View className='reports-value-row'><Text>实际付款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashOut)}</Text></View>
+        <Text className='reports-caption'>应结不等于到账；收付款不重复计入利润。</Text>
+      </View>}</View>
+    </>}
+    {view === 'days' && <View className='reports-section'><Text className='reports-caption'>费用按月分到每天，库存余额不能累加。</Text>{data.daily.map(d => <Card key={d.date} title={d.date} onClick={() => apply({ ...data.filter, start: d.date, end: d.date })}><View className='ledger-detail'><Text>净营业额 {amount(d.metrics.netSales)} · 利润 {amount(d.metrics.profit)}</Text><Text className='reports-caption'>原料 ¥{d.metrics.consumption} · 费用 ¥{d.metrics.expenses} · 截止库存 {d.metrics.hasStock ? '¥' + d.metrics.stockValue : '尚未记录'}</Text></View></Card>)}</View>}
+    {view === 'products' && <View className='reports-section'><Text className='reports-caption'>日汇总营业额不推算商品销量。</Text>{data.products.length === 0 && <Feedback kind='empty' title='还没有记录到具体商品' />}{data.products.map(s => <Card key={s.itemId + s.name + s.unitName} title={s.name}><Text>已记销售 ¥{s.gross} · 数量 {s.quantityComplete ? s.quantity + ' ' + s.unitName : '未完整记录'}</Text></Card>)}<Text className='reports-caption'>未分到商品的营业额 ¥{data.unassignedSales}</Text><Text className='reports-caption'>未分到商品的退款 ¥{data.unassignedRefunds}</Text></View>}
+    {view === 'expenses' && <View className='reports-section'><Text className='reports-caption'>暂估和更正已计入，付款不重复计费。</Text>{data.categories.length === 0 && <Feedback kind='empty' title='这段日期还没有费用记录' />}{data.categories.map(c => <Card key={c.name} title={c.name}><Text className='reports-store-profit'>¥{c.amount}</Text></Card>)}<Button className='access-page__card' onClick={() => entries('EXPENSE')}>看费用来源与票据</Button></View>}
+    {view === 'stock' && <View className='reports-section'><Text className='reports-caption'>截止 {data.filter.end} 的账面库存，非实际盘点。</Text>{data.stocks.length === 0 && <Feedback kind='empty' title='还没有库存记录' />}{data.stocks.map(s => <Card key={s.storeId + s.itemId} title={s.name}><View className='ledger-detail'><Text className='reports-caption'>{s.storeName}</Text><Text>{s.quantity} {s.unitName} · 价值 ¥{s.value}</Text></View></Card>)}</View>}
+
+    <View><Button className='reports-disclosure' expanded={versions} onClick={() => setVersions(!versions)}><Text>结账记录与说明</Text><Text className='reports-toggle-label'>{versions ? '收起' : '展开'}</Text></Button>{versions && <View className='reports-section reports-expanded'>
+      {data.stores.map(s => <View key={s.id} className='reports-section'><Text className='reports-section-title'>{s.name}</Text>{s.versions.length === 0 && <Text className='reports-caption'>所选日期还没有结账版本</Text>}{s.versions.map(v => <Button key={v.grain + v.key} className='access-page__card' onClick={() => businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: s.id, grain: v.grain, key: v.key })}>{v.key} · {v.grain === 'MONTH' ? '月结' : '日结'} · 版本{v.version} · {v.current && v.recordId ? '当前有效' : '尚无有效核定'}</Button>)}</View>)}
+      <Text className='reports-caption'>月费用按天分摊；所选月份全部月结后才算已核定。期初和余额更正不计经营收付，采购和付款不重复计成本。</Text>
+      <Text className='reports-caption'>个人工资和跨店来源按权限查看；筛选不会切换录入门店。数据变化后请刷新。</Text>
+    </View>}</View>
+    {data.canExport && <Button className='access-page__card' onClick={() => businessNavigate('exports', scope.orgId, undefined, { ...reportParams(data.filter), token: data.token })}>导出当前这些账目</Button>}
+  </View>}</Page>;
 }

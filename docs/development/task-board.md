@@ -30,6 +30,12 @@
 
 初稿C0—C5已合并为CI.A/B/C，避免两套任务并行维护。`pnpm release`已完成真实服务器发布验收；仅文档/普通push不自动上线，异地备份仍单列。实现见[交接](ci-delivery.md)，首次配置见[安装说明](../deployment/ci-delivery.md)，实际证据见[验证报告](../architecture/validation/ci-delivery/report.md)。
 
+## 报表信息层级修订（2026年11月30日）
+
+- [x] REPORT-UX.TECH/CODE — 利润与关键数据分层、重复提醒合并、待办直接核对、计算和低频说明展开；最高优先级交互提示词补充“先结果、再待办、后详情”。
+- [x] REPORT-UX.VERIFY-LOCAL — 15项报表集成、6项H5流程、类型/API/微信/H5构建及320/390/1280宽检查通过，见[截图与验证](../design/usability-20261130-reports/README.md)。重复回归不加入旧总数。
+- [ ] REPORT-UX.PRODUCTION — 本轮未执行“打包发布”，线上仍为此前版本；真实手机与人员试用继续保留。ITER完成数不变。
+
 ## AUTH-WEB：账号密码补充（2026年11月30日）
 
 在原ITER-01增加Web分支，不要求微信配置；不把01真实微信、03手机或14生产试点计为完成。交接见[Web账号密码](web-password.md)。
