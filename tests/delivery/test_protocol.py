@@ -93,6 +93,7 @@ class ProtocolTests(unittest.TestCase):
   f=self.fixture();f.current_schema={'202611300001_probe':'b'*64}
   with self.assertRaises(DeliveryError):f.tick()
   self.assertFalse(any(e[0]=='backup' for e in f.events))
+  self.assertEqual(f.posts[-1],('failure',None,'preflight'))
  def test_receipt_channel_required_before_stop(self):
   f=self.fixture();f.fail_receipt=True
   with self.assertRaises(DeliveryError):f.tick()

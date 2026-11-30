@@ -155,7 +155,9 @@ class Agent:
      self.receipt(m,'in_progress',(self.data.get('current') or {}).get('sha'),'preflight',strict=True)
      return self.apply(m,target,before,compatible)
     except Exception:
-     if not self.data.get('active'):shutil.rmtree(target,ignore_errors=True)
+     if not self.data.get('active'):
+      shutil.rmtree(target,ignore_errors=True)
+      self.receipt(m,'failure',(self.data.get('current') or {}).get('sha'),'preflight')
      raise
  def apply(self,m,target,before,compatible):
   current=self.data.get('current');old_sha=current['sha'] if current else None
