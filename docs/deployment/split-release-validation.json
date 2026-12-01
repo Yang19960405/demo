@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "productionDeployed": false,
+  "localSyntheticRehearsal": true,
+  "unitChecks": {
+    "passed": 46,
+    "nativeSkippedInUnitRun": 1
+  },
+  "commandChecks": {
+    "passed": 4
+  },
+  "nativeRehearsal": {
+    "passed": 1,
+    "realPM2": true,
+    "realMySQL": true,
+    "realNginx": true,
+    "frontendPreservedApiPid": true,
+    "frontendPreservedDatabaseAndBackupCount": true,
+    "backendPreservedWebPathAndInode": true,
+    "backendFailureRestoredPreviousApi": true,
+    "syntheticDecimal": "123.45",
+    "encryptedBackupRestored": true
+  },
+  "artifacts": {
+    "all": {
+      "bytes": 176606764,
+      "smoke": "passed"
+    },
+    "backend": {
+      "bytes": 174539407,
+      "smoke": "passed"
+    },
+    "frontend": {
+      "bytes": 2072398,
+      "smoke": "passed"
+    }
+  },
+  "localPackagesNote": "Smoke packages used local working-tree outputs stamped with the pre-task SHA for isolated fixtures, not a production candidate. Trusted CI rebuilds the committed source before any publication.",
+  "productionCompatibilityUpgrade": "pending explicit all release; no reinstallation required"
+}

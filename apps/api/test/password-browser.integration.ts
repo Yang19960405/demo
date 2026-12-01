@@ -1,3 +1,4 @@
+import { closeBrowser } from './support/ui-cleanup.js';
 import 'reflect-metadata';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,15 +10,15 @@ import { createPrisma } from '../src/prisma.js';
 import { loadConfig } from '../src/config.js';
 import { provisionPasswordOwner } from '../src/modules/auth/password-initialization.js';
 const url = process.env.AUTH_TEST_DATABASE_URL;
-if (!url || !/^\/iter02_test_[a-f0-9]{12}$/.test(new URL(url).pathname)) throw new Error('Use isolated browser runner');
+if (!url || !/^\/(?:iter02|iter13)_test_[a-f0-9]{12}$/.test(new URL(url).pathname)) throw new Error('Use isolated browser runner');
 test('real H5 password flow: login, create shareholder, preserve permission boundaries, reset and self-change', async t => {
   const config = loadConfig({ NODE_ENV: 'test', DATABASE_URL: url }), db = createPrisma(url!);
   const app = await createApp(config); await app.listen(0, '127.0.0.1'); const api = await app.getUrl();
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium', headless: true });
-  t.after(async () => { await browser.close(); await app.close(); await db.$disconnect(); });
+  t.after(async () => { await closeBrowser(browser); await app.close(); await db.$disconnect(); });
   const username = '老板' + randomUUID().slice(0, 8), password = 'Synthetic-' + randomUUID();
   const org = await provisionPasswordOwner(db, { username, password, organizationName: '浏览器隔离测试账本', storeName: '示例熟食店' });
-  const evidence = '../../docs/architecture/validation/web-password'; await mkdir(evidence, { recursive: true });
+  const evidence = (process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/web-password':'../../docs/architecture/validation/web-password'); await mkdir(evidence, { recursive: true });
   async function pageFor() {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'zh-CN' });
     const page = await context.newPage();
@@ -76,11 +77,11 @@ test('real H5 password flow: login, create shareholder, preserve permission boun
   await reader.getByRole('button', { name: '修改密码', exact: true }).click();
   await reader.getByPlaceholder('填写现在的密码').fill('Reset-password-01'); await reader.getByPlaceholder('至少8位，最多128位').fill('Changed-password-02');
   await reader.getByPlaceholder('再填一次，避免记错').fill('mismatch');
-  await reader.getByRole('button', { name: '保存新密码并重新登录', exact: true }).click();
+  await reader.getByRole('button', { name: '保存并重新登录', exact: true }).click();
   await expect(reader.getByText('两次新密码不一样，请再检查一下', { exact: true })).toBeVisible();
   await reader.getByPlaceholder('再填一次，避免记错').fill('Changed-password-02');
   await reader.screenshot({ path: `${evidence}/change-password.png`, fullPage: true });
-  await reader.getByRole('button', { name: '保存新密码并重新登录', exact: true }).click(); await expect(reader).toHaveURL(/pages\/login/);
+  await reader.getByRole('button', { name: '保存并重新登录', exact: true }).click(); await expect(reader).toHaveURL(/pages\/login/);
   await reader.getByPlaceholder('填写登录账号').fill(memberUsername); await reader.getByPlaceholder('填写登录密码').fill('Changed-password-02');
   await reader.getByRole('button', { name: '登录账本', exact: true }).click(); await expect(reader).toHaveURL(/pages\/stores/);
   await reader.reload(); await expect(reader.getByRole('button', { name: /示例熟食店/ })).toBeVisible();

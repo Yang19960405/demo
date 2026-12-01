@@ -15,7 +15,7 @@ for (const viewport of [{ width: 320, height: 740 }, { width: 390, height: 844 }
     const response = page.waitForResponse(response => response.url().endsWith('/api/v1/health/live'));
     await button.click();
     expect((await response).status()).toBe(200);
-    await expect(page.getByText('服务已连接，可以继续开发。', { exact: true })).toBeVisible();
+    await expect(page.getByText('连接正常', { exact: true })).toBeVisible();
     expect(errors).toEqual([]);
   });
 }
@@ -25,10 +25,10 @@ test('failed connection keeps a clear retry action and then recovers', async ({ 
   await page.route('**/api/v1/health/live', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"code":"DEPENDENCY_UNAVAILABLE"}}' }));
   await page.goto('/#/pages/foundation/index');
   await page.getByRole('button', { name: '检查服务连接', exact: true }).click();
-  await expect(page.getByText('暂时连不上服务。请确认后端已启动，并检查网络和开发者工具配置。', { exact: true })).toBeVisible();
+  await expect(page.getByText('连接失败，请检查服务与网络。', { exact: true })).toBeVisible();
   await page.unroute('**/api/v1/health/live');
   await page.getByRole('button', { name: '重新检查连接', exact: true }).click();
-  await expect(page.getByText('服务已连接，可以继续开发。', { exact: true })).toBeVisible();
+  await expect(page.getByText('连接正常', { exact: true })).toBeVisible();
 });
 
 test('keyboard activation exposes loading and prevents further activation until complete', async ({ page }) => {
@@ -45,7 +45,7 @@ test('keyboard activation exposes loading and prevents further activation until 
     await expect(loading).toBeDisabled();
     await expect(loading).toHaveAttribute('aria-busy', 'true');
     release();
-    await expect(page.getByText('服务已连接，可以继续开发。', { exact: true })).toBeVisible();
+    await expect(page.getByText('连接正常', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: '检查服务连接', exact: true })).toBeEnabled();
   } finally { release(); }
 });

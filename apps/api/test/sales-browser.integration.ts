@@ -1,3 +1,4 @@
+import { closeBrowser } from './support/ui-cleanup.js';
 import test from 'node:test';
 import type { TestContext } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,10 +8,10 @@ import { chromium, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type { DocumentRecord, LoginResult, StoreProfile } from '@store-ledger/contracts';
 import { salesFixture } from './support/sales-fixture.js';
-const evidence = process.env.SALES_EVIDENCE_DIR ?? '../../docs/architecture/validation/iter07';
+const evidence = process.env.SALES_EVIDENCE_DIR ?? (process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/iter07':'../../docs/architecture/validation/iter07');
 async function ui(t: TestContext, configured = true) {
     const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium', headless: true });
-    t.after(() => browser.close());
+    t.after(() => closeBrowser(browser));
     const f = await salesFixture(t);
     if (configured) await f.rule();
     await mkdir(evidence, { recursive: true });
@@ -48,7 +49,7 @@ test('real H5 owner: one amount → inline fee → post → original refund → 
     await expect(page.getByText('已记好了', { exact: true })).toBeVisible();
     await shot(page, '05-refund-posted', true);
     await f.go(page, 'sales');
-    await expect(page.getByText('净营业额 ¥900.00', { exact: true })).toBeVisible();
+    await expect(page.getByText('¥900.00', { exact: true })).toBeVisible();
     await expect(page.getByText('扣费 ¥54.00 · 预计应结 ¥846.00', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: '各期应该结多少？', exact: true }).click();
     await expect(page.getByText('预计应结 ¥846.00', { exact: true })).toBeVisible();
@@ -61,7 +62,7 @@ test('real H5 owner: one amount → inline fee → post → original refund → 
     assert.equal(await f.db.stockMovement.count({ where: { storeId: f.org.storeId } }), 0);
 });
 test('real detail UI supports amount-only plus optional quantity pricing and a single final action', { timeout: 60000 }, async (t) => { const f = await ui(t), page = f.page; await begin(f); await page.getByRole('button', { name: '改为按商品记', exact: true }).click(); await page.getByRole('button', { name: '选择卖了哪些商品', exact: true }).click(); await page.getByRole('button', { name: /^卤鸭翅/ }).click(); await page.getByLabel('卖了多少钱（元）', { exact: true }).fill('100'); await page.getByRole('button', { name: '改为只记总额', exact: true }).click(); await page.getByRole('button', { name: '改为按商品记', exact: true }).click(); await expect(page.getByLabel('卖了多少钱（元）', { exact: true })).toHaveValue('100'); await page.getByRole('button', { name: '再加一种商品', exact: true }).click(); await page.getByRole('button', { name: /^卤鸭翅/ }).click(); await page.getByRole('button', { name: '记数量和单价（选填）', exact: true }).last().click(); await page.getByLabel('卖了多少（份）', { exact: true }).fill('10'); await page.getByLabel('每份多少钱（元）', { exact: true }).fill('8'); await expect(page.getByText('¥180.00', { exact: true })).toBeVisible(); await expect(page.getByText('¥169.20', { exact: true })).toBeVisible(); await shot(page, '07-detail-entry', true); await done(page); const row = await f.db.document.findFirstOrThrow({ where: { storeId: f.org.storeId, type: 'SALE', status: 'POSTED' } }); assert.equal(row.total.toFixed(2), '180.00'); });
-test('staff hands over sales once; authorized other reviewer sees fee and posts, shareholder stays read-only', { timeout: 60000 }, async (t) => { const f = await ui(t), staff = await f.member('STAFF'), page = await f.pageFor(staff); await begin(f, page); await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('1000'); await expect(page.getByText('¥940.00', { exact: true })).toBeVisible(); await shot(page, '08-staff-entry'); await page.getByRole('button', { name: '交给负责人', exact: true }).click(); await expect(page.getByText('已交给负责人', { exact: true })).toBeVisible(); await expect(page.getByRole('button', { name: '没问题，记账', exact: true })).toHaveCount(0); const row = await f.db.document.findFirstOrThrow({ where: { storeId: f.org.storeId, status: 'SUBMITTED' } }); assert.equal(await f.db.salesPosting.count({ where: { documentId: row.id } }), 0); await f.go(f.page, 'sales-edit', row.id); await expect(f.page.getByText('¥940.00', { exact: true })).toBeVisible(); await shot(f.page, '09-reviewer', true); await f.page.getByRole('button', { name: '没问题，记账', exact: true }).click(); await expect(f.page.getByText('已记好了', { exact: true })).toBeVisible(); const shareholder = await f.member('SHAREHOLDER'), reader = await f.pageFor(shareholder); await f.go(reader, 'sales'); await expect(reader.getByRole('button', { name: '记营业额', exact: true })).toHaveCount(0); await expect(reader.getByText('净营业额 ¥1000.00', { exact: true })).toBeVisible(); });
+test('staff hands over sales once; authorized other reviewer sees fee and posts, shareholder stays read-only', { timeout: 60000 }, async (t) => { const f = await ui(t), staff = await f.member('STAFF'), page = await f.pageFor(staff); await begin(f, page); await page.getByLabel('今天卖了多少钱？（元）', { exact: true }).fill('1000'); await expect(page.getByText('¥940.00', { exact: true })).toBeVisible(); await shot(page, '08-staff-entry'); await page.getByRole('button', { name: '交给负责人', exact: true }).click(); await expect(page.getByText('已交给负责人', { exact: true })).toBeVisible(); await expect(page.getByRole('button', { name: '没问题，记账', exact: true })).toHaveCount(0); const row = await f.db.document.findFirstOrThrow({ where: { storeId: f.org.storeId, status: 'SUBMITTED' } }); assert.equal(await f.db.salesPosting.count({ where: { documentId: row.id } }), 0); await f.go(f.page, 'sales-edit', row.id); await expect(f.page.getByText('¥940.00', { exact: true })).toBeVisible(); await shot(f.page, '09-reviewer', true); await f.page.getByRole('button', { name: '没问题，记账', exact: true }).click(); await expect(f.page.getByText('已记好了', { exact: true })).toBeVisible(); const shareholder = await f.member('SHAREHOLDER'), reader = await f.pageFor(shareholder); await f.go(reader, 'sales'); await expect(reader.getByRole('button', { name: '记营业额', exact: true })).toHaveCount(0); await expect(reader.getByText('¥1000.00', { exact: true })).toBeVisible(); });
 test('uncertain response retains input and retries same command once; 320/390/1280 layouts keep final action visible', { timeout: 60000 }, async (t) => {
     const f = await ui(t), page = f.page;
     await begin(f);

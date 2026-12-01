@@ -27,8 +27,8 @@ export default function PasswordLogin() {
   }
   return <View className='auth-page login-page'>
     <Text className='auth-page__title'>登录账本</Text>
-    <View className='auth-page__hero'><Image className='auth-page__symbol' src={receipt} mode='aspectFit' /><Text className='auth-page__hero-title'>每一笔，都记清楚</Text><Text className='auth-page__copy'>买货、卖货、花销，放心记在一起</Text></View>
-    <Text className='auth-page__hint'>填写负责人给你的账号和密码，就能进入自己的门店。</Text>
+    <View className='auth-page__hero'><Image className='auth-page__symbol' src={receipt} mode='aspectFit' /><Text className='auth-page__hero-title'>每一笔，都记清楚</Text></View>
+    <Text className='auth-page__hint'>使用负责人分配的账号</Text>
     <TextField autoComplete='username' label='账号' value={username} placeholder='填写登录账号' max={32} disabled={busy} onChange={setUsername} />
     <PasswordField autoComplete='current-password' label='密码' value={password} placeholder='填写登录密码' disabled={busy} onChange={setPassword} onConfirm={() => void submit()} />
     {error && <Text className='auth-page__error' aria-live='polite'>{error}</Text>}

@@ -17,9 +17,9 @@ export default function CatalogListPage() {
   const state = page.state, operation = useOperation(page.report, page.revision, page.clearError);
   async function more() { if (!state || !state.data.records.nextCursor || !isCatalogKind(kind)) return; const result = await operation.run(() => catalogApi.list(state.data.scope.orgId, state.data.scope.store.id, kind, { cursor: state.data.records.nextCursor!, ...(search ? { search } : {}) })); if (result) page.updateData({ ...state.data, records: { items: [...state.data.records.items, ...result.items], nextCursor: result.nextCursor } }); }
   return <Page title={isCatalogKind(kind) ? catalogLabels[kind] : '基础资料'} loading={page.loading} error={page.error} reload={page.reload}>{state && <>
-    <Text className='ui-field__hint'>{state.data.scope.store.name} · 资料在本组织共用，历史单据保存原来的名称与版本。</Text>
+    <Text className='ui-field__hint'>{state.data.scope.store.name}</Text>
     <TextField label='查找名称' value={search} onChange={setSearch} placeholder='输入名称查找' /><Button className='auth-page__link' onClick={() => void page.reload()}>查找</Button>
-    {state.data.records.items.map(record => <Card key={record.id} title={record.name} description={record.status === 'ACTIVE' ? '已启用' : '已停用，历史保留'} onClick={state.data.scope.store.actions.includes('configure') ? () => catalogNavigate('catalog-edit', state.data.scope.orgId, kind, record.id) : undefined} />)}
+    {state.data.records.items.map(record => <Card key={record.id} title={record.name} description={record.status === 'ACTIVE' ? '启用中' : '已停用'} onClick={state.data.scope.store.actions.includes('configure') ? () => catalogNavigate('catalog-edit', state.data.scope.orgId, kind, record.id) : undefined} />)}
     {!state.data.records.items.length && <Text>还没有这类资料，可以新增一项。</Text>}
     {state.data.records.nextCursor && <Button className='auth-page__link' disabled={operation.busy} onClick={() => void more()}>查看更多</Button>}
     {state.data.scope.store.actions.includes('configure') && <Button className='auth-page__action' onClick={() => catalogNavigate('catalog-edit', state.data.scope.orgId, kind)}>新增{isCatalogKind(kind) ? catalogLabels[kind] : '资料'}</Button>}

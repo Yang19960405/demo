@@ -24,6 +24,6 @@ export default function PasswordChangePage() {
     <PasswordField autoComplete='current-password' label='原密码' value={currentPassword} placeholder='填写现在的密码' onChange={setCurrent} disabled={busy} />
     <PasswordField label='新密码' value={newPassword} placeholder='至少8位，最多128位' onChange={setNew} disabled={busy} />
     <PasswordField label='再填一次新密码' value={confirmation} placeholder='再填一次，避免记错' onChange={setConfirmation} disabled={busy} onConfirm={() => void save()} />
-    {error && <Text className='auth-page__error' aria-live='polite'>{error}</Text>}<Button className='auth-page__action' disabled={busy} loading={busy} onClick={() => void save()}>保存新密码并重新登录</Button>
+    {error && <Text className='auth-page__error' aria-live='polite'>{error}</Text>}<Button className='auth-page__action' disabled={busy} loading={busy} onClick={() => void save()}>保存并重新登录</Button>
   </View>;
 }

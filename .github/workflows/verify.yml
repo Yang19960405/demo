@@ -12,6 +12,11 @@ on:
         description: Publish the tested Web/API package
         type: boolean
         default: false
+      target:
+        description: Release component (auto detects changes)
+        type: choice
+        options: [auto, frontend, backend, all]
+        default: auto
       checkSigning:
         description: Verify the release key only, without deployment
         type: boolean
@@ -32,6 +37,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      deployments: read
     runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.mode.outputs.sha }}
@@ -39,6 +45,9 @@ jobs:
       release: ${{ steps.mode.outputs.release }}
       reuse: ${{ steps.mode.outputs.reuse }}
       signing: ${{ steps.mode.outputs.signing }}
+      target: ${{ steps.mode.outputs.target }}
+      check_target: ${{ steps.mode.outputs.check_target }}
+      package: ${{ steps.mode.outputs.package }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -56,6 +65,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ needs.prepare.outputs.sha }}
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24.19.0'
@@ -70,23 +80,26 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           node --input-type=module -e "import {chromium} from '@playwright/test';import {appendFileSync} from 'node:fs';appendFileSync(process.env.GITHUB_ENV,'PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH='+chromium.executablePath()+'\n')"
-      - name: Full isolated verification
+      - name: Verify affected component and real browser flows
+        env:
+          DELIVERY_CHECK_TARGET: ${{ needs.prepare.outputs.check_target }}
         run: pnpm delivery:ci
       - name: Prepare portable candidate
-        if: github.event_name != 'pull_request'
+        if: needs.prepare.outputs.package == 'true'
         env:
           DELIVERY_SHA: ${{ needs.prepare.outputs.sha }}
-        run: python3 scripts/delivery/pack.py --output .cache/delivery/candidate --sha "$DELIVERY_SHA" --engine "$PRISMA_SCHEMA_ENGINE_BINARY"
+          DELIVERY_TARGET: ${{ needs.prepare.outputs.target }}
+        run: python3 scripts/delivery/pack.py --output .cache/delivery/candidate --sha "$DELIVERY_SHA" --engine "$PRISMA_SCHEMA_ENGINE_BINARY" --target "$DELIVERY_TARGET"
       - name: Verify unpacked candidate
-        if: github.event_name != 'pull_request'
+        if: needs.prepare.outputs.package == 'true'
         run: node scripts/delivery/smoke.mjs .cache/delivery/candidate
       - name: Real PM2 / MySQL / encrypted recovery rehearsal
-        if: github.event_name != 'pull_request'
+        if: needs.prepare.outputs.package == 'true' && needs.prepare.outputs.target == 'all'
         run: LEDGER_CANDIDATE_DIR=.cache/delivery/candidate python3 -m unittest discover -s tests/delivery -p test_native.py -v
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: success() && github.event_name != 'pull_request'
+        if: success() && needs.prepare.outputs.package == 'true'
         with:
-          name: candidate-${{ needs.prepare.outputs.sha }}
+          name: candidate-${{ needs.prepare.outputs.target }}-${{ needs.prepare.outputs.sha }}
           path: .cache/delivery/candidate/
           if-no-files-found: error
           retention-days: 30
@@ -96,6 +109,7 @@ jobs:
         with:
           name: failed-test-screenshots-${{ github.run_id }}
           path: |
+            .cache/delivery/ui/**/*.png
             test-results/**/*.png
             docs/architecture/validation/web-password/*.png
           retention-days: 14
@@ -148,9 +162,11 @@ jobs:
     steps:
       # Publisher code comes from the trusted workflow commit, never from a PR artifact.
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: candidate-${{ needs.prepare.outputs.sha }}
+          name: candidate-${{ needs.prepare.outputs.target }}-${{ needs.prepare.outputs.sha }}
           path: candidate
           run-id: ${{ needs.prepare.outputs.reuse || github.run_id }}
           github-token: ${{ github.token }}
@@ -160,6 +176,7 @@ jobs:
           LEDGER_RELEASE_KEY: ${{ secrets.LEDGER_RELEASE_KEY }}
           DELIVERY_SHA: ${{ needs.prepare.outputs.sha }}
           REQUEST_ID: ${{ inputs.requestId }}
+          DELIVERY_TARGET: ${{ needs.prepare.outputs.target }}
         run: |
           umask 077
           key="$RUNNER_TEMP/ledger-release-key.pem"

@@ -31,7 +31,7 @@ export default function PasswordAccountPage() {
     <View className='auth-page__hero'><Text className='auth-page__heading'>{id ? '密码已设置，旧登录已失效' : '账号已添加，可以登录了'}</Text><Text>登录账号：{form.username}</Text><Text className='auth-page__hint'>请把账号和刚设置的密码私下交给本人。</Text></View>
     <Button className='auth-page__action' onClick={() => void Taro.redirectTo({ url: `/pages/members/index?orgId=${state.org!.orgId}` })}>返回成员列表</Button>
   </> : !state.data.canReset ? <Text>不能在这里重置负责人或自己的密码；本人请到“我的”修改。</Text> : <>
-    <Text className='auth-page__hint'>{id ? `为${state.data.memberName}设置密码，保存后对方需要重新登录，原门店权限保留。` : '给成员一个账号，选好身份和门店，对方就能直接登录。'}</Text>
+    <Text className='auth-page__hint'>{id ? `为${state.data.memberName}设置密码；对方需重新登录，门店权限保留。` : '设置账号、身份和可用门店。'}</Text>
     {!id && <Field label='成员称呼' value={form.memberName} placeholder='例如：陈店长、李股东' max={80} disabled={operation.busy} onChange={memberName => change({ memberName })} />}
     <Field label='登录账号' value={form.username} placeholder='中文、字母、数字均可' max={32} disabled={operation.busy || Boolean(state.data.username)} onChange={username => change({ username })} />
     <PasswordField label={id ? '新密码' : '登录密码'} value={form.password} placeholder='至少8位，最多128位' disabled={operation.busy} onChange={password => change({ password })} />

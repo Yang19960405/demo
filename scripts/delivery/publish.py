@@ -3,17 +3,18 @@
 import argparse,json,os,re,sys,time
 from pathlib import Path
 from common import DeliveryError,REPOSITORY,fail,manifest,run,sha,sign,write_json
+from release_scope import baseline,fingerprints,select
 
 def api(path,body=None):
  args=['gh','api',path]
  if body is not None:args+=['--input','-']
  return json.loads(run(args,input=json.dumps(body).encode() if body is not None else None))
-def previous_sha():
+def previous_deployment():
  for d in api('/repos/'+REPOSITORY+'/deployments?environment=production&per_page=30'):
   statuses=api('/repos/'+REPOSITORY+'/deployments/'+str(d['id'])+'/statuses')
   if statuses and statuses[0]['state']=='success':
    expected='ledger:'+str(d.get('payload',{}).get('releaseId'))+';sha:'+d['sha']+';step:healthy'
-   if statuses[0].get('description')==expected:return d['sha']
+   if statuses[0].get('description')==expected:return d
  return None
 
 def publish(directory,key,expected,request):
@@ -31,12 +32,21 @@ def publish(directory,key,expected,request):
  if prior:
   states=api('/repos/'+REPOSITORY+'/deployments/'+str(prior[0]['id'])+'/statuses')
   if not states or states[0]['state'] not in ['success','failure','error','inactive']:fail('上一部署结果尚未确认，不自动覆盖发布')
- sequence=int(os.environ['GITHUB_RUN_NUMBER']);m.update(sequence=sequence,id='ledger-'+str(sequence)+'-'+expected[:12],previousSha=previous_sha())
- deployment=api('/repos/'+REPOSITORY+'/deployments',{'ref':expected,'environment':'production','auto_merge':False,'required_contexts':[],'production_environment':True,'payload':{'requestId':request,'sha':expected,'releaseId':m['id'],'runUrl':'https://github.com/'+REPOSITORY+'/actions/runs/'+os.environ['GITHUB_RUN_ID']}})
+ previous=previous_deployment();base=baseline(previous) if 'target' in m else None
+ if 'target' in m:
+  chosen=select(expected,base,m['target'])
+  if chosen['target']=='none':fail('运行代码已是当前版本，不重复发布')
+  if chosen['inputHashes']!=m.get('inputHashes'):fail('候选运行输入摘要不匹配')
+  if os.environ.get('DELIVERY_TARGET',m['target'])!=m['target']:fail('候选组件与受信工作流不一致')
+  versions=dict(base['versions']) if base else {'frontend':None,'backend':None}
+  for component in (['frontend','backend'] if m['target']=='all' else [m['target']]):versions[component]=expected
+  m.update(versions=versions,baseVersions=base['versions'] if base else {'frontend':None,'backend':None})
+ sequence=int(os.environ['GITHUB_RUN_NUMBER']);m.update(sequence=sequence,id='ledger-'+str(sequence)+'-'+expected[:12],previousSha=previous['sha'] if previous else None)
+ deployment=api('/repos/'+REPOSITORY+'/deployments',{'ref':expected,'environment':'production','auto_merge':False,'required_contexts':[],'production_environment':True,'payload':{'requestId':request,'sha':expected,'releaseId':m['id'],'runUrl':'https://github.com/'+REPOSITORY+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],**({'target':m['target'],'versions':m['versions'],'inputHashes':m['inputHashes'],'splitRelease':1} if 'target' in m else {})}})
  m['deploymentId']=deployment['id'];write_json(directory/'release.json',m);manifest(directory/'release.json');sign(directory/'release.json',key,directory/'release.sig')
  # API also checks duplicate immutable version tags. A rerun never overwrites assets.
  try:
-  run(['gh','release','create',m['id'],'--repo',REPOSITORY,'--draft','--target',expected,'--title',m['id'],'--notes','通过自动检查的Web/API成品。服务器应用结果见Deployment状态。'])
+  run(['gh','release','create',m['id'],'--repo',REPOSITORY,'--draft','--target',expected,'--title',m['id'],'--notes','通过自动检查的'+{'frontend':'前端网页','backend':'后端API','all':'前后端联合'}[m.get('target','all')]+'成品。服务器应用结果见Deployment状态。'])
   run(['gh','release','upload',m['id'],str(archive),str(directory/'release.json'),str(directory/'release.sig'),'--repo',REPOSITORY])
   # Queue before visibility: never overwrite a fast server's in_progress/success.
   api('/repos/'+REPOSITORY+'/deployments/'+str(deployment['id'])+'/statuses',{'state':'queued','environment':'production','description':'ledger:'+m['id']+';awaiting-server','auto_inactive':False})

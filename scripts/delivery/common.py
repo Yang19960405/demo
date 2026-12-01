@@ -39,6 +39,20 @@ def manifest(path):
  if m['id']!='ledger-'+str(m['sequence'])+'-'+m['sha'][:12]:fail('发布序号/SHA与标签不一致')
  if m.get('previousSha') is not None and not re.fullmatch(r'[a-f0-9]{40}',m['previousSha']):fail('前置版本无效')
  if m.get('rollbackPolicy')!='identical-migrations-only':fail('不支持未经验证的数据库回退策略')
+ target=m.get('target','all')
+ if target not in ['all','frontend','backend']:fail('发布组件无效')
+ if 'target' in m:
+  for key in ['versions','baseVersions']:
+   values=m.get(key)
+   if not isinstance(values,dict) or set(values)!={'frontend','backend'}:fail('组件版本清单无效')
+   if any(not re.fullmatch('[a-f0-9]{40}',v or '') and not (key=='baseVersions' and target=='all' and v is None) for v in values.values()):fail('组件版本SHA无效')
+  hashes=m.get('inputHashes')
+  if not isinstance(hashes,dict) or set(hashes)!={'frontend','backend','delivery'} or any(not re.fullmatch('[a-f0-9]{64}',v or '') for v in hashes.values()):fail('组件输入摘要无效')
+  changed=['frontend','backend'] if target=='all' else [target]
+  if any(m['versions'][c]!=m['sha'] for c in changed):fail('组件版本与发布SHA不一致')
+  if target!='all':
+   other='backend' if target=='frontend' else 'frontend'
+   if not m.get('previousSha') or m['versions'][other]!=m['baseVersions'][other]:fail('独立发布不得改写其他组件版本')
  return m
 
 def verify(manifest_path,signature,key):
@@ -47,14 +61,14 @@ def verify(manifest_path,signature,key):
 def sign(manifest_path,key,signature):
  run(['openssl','pkeyutl','-sign','-inkey',private(key),'-rawin','-in',manifest_path,'-out',signature])
 def migrations(root):return {p.parent.name:sha(p) for p in sorted(Path(root).glob('*/migration.sql'))}
-def safe_extract(archive,directory,max_bytes=3*1024**3):
- dest=Path(directory)
+def safe_extract(archive,directory,max_bytes=3*1024**3,allowed_roots=None):
+ dest=Path(directory);allowed_roots=set(allowed_roots or {'api','web','migration','database','delivery'})
  if dest.exists():fail('成品解包目录必须不存在')
  with tarfile.open(archive,'r:gz') as tf:
   members=tf.getmembers();seen=set();total=0
   for m in members:
    name=PurePosixPath(m.name)
-   if name.is_absolute() or '..' in name.parts or not name.parts or name.parts[0] not in {'api','web','migration','database','delivery'}:fail('成品含不安全路径')
+   if name.is_absolute() or '..' in name.parts or not name.parts or name.parts[0] not in allowed_roots:fail('成品含不安全路径')
    normalized=str(name)
    if normalized in seen:fail('成品含重复路径')
    seen.add(normalized)

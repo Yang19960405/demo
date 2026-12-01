@@ -4,7 +4,7 @@ import type { AccessContext, InvitationProfile, MemberProfile, MembershipRole, S
 const org = '10000000-0000-4000-8000-000000000001', storeA = '20000000-0000-4000-8000-000000000001', storeB = '20000000-0000-4000-8000-000000000002';
 const userId = '30000000-0000-4000-8000-000000000001', memberId = '40000000-0000-4000-8000-000000000002';
 const ownerId = '40000000-0000-4000-8000-000000000001';
-const screenshotDir = 'docs/architecture/validation/iter02';
+const screenshotDir = (process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/iter02':'docs/architecture/validation/iter02');
 async function capture(page: Page, file: string) {
   const viewport = page.viewportSize()!;
   const height = await page.locator('.access-page').evaluate(element => Math.ceil(element.getBoundingClientRect().height) + 24);

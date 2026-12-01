@@ -1,14 +1,15 @@
+import { closeBrowser } from './support/ui-cleanup.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-async function capture(page:Page,name:string){await page.reload();await expect(page.locator('.access-page')).toBeVisible();await expect(page.getByText('正在读取，请稍候…',{exact:true})).toHaveCount(0);const viewport=page.viewportSize()!;const height=await page.locator('.access-page').last().evaluate(e=>Math.ceil(e.getBoundingClientRect().height)+24);await page.setViewportSize({width:viewport.width,height:Math.max(viewport.height,height)});await page.screenshot({path:'../../docs/architecture/validation/iter04/'+name+'.png',fullPage:true});await page.setViewportSize(viewport);}
+async function capture(page:Page,name:string){await page.reload();await expect(page.locator('.access-page')).toBeVisible();await expect(page.getByText('正在读取，请稍候…',{exact:true})).toHaveCount(0);const viewport=page.viewportSize()!;const height=await page.locator('.access-page').last().evaluate(e=>Math.ceil(e.getBoundingClientRect().height)+24);await page.setViewportSize({width:viewport.width,height:Math.max(viewport.height,height)});await page.screenshot({path:(process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/iter04/':'../../docs/architecture/validation/iter04/')+name+'.png',fullPage:true});await page.setViewportSize(viewport);}
 import { businessFixture } from './support/business-fixture.js';
 test('real UI and MySQL: configure a unit/material then preview and save a configurable fee rule', async t => {
   const f = await businessFixture(t);
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
-  const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true }); t.after(() => browser.close());
+  const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true }); t.after(() => closeBrowser(browser));
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await context.addInitScript(({ tokens, userId, orgId, storeId }) => {
     localStorage.setItem('store-ledger:auth:v1', JSON.stringify({ data: tokens }));
@@ -38,11 +39,11 @@ test('real UI and MySQL: configure a unit/material then preview and save a confi
   await page.getByRole('button', { name: '保存资料', exact: true }).click(); await expect(page).toHaveURL(/&id=/);
   const field = await f.db.fieldDefinition.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '联调包装状态' } }); assert.equal(field.required, true); assert.deepEqual(field.choices, ['完好', '需检查']);await expect(page).toHaveURL(new RegExp('&id='+field.id));await capture(page,'custom-field-mobile');
   await page.goto(`${origin}/#/pages/fee-rules/index?orgId=${f.org.orgId}`);
-  await page.getByRole('button', { name: '新增生效规则', exact: true }).click();
+  await page.getByRole('button', { name: '添加售卖渠道', exact: true }).click();
   await page.getByLabel('适用渠道').fill('联调超市'); await page.getByLabel('扣几个点（%）').fill('6'); await page.getByLabel('从哪天开始？').fill('2030-01-01');
-  await page.getByLabel('退款前销售额（元）').fill('1000'); await page.getByLabel('退款金额（元）').fill('100');
+  await page.getByRole('button',{name:'先试算一笔',exact:true}).click();await page.getByLabel('退款前销售额（元）').fill('1000'); await page.getByLabel('退款金额（元）').fill('100');
   await page.getByRole('button', { name: '查看试算结果', exact: true }).click(); await expect(page.getByText('应扣：54.00元', { exact: true })).toBeVisible();
   await expect(page.getByText('应结算：846.00元', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: '保存新规则', exact: true }).click(); await expect(page.getByRole('button', { name: '新增生效规则', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '保存新规则', exact: true }).click(); await expect(page.getByRole('button', { name: '添加售卖渠道', exact: true })).toBeVisible();
   const rule = await f.db.feeRule.findFirstOrThrow({ where: { orgId: f.org.orgId, storeId: f.org.storeId, channel: '联调超市' } }); assert.equal(rule.rate.toFixed(8), '0.06000000');await capture(page,'fee-rules-mobile');
 });

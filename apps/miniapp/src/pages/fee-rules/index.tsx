@@ -1,3 +1,4 @@
+import Details from '../../components/details';
 import { useEffect, useState } from 'react';
 import { Text, View } from '@tarojs/components';
 import { useRouter } from '@tarojs/taro';
@@ -60,19 +61,19 @@ export default function FeeRulesPage() {
       <DateField label='从哪天开始？' value={form.startsOn} onChange={startsOn => change({ startsOn })} disabled={operation.busy} />
       <Consent checked={form.finite} disabled={operation.busy} onChange={finite => change({ finite })}><Text>设置停止生效日期</Text></Consent>
       {form.finite && <DateField label='从哪天起不再适用？' value={form.endsBefore} onChange={endsBefore => change({ endsBefore })} disabled={operation.busy} />}
-      <View className='auth-page__card'><Text className='auth-page__heading'>先试算一笔</Text><Text className='ui-field__hint'>填写对应一天或一月的合计金额，按选择的周期四舍五入到分。</Text>
+      <Details title='先试算一笔'><Text className='ui-field__hint'>填写同一周期的销售与退款，金额自动四舍五入到分。</Text>
         <DecimalInput label='退款前销售额' unit='元' value={form.grossSales} onChange={grossSales => change({ grossSales })} placeholder='填本期销售额' disabled={operation.busy} />
         <DecimalInput label='退款金额' unit='元' value={form.refunds} onChange={refunds => change({ refunds })} disabled={operation.busy} />
         <Button className='auth-page__link' disabled={operation.busy} onClick={() => void preview()}>查看试算结果</Button>
         {trial && <><Text>计费基数：{trial.basis}元</Text><Text>应扣：{trial.charge}元</Text><Text>应结算：{trial.expectedSettlement}元</Text></>}
-      </View>
+      </Details>
       <Button className='auth-page__action' disabled={operation.busy} loading={operation.busy} onClick={() => void save()}>保存新规则</Button>
       <Button className='auth-page__link' disabled={operation.busy} onClick={() => { if (scope) workspace.clearDraft(scope, 'fee-rule'); setForm(null); setTrial(null); }}>取消编辑</Button>
     </> : <>
       {state.data.records.items.map(rule => <Card key={rule.id} title={rule.channel} description={`${baseLabels[rule.base]} × ${rule.percentage}%`}><Text>{rule.startsOn}起{rule.endsBefore ? '，至' + rule.endsBefore + '前' : '，长期有效'}</Text><Text>{periodLabels[rule.period]}</Text>{state.data.scope.store.actions.includes('configure') && <Button className='auth-page__link' onClick={() => open(rule)}>从新日期调整</Button>}</Card>)}
-      {!state.data.records.items.length && <Text>还没有扣费规则，请按合同设置。</Text>}
+      {!state.data.records.items.length && <Text>还没有售卖渠道，请先添加。</Text>}
       {state.data.records.nextCursor && <Button className='auth-page__link' disabled={operation.busy} onClick={() => void more()}>查看更多规则</Button>}
-      {state.data.scope.store.actions.includes('configure') && <Button className='auth-page__action' onClick={() => open()}>新增生效规则</Button>}
+      {state.data.scope.store.actions.includes('configure') && <Button className='auth-page__action' onClick={() => open()}>添加售卖渠道</Button>}
     </>}
     <SelectionPanel open={Boolean(picker)} title={picker === 'base' ? '选择计费金额' : '选择计提方式'} options={Object.entries(picker === 'base' ? baseLabels : periodLabels).map(([id, label]) => ({ id, label }))} value={form ? picker === 'base' ? form.base : form.period : null} onClose={() => setPicker(null)} onConfirm={value => { if (picker === 'base') change({ base: value as Form['base'] }); else change({ period: value as Form['period'] }); setPicker(null); }} />
   </>}</Page>;

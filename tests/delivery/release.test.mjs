@@ -8,3 +8,10 @@ test('only an exact trusted deployment receipt counts as production success',()=
  assert.equal(successfulReceipt({...deployment,sha:'b'.repeat(40)},status,sha,id),false);
  assert.equal(successfulReceipt(deployment,status,sha,'ledger-3-'+sha.slice(0,12)),false);
 });
+
+test('component commands are explicit and reject missing or unsupported targets',async()=>{
+ const {requestedTarget}=await import('../../scripts/delivery/release.mjs');
+ assert.equal(requestedTarget([]),'auto');
+ for(const target of ['frontend','backend','all','auto']){assert.equal(requestedTarget(['--target',target]),target);assert.equal(requestedTarget(['--target='+target]),target);}
+ for(const args of [['--target'],['--target','database'],['--target',''],['--targte','frontend'],['--target','frontend','--target','all']])assert.throws(()=>requestedTarget(args));
+});

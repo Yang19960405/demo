@@ -42,11 +42,10 @@ export default function StoreEditPage() {
     <Field label='所在超市或位置（选填）' value={form.location} placeholder='方便大家辨认这家店' max={200} onChange={location => change({ location })} disabled={operation.busy} />
     <Field label='负责人称呼（选填）' value={form.managerName} placeholder='例如：陈店长' max={80} onChange={managerName => change({ managerName })} disabled={operation.busy} />
     <Field label='每天从几点算新的一天？' value={form.businessDayStart} placeholder='00:00' max={5} onChange={businessDayStart => change({ businessDayStart })} disabled={operation.busy} />
-    <Text className='auth-page__hint'>时区：中国标准时间（Asia/Shanghai）。修改日期分界从明天起生效，历史日期保持原样。</Text>
+    <Text className='auth-page__hint'>北京时间；新分界从明天生效，历史不变。</Text>
     {state.data?.pendingRule && <View className='auth-page__card'><Text>当前分界：{state.data.currentRule.businessDayStart}</Text><Text>待生效分界：{state.data.pendingRule.businessDayStart}</Text></View>}
     {id && <StatusChoices value={form.status} onChange={status => change({ status })} disabled={operation.busy} />}
     {saved && <Text className='access-page__success' aria-live='polite'>{saved}</Text>}
     <Button className={`auth-page__action${operation.busy ? ' auth-page__action--disabled' : ''}`} disabled={operation.busy} loading={operation.busy} onClick={() => void save()}>{operation.busy ? '正在保存…' : '保存门店资料'}</Button>
-    <Text className='auth-page__hint'>未保存的内容按账号和门店分别保留24小时。</Text>
   </>}</Page>;
 }

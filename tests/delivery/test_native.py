@@ -1,4 +1,4 @@
-import base64,json,os,shutil,socket,subprocess,sys,tempfile,unittest,uuid
+import base64,io,tarfile,json,os,shutil,socket,subprocess,sys,tempfile,unittest,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts/delivery'))
 from common import ENGINE,run,sha,sign,safe_extract,write_json
@@ -37,7 +37,7 @@ class NativeDeliveryTests(unittest.TestCase):
     write_json(state/'state.json',{'sequence':0,'baseline':{'process':baseline,'web':str(legacy/'web')},'pending':[],'failed':[]})
     cfg={'repository':'Yang19960405/demo','stateDir':str(state),'releasesDir':str(root/'releases'),'webRoot':str(web),'envFile':str(api_env),'tokenFile':str(root/'unused.token'),'signingPublicKey':str(pub),'filesRoot':str(files),'backupDir':str(root/'backups'),'backupCertificate':str(keys/'certificate.pem'),'maintenanceFile':str(root/'maintenance'),'localOrigin':'http://127.0.0.1:'+str(port),'publicOrigin':'http://fixture.invalid','processName':'ledger-api','port':port,'pm2':str(pm2),'mysql':str(tools/'mysql'),'mysqldump':str(tools/'mysqldump')}
     package=root/'published';package.mkdir();shutil.copyfile(source/'ledger.tar.gz',package/'ledger.tar.gz')
-    m={**candidate,'id':'ledger-1-'+candidate['sha'][:12],'sequence':1,'deploymentId':42,'previousSha':None};write_json(package/'release.json',m);sign(package/'release.json',signing,package/'release.sig')
+    m={**candidate,**({'versions':{'frontend':candidate['sha'],'backend':candidate['sha']},'baseVersions':{'frontend':None,'backend':None}} if 'target' in candidate else {}),'id':'ledger-1-'+candidate['sha'][:12],'sequence':1,'deploymentId':42,'previousSha':None};write_json(package/'release.json',m);sign(package/'release.json',signing,package/'release.sig')
     posts=[]
     class GithubFixture:
      def latest(self):return {'tag_name':m['id'],'draft':False,'prerelease':False}
@@ -61,12 +61,38 @@ class NativeDeliveryTests(unittest.TestCase):
     refused=subprocess.run(['python3',ROOT/'scripts/delivery/native_backup.py','restore','--config',restore_config],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     self.assertNotEqual(refused.returncode,0);self.assertNotIn(secret.encode(),refused.stdout+refused.stderr)
     self.assertEqual(sql(f'USE `{restore_name}`; SELECT total FROM documents;'),'123.45');self.assertEqual((restored/obj).read_bytes(),blob)
-    # Real startup failure: candidate is configured for an occupied port; previous app remains recoverable.
+    # Real component releases use the same PM2/MySQL/Nginx host; UI must preserve the API PID.
+    def component(target,commit,sequence):
+     previous=client.data['current'];versions={**previous['versions'],target:commit};hashes={**previous['inputHashes'],target:('b' if target=='frontend' else 'c')*64}
+     with tarfile.open(package/'ledger.tar.gz','w:gz',compresslevel=1) as tf:
+      for name in (['web'] if target=='frontend' else ['api','migration','database','delivery']):
+       tf.add(legacy/name,arcname=name,recursive=False)
+       for path in sorted((legacy/name).rglob('*')):
+        rel=path.relative_to(legacy).as_posix()
+        if rel in ['web/version.json','api/dist/release-version.json']:
+         data=json.dumps({'sha':commit}).encode();info=tarfile.TarInfo(rel);info.size=len(data);info.mode=0o644;tf.addfile(info,io.BytesIO(data))
+        else:
+         def regular(info):
+          if info.islnk():info.type=tarfile.REGTYPE;info.linkname='';info.size=path.stat().st_size
+          return info
+         tf.add(path,arcname=rel,recursive=False,filter=regular)
+     m.clear();m.update({**candidate,'target':target,'sha':commit,'versions':versions,'baseVersions':previous['versions'],'inputHashes':hashes,'id':'ledger-'+str(sequence)+'-'+commit[:12],'sequence':sequence,'deploymentId':42+sequence,'previousSha':previous['sha'],'archiveBytes':(package/'ledger.tar.gz').stat().st_size,'archiveSha256':sha(package/'ledger.tar.gz')})
+     write_json(package/'release.json',m);sign(package/'release.json',signing,package/'release.sig')
+    pid=json.loads(client.pm2('jlist'))[0]['pid'];schema=client.schema();backend_path=Path(client.data['current']['process']['cwd'])
+    component('frontend','b'*40,2)
+    self.assertEqual(client.tick()['status'],'deployed');self.assertEqual(json.loads(client.pm2('jlist'))[0]['pid'],pid)
+    self.assertEqual(client.schema(),schema);self.assertEqual(len(list((root/'backups').glob('*.slbackup'))),1);self.assertFalse(Path(cfg['maintenanceFile']).exists())
+    self.assertEqual(Path(client.data['current']['process']['cwd']),backend_path);client.health(candidate['sha'],'b'*40);client.edge_health(candidate['sha'],'b'*40)
+    web_inode=web.lstat().st_ino;web_path=web.resolve();component('backend','c'*40,3)
+    self.assertEqual(client.tick()['status'],'deployed');self.assertEqual(web.lstat().st_ino,web_inode);self.assertEqual(web.resolve(),web_path)
+    self.assertNotEqual(json.loads(client.pm2('jlist'))[0]['pid'],pid);self.assertEqual(len(list((root/'backups').glob('*.slbackup'))),2)
+    self.assertEqual(sql(f'USE `{db_name}`; SELECT total FROM documents;'),'123.45');client.health('c'*40,'b'*40);client.edge_health('c'*40,'b'*40)
+    # Real backend startup failure preserves the unrelated frontend link and restores the former API.
     blocked=socket.socket();blocked.bind(('127.0.0.1',0));blocked.listen();cfg['port']=blocked.getsockname()[1];cfg['healthSeconds']=6
-    m.update(id='ledger-2-'+candidate['sha'][:12],sequence=2,previousSha=candidate['sha'])
+    m.update(id='ledger-4-'+m['sha'][:12],sequence=4,previousSha='c'*40,baseVersions=client.data['current']['versions'])
     write_json(package/'release.json',m);sign(package/'release.json',signing,package/'release.sig')
     try:
-     failed=client.tick();self.assertEqual(failed['status'],'failed_restored');self.assertFalse(Path(cfg['maintenanceFile']).exists());client.health(candidate['sha']);client.edge_health(candidate['sha'])
+     failed=client.tick();self.assertEqual(failed['status'],'failed_restored');self.assertFalse(Path(cfg['maintenanceFile']).exists());client.health('c'*40,'b'*40);client.edge_health('c'*40,'b'*40)
      self.assertEqual(client.tick()['status'],'blocked_failed_release');self.assertEqual(sql(f'USE `{db_name}`; SELECT total FROM documents;'),'123.45')
     finally:blocked.close()
    finally:

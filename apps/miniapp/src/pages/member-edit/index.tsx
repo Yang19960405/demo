@@ -35,7 +35,7 @@ export default function MemberEditPage() {
       const result = await confirmAction({ title: '停用这个成员？', content: '保存后，对方将不能查看或操作本组织的门店。历史记录保留。', confirmText: '确认停用', cancelText: '继续编辑' }); if (!result) return;
     }
     const result = await operation.run(() => accessApi.updateMember(state.org!.orgId, id, parsed.data));
-    if (!result) return; workspace.clearDraft(scope, kind); setSaved('成员权限已保存，立即生效'); page.updateData({ ...state.data, member: result });
+    if (!result) return; workspace.clearDraft(scope, kind); setSaved('权限已保存'); page.updateData({ ...state.data, member: result });
   }
   function reload() { if (scope) workspace.clearDraft(scope, kind); setForm(null); setSaved(''); void page.reload(); }
   return <Page title='设置成员权限' error={page.error} loading={page.loading} reload={reload}>{state && form && <>

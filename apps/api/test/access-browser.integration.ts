@@ -1,3 +1,4 @@
+import { closeBrowser } from './support/ui-cleanup.js';
 import 'reflect-metadata';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ test('real Taro UI → NestJS → isolated MySQL: create store, invite sharehold
   const owner = await login(); await request('/auth/join', { invitationCode: organization.invitationCode }, owner.tokens.accessToken);
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
   const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
-  t.after(() => browser.close());
+  t.after(() => closeBrowser(browser));
   async function pageFor(tokens: LoginResult['tokens']) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await context.addInitScript(tokens => localStorage.setItem('store-ledger:auth:v1', JSON.stringify({ data: tokens })), tokens);

@@ -19,7 +19,7 @@ test('anonymous account page returns to login without displaying account context
   await page.goto('/#/pages/account/index');
   await expect(page).toHaveURL(/pages\/login\/index/);
   await expect(page.locator('.login-page')).toBeVisible();
-  await expect(page.getByText('已加入以下经营组织', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.account-page')).toHaveCount(0);
 });
 
 for (const width of [320, 1280]) {

@@ -67,7 +67,10 @@
     "release": "node scripts/delivery/release.mjs",
     "delivery:ci": "node scripts/delivery/ci.mjs",
     "test:delivery": "python3 -m unittest discover -s tests/delivery -p test_*.py -v && node --test tests/delivery/*.test.mjs",
-    "delivery:setup": "node scripts/delivery/setup.mjs"
+    "delivery:setup": "node scripts/delivery/setup.mjs",
+    "release:frontend": "node scripts/delivery/release.mjs --target frontend",
+    "release:backend": "node scripts/delivery/release.mjs --target backend",
+    "release:all": "node scripts/delivery/release.mjs --target all"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

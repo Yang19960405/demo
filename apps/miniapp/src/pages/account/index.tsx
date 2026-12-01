@@ -1,3 +1,4 @@
+import Details from '../../components/details';
 import { useRef, useState } from 'react';
 import { Input, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
@@ -30,11 +31,11 @@ export default function AccountPage() {
   }
   return <View className='auth-page account-page'>
     <Text className='auth-page__title'>我的</Text>
-    {context ? <View className='auth-page__hero'><Text className='auth-page__heading'>{context.user.displayName ?? '微信成员'}</Text><Text>{context.needsInvitation ? '已登录，等待加入门店' : '已加入以下经营组织'}</Text></View> : <Text>正在读取账号信息…</Text>}
-    {context?.memberships.map(m => <View className='auth-page__card' key={m.id}><Text className='auth-page__heading'>{m.organization.name}</Text><Text>{roleNames[m.role]}</Text>{m.stores.map(store => <Text key={store.id}>{store.name}</Text>)}{!m.stores.length && <Text>暂未分配门店，请联系负责人。</Text>}</View>)}
+    {context ? <View className='auth-page__hero'><Text className='auth-page__heading'>{context.user.displayName ?? '微信成员'}</Text><Text>{context.needsInvitation ? '已登录，等待加入门店' : '我的门店'}</Text></View> : <Text>正在读取账号信息…</Text>}
+    {context?.memberships.map(m => <View className='auth-page__card' key={m.id}><Text className='auth-page__heading'>{m.organization.name}</Text><Text className='auth-page__hint'>{roleNames[m.role]}</Text>{m.stores.map(store => <Text key={store.id}>{store.name}</Text>)}{!m.stores.length && <Text>暂未分配门店，请联系负责人。</Text>}</View>)}
     {context && !context.needsInvitation && <Button className='auth-page__action' onClick={() => void Taro.navigateTo({ url: '/pages/stores/index' })}>选择门店</Button>}
-    {context?.memberships.filter(m => m.role === 'OWNER').map(m => <View className='auth-page__card' key={'manage-' + m.id}><Text className='auth-page__heading'>{m.organization.name} · 管理</Text><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/store-manage/index?orgId=${m.organization.id}` })}>管理门店</Button><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/members/index?orgId=${m.organization.id}` })}>成员与邀请</Button></View>)}
-    {context?.needsInvitation && <View className='auth-page__field'><Text>填写邀请码加入门店</Text><Input className='auth-page__input' value={invitation} maxlength={40} placeholder='填写负责人给你的邀请码' onInput={event => setInvitation(event.detail.value)} /><Button className={`auth-page__action${busy ? ' auth-page__action--disabled' : ''}`} disabled={busy} loading={busy} onClick={() => void action('join')}>加入门店</Button></View>}
+    {context?.memberships.some(m=>m.role==='OWNER')&&<Details title='门店与成员管理'>{context?.memberships.filter(m => m.role === 'OWNER').map(m => <View className='auth-page__card' key={'manage-' + m.id}><Text className='auth-page__heading'>{m.organization.name} · 管理</Text><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/store-manage/index?orgId=${m.organization.id}` })}>管理门店</Button><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/members/index?orgId=${m.organization.id}` })}>成员与邀请</Button></View>)}
+    </Details>}{context?.needsInvitation && <View className='auth-page__field'><Text>填写邀请码加入门店</Text><Input className='auth-page__input' value={invitation} maxlength={40} placeholder='填写负责人给你的邀请码' onInput={event => setInvitation(event.detail.value)} /><Button className={`auth-page__action${busy ? ' auth-page__action--disabled' : ''}`} disabled={busy} loading={busy} onClick={() => void action('join')}>加入门店</Button></View>}
     {error && <Text className='auth-page__error' aria-live='polite'>{error}</Text>}
     {username && <View className='auth-page__card'><Text>登录账号：{username}</Text><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: '/pages/password-change/index' })}>修改密码</Button></View>}
     <Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: '/pages/help/index' })}>使用帮助与隐私</Button>

@@ -31,3 +31,20 @@ class PublishTests(unittest.TestCase):
   with patch.object(publish,'api') as remote,patch.object(publish,'__file__',str(f.root/'publish.py')):
    with self.assertRaises(DeliveryError):publish.publish(f.source,other.key,f.m['sha'],'12345678-1234-1234-1234-123456789abc')
    remote.assert_not_called()
+
+ def test_frontend_publication_signs_both_versions_and_cannot_change_backend(self):
+  f=Fixture();self.addCleanup(f.close);events=[];new='b'*40;old='a'*40
+  hashes={'frontend':'1'*64,'backend':'2'*64,'delivery':'3'*64}
+  previous={'sha':old,'payload':{'releaseId':'ledger-1-'+old[:12],'versions':{'frontend':old,'backend':old},'inputHashes':{**hashes,'frontend':'0'*64},'splitRelease':1}}
+  f.m.update(sha=new,target='frontend',inputHashes=hashes);write_json(f.source/'candidate.json',f.m)
+  def api(path,body=None):
+   if body is None:return []
+   if path.endswith('/statuses'):return {'id':1}
+   events.append(body);return {'id':42}
+  def command(args,**kwargs):return run(args,**kwargs) if args[0]=='openssl' else b''
+  (f.root/'release-signing.pub').write_bytes(f.pub.read_bytes())
+  with patch.object(publish,'api',side_effect=api),patch.object(publish,'run',side_effect=command),patch.object(publish,'__file__',str(f.root/'publish.py')),patch.object(publish,'previous_deployment',return_value=previous),patch.object(publish,'select',return_value={'target':'frontend','inputHashes':hashes}),patch.dict(os.environ,{'GITHUB_RUN_NUMBER':'7','GITHUB_RUN_ID':'99','DELIVERY_TARGET':'frontend'}):
+   publish.publish(f.source,f.key,new,'12345678-1234-1234-1234-123456789abc')
+  signed=verify(f.source/'release.json',f.source/'release.sig',f.pub)
+  self.assertEqual(signed['versions'],{'frontend':new,'backend':old});self.assertEqual(signed['baseVersions'],{'frontend':old,'backend':old})
+  self.assertEqual(events[0]['payload']['splitRelease'],1);self.assertEqual(events[0]['payload']['versions'],signed['versions'])

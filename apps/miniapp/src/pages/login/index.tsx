@@ -43,9 +43,9 @@ function WechatLogin() {
     <View className='auth-page__hero'>
       <Image className='auth-page__symbol' src={receipt} mode='aspectFit' />
       <Text className='auth-page__hero-title'>每一笔，都记清楚</Text>
-      <Text className='auth-page__copy'>买货、卖货、花销，放心记在一起</Text>
+
     </View>
-    <View><Text className='auth-page__copy'>仅受邀成员可以查看门店账目。</Text><Text className='auth-page__hint'>已有账号直接微信登录；首次加入时填写邀请码。</Text></View>
+    <Text className='auth-page__hint'>首次加入填邀请码，已有账号直接登录。</Text>
     <TextField label='邀请码（首次加入时填写）' max={40} value={invitation} placeholder='填写负责人给你的邀请码' onChange={setInvitation} />
     <View>
       <Consent checked={accepted} onChange={setAccepted}><Text>我已阅读并同意以下协议</Text></Consent>
@@ -60,6 +60,5 @@ function WechatLogin() {
       {busy ? '正在登录…' : '微信登录并加入'}
     </Button>
     {!isWeb && unavailable && <Button className='auth-page__link' onClick={() => void load()}>重新连接登录服务</Button>}
-    <Text className='auth-page__hint'>微信身份用于识别你，不请求聊天记录权限。</Text>
   </View>;
 }

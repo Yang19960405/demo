@@ -34,7 +34,7 @@ export default function InvitationPage() {
     {issued.invitationCode && <Button className='auth-page__action' disabled={operation.busy} onClick={() => void copy()}>{copied ? '已复制邀请码' : '复制邀请码'}</Button>}
     <Button className='auth-page__link' onClick={() => { setIssued(null); setCopied(false); setForm({ role: 'STAFF', grants: [], requestId: operationId(), memberName: '' }); }}>再创建一个邀请</Button>
   </> : <>
-    <Text className='auth-page__hint'>先选身份和门店，再把邀请码交给对方。邀请不开放其他门店。</Text>
+    <Text className='auth-page__hint'>选好身份和门店，再把邀请码交给本人。</Text>
     <Field label='邀请谁？（称呼选填）' value={form.memberName} placeholder='例如：陈店长、李股东' max={80} onChange={memberName => change({ memberName })} disabled={operation.busy} />
     <RoleChoices value={form.role} onChange={role => change({ role })} disabled={operation.busy} />
     <GrantChoices stores={state.data} value={form.grants} onChange={grants => change({ grants })} disabled={operation.busy} />

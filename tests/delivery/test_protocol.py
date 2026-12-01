@@ -22,7 +22,7 @@ class Fixture:
    def schema(self):return dict(fixture.current_schema)
    def pm2(self,*args):fixture.events.append(('pm2',args));return b''
    def start(self,spec):fixture.events.append(('start',spec))
-   def health(self,commit=None):
+   def health(self,commit=None,web_commit=None):
     fixture.events.append(('health',commit))
     if commit and fixture.fail_health:raise DeliveryError('synthetic health failure')
   self.client=TestAgent(self.cfg,self)

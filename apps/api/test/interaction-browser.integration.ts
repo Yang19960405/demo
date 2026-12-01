@@ -1,3 +1,4 @@
+import { closeBrowser } from './support/ui-cleanup.js';
 import test from 'node:test';
 import type { TestContext } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,8 +8,8 @@ import type { Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import type { DocumentRecord, FieldRecord, LoginResult } from '@store-ledger/contracts';
 import { documentFixture } from './support/document-fixture.js';
-const directory='../../docs/design/usability-20261124/after';
-async function setup(t:TestContext){const f=await documentFixture(t),browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium',headless:true});t.after(()=>browser.close());await mkdir(directory,{recursive:true});
+const directory=process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/interaction':'../../docs/design/usability-20261124/after';
+async function setup(t:TestContext){const f=await documentFixture(t),browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium',headless:true});t.after(()=>closeBrowser(browser));await mkdir(directory,{recursive:true});
   async function pageFor(user:LoginResult=f.owner){const context=await browser.newContext({viewport:{width:390,height:844},locale:'zh-CN'});await context.addInitScript(({tokens,userId,orgId,storeId})=>{localStorage.setItem('store-ledger:auth:v1',JSON.stringify({data:tokens}));localStorage.setItem('store-ledger:selection:v1:'+userId,JSON.stringify({data:{orgId,storeId}}));},{tokens:user.tokens,userId:user.context.user.id,orgId:f.org.orgId,storeId:f.org.storeId});const page=await context.newPage();await page.route('**/api/v1/**',async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:f.base+u.pathname+u.search});await route.fulfill({response});});return page;}
   const page=await pageFor();const go=(page:Page,name:string,id?:string)=>page.goto('http://127.0.0.1:5173/#/pages/'+name+'/index?orgId='+f.org.orgId+(id?'&id='+id:''));
   return{...f,page,pageFor,go};}

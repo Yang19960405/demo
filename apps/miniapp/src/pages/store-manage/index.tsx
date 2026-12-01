@@ -13,8 +13,8 @@ export default function StoreManagePage() {
     if (result) page.updateData({ items: [...state.data.items, ...result.items], nextCursor: result.nextCursor });
   }
   return <Page title='门店管理' loading={page.loading} error={page.error} reload={page.reload}>{state && <>
-    <Text className='auth-page__hint'>{state.org?.organizationName} · 停用门店会保留历史账目和授权。</Text>
-    {state.data.items.map(store => <Button key={store.id} className='access-page__card' onClick={() => navigate('store-edit', state.org!.orgId, store.id)}><Text className='auth-page__heading'>{store.name}</Text><Text>{store.status === 'ACTIVE' ? '营业中' : '已停用'} · {store.memberCount}位有效成员</Text><Text className='auth-page__hint'>编辑门店资料</Text></Button>)}
+    <Text className='auth-page__hint'>{state.org?.organizationName}</Text>
+    {state.data.items.map(store => <Button key={store.id} className='access-page__card' onClick={() => navigate('store-edit', state.org!.orgId, store.id)}><Text className='auth-page__heading'>{store.name}</Text><Text>{store.status === 'ACTIVE' ? '营业中' : '已停用'} · {store.memberCount}位有效成员</Text></Button>)}
     {!state.data.items.length && <Text>还没有门店，请新增第一家店。</Text>}
     {state.data.nextCursor && <Button className='auth-page__link' disabled={operation.busy} onClick={() => void more()}>查看更多门店</Button>}
     <Button className='auth-page__action' onClick={() => navigate('store-edit', state.org!.orgId)}>新增门店</Button>

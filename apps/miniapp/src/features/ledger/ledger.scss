@@ -44,3 +44,15 @@
 
 .reports-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-small);}.reports-tabs{display:flex;flex-wrap:wrap;gap:var(--space-small);margin-block:var(--space-regular);}.reports-tabs .access-page__card{flex:1 1 28%;min-width:0;margin:0;}.reports-shortcuts .access-page__card{min-width:0;margin:0;}
 .reports-shortcuts .access-page__card,.reports-tabs .access-page__card{padding:var(--space-small);min-height:var(--touch-target);}
+
+.ledger-home-tasks .ledger-task { grid-column: auto; min-height: calc(var(--button-height) * 1.5); padding: var(--space-regular); }
+.ledger-home-tasks .ledger-task__title { font-size: var(--font-body); }
+.ledger-nav-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-border); }
+.ledger-nav-list .access-page__card { border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; padding: var(--space-regular) 0; }
+.ledger-context { font-size: var(--font-secondary); }
+.ledger-context .auth-page__heading { font-size: var(--font-body); }
+.ledger-editor .ledger-complete, .finance-editor .ledger-complete { gap: var(--space-small); }
+.ledger-meta { font-size: var(--font-secondary); color: var(--color-secondary); }
+.ledger-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-regular); }
+.ledger-metrics > view { display: flex; flex-direction: column; gap: var(--space-small); }
+.ledger-timeline { display: flex; flex-direction: column; gap: var(--space-small); padding: var(--space-regular) 0; border-bottom: 1px solid var(--color-border); }

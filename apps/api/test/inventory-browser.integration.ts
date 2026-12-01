@@ -1,3 +1,4 @@
+import { closeBrowser } from './support/ui-cleanup.js';
 import test from 'node:test';
 import type { TestContext } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,10 +8,10 @@ import { mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import type { DocumentRecord, DocumentSave, LoginResult } from '@store-ledger/contracts';
 import { documentFixture } from './support/document-fixture.js';
-const evidence = '../../docs/architecture/validation/iter06';
+const evidence = (process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/iter06':'../../docs/architecture/validation/iter06');
 const origin = process.env.H5_PREVIEW_URL ?? 'http://127.0.0.1:5173';
 async function ui(t:TestContext){
-  const f=await documentFixture(t),browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium',headless:true});t.after(()=>browser.close());await mkdir(evidence,{recursive:true});
+  const f=await documentFixture(t),browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH??'/usr/bin/chromium',headless:true});t.after(()=>closeBrowser(browser));await mkdir(evidence,{recursive:true});
   async function pageFor(user:LoginResult=f.owner){const context=await browser.newContext({viewport:{width:390,height:844}});await context.addInitScript(({tokens,userId,orgId,storeId})=>{localStorage.setItem('store-ledger:auth:v1',JSON.stringify({data:tokens}));localStorage.setItem('store-ledger:selection:v1:'+userId,JSON.stringify({data:{orgId,storeId}}));},{tokens:user.tokens,userId:user.context.user.id,orgId:f.org.orgId,storeId:f.org.storeId});const page=await context.newPage();await page.route('**/api/v1/**',async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:f.base+u.pathname+u.search});await route.fulfill({response});});return page;}
   const page=await pageFor();
   async function go(route:string){await page.goto(origin+'/#/pages/'+route+'/index?orgId='+f.org.orgId);if(route==='documents'){await expect(page.getByRole('button',{name:/^(新增一笔记录|收起新增入口)$/})).toBeVisible();const add=page.getByRole('button',{name:'新增一笔记录',exact:true});if(await add.isVisible())await add.click();}}

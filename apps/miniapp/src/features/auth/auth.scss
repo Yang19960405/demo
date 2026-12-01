@@ -21,7 +21,7 @@
     &--pressed { background: var(--color-actionPressed); }
   }
   &__link { min-height: var(--touch-target); padding: var(--space-small) 0; display: flex; align-items: center;
-    font-size: var(--font-body); color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em;
+    font-size: var(--font-body); color: var(--color-text); text-decoration: none;
     background: transparent; text-align: left; justify-content: flex-start; width: 100%; margin: 0; }
   &__error { color: var(--color-error); font-size: var(--font-secondary); }
   &__card { display: flex; flex-direction: column; gap: var(--space-medium); border: 1px solid var(--color-border);
@@ -31,3 +31,9 @@
 }
 .auth-consent { display: flex; gap: var(--space-small); align-items: center; min-height: var(--touch-target); }
 .auth-consent__control { flex-shrink: 0; accent-color: var(--color-action); width: var(--font-title); height: var(--font-title); margin: 0; }
+
+// Information hierarchy shared by H5 and WeChat; sizes come from theme tokens.
+.auth-page { color: var(--color-text); }
+.auth-page__heading { line-height: var(--line-height); }
+.auth-page__hint, .ui-field__hint { line-height: var(--line-height); overflow-wrap: anywhere; }
+.auth-page__link { border-bottom: 1px solid var(--color-border); font-size: var(--font-secondary); }
