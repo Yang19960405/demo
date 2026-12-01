@@ -1,3 +1,4 @@
+import { seedExpenseCategories } from '../catalog/expense-defaults.js';
 import { randomUUID } from 'node:crypto';
 import { passwordSchema, usernameSchema } from '@store-ledger/contracts';
 import type { PrismaClient } from '../../generated/prisma/client.js';
@@ -16,6 +17,7 @@ export async function provisionPasswordOwner(db: PrismaClient, input: { username
       if (orgId || userId || !input.organizationName?.trim() || !input.storeName?.trim() || input.organizationName.length > 100 || input.storeName.length > 100) throw new Error('请完整提供组织与首店名称，或既有组织与负责人ID');
       orgId = randomUUID(); userId = randomUUID(); const storeId = randomUUID(), memberId = randomUUID();
       await tx.organization.create({ data: { id: orgId, name: input.organizationName.trim() } });
+      await seedExpenseCategories(tx, orgId);
       await tx.store.create({ data: { id: storeId, orgId, name: input.storeName.trim() } });
       await tx.storeCalendarRule.create({ data: { id: randomUUID(), orgId, storeId, businessDayStartMinutes: 0, version: 1, effectiveAt: new Date(0) } });
       await tx.user.create({ data: { id: userId, displayName: '负责人' } });

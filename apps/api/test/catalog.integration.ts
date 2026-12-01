@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { businessFixture } from './support/business-fixture.js';
+import { defaultExpenseCategories, seedExpenseCategories } from '../src/modules/catalog/expense-defaults.js';
 import { CatalogService } from '../src/modules/catalog/service.js';
 import type { CategoryRecord, FeeRecord, FeePreviewResult, FieldRecord, ItemRecord, PageResult, SupplierRecord, UnitRecord } from '@store-ledger/contracts';
 test('catalog mutations require current configured store permission; supplier contacts are filtered for shareholders', async t => {
@@ -80,4 +81,21 @@ test('concurrent overlapping fee rules serialize; channels remain independent an
   const replacement = await f.req<FeeRecord>(`/fee-rules/${current.id}/replace`, { ...input, startsOn: '2030-02-01', percentage: '5', version: 1, requestId: randomUUID() }); assert.equal(replacement.status, 200, JSON.stringify(replacement.payload));
   const before = await f.db.feeRule.findUniqueOrThrow({ where: { id: current.id } }); assert.equal(before.rate.toFixed(8), '0.06000000'); assert.equal(before.endsBefore!.toISOString().slice(0, 10), '2030-02-01');
   assert.equal(replacement.data!.rate, '0.05000000'); assert.equal(await f.db.catalogRevision.count({ where: { entityId: current.id } }), 2);
+});
+
+
+test('new organizations receive editable expense defaults once; renamed and disabled presets stay unchanged',async t=>{
+ const f=await businessFixture(t),names=['房租','水费','电费','燃气费','员工宿舍','包装耗材','维修维护','运输费','其他费用'];
+ const rows=await f.db.expenseCategory.findMany({where:{orgId:f.org.orgId}});assert.equal(rows.length,9);assert.deepEqual(rows.map(r=>r.name).sort(),names.sort());
+ const rent=rows.find(r=>r.name==='房租')!,water=rows.find(r=>r.name==='水费')!;
+ assert.equal((await f.req('/categories/'+rent.id,{name:'门店租赁',parentId:null,status:'ACTIVE',version:1},'PATCH')).status,200);
+ assert.equal((await f.req('/categories/'+water.id,{name:'水费',parentId:null,status:'DISABLED',version:1},'PATCH')).status,200);
+ const before=await f.db.expenseCategory.findMany({where:{orgId:f.org.orgId},orderBy:{id:'asc'}});
+ const counts=await Promise.all([f.db.$transaction(tx=>seedExpenseCategories(tx,f.org.orgId)),f.db.$transaction(tx=>seedExpenseCategories(tx,f.org.orgId))]);assert.deepEqual(counts,[0,0]);
+ assert.deepEqual(await f.db.expenseCategory.findMany({where:{orgId:f.org.orgId},orderBy:{id:'asc'}}),before);
+ const staff=await f.member('STAFF'),read=await f.request<PageResult<CategoryRecord>>(f.catalog+'/categories?status=ACTIVE',undefined,staff.tokens.accessToken);assert.equal(read.status,200);assert.equal(read.data!.items.length,8);
+ assert.equal((await f.request(f.catalog+'/categories',{name:'越权分类',parentId:null,requestId:randomUUID()},staff.tokens.accessToken)).status,403);
+ const org=await f.db.organization.create({data:{id:randomUUID(),name:'并发初始化隔离组织'}});
+ const seeded=await Promise.all([f.db.$transaction(tx=>seedExpenseCategories(tx,org.id)),f.db.$transaction(tx=>seedExpenseCategories(tx,org.id))]);assert.equal(seeded.reduce((a,b)=>a+b),9);
+ const own=await f.db.expenseCategory.findMany({where:{orgId:org.id}});assert.equal(own.length,defaultExpenseCategories.length);assert.ok(own.every(r=>!rows.some(other=>other.id===r.id)));
 });

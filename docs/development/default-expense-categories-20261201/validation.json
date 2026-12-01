@@ -1,0 +1,27 @@
+{
+  "productionDeployed": false,
+  "change": "backend and data initialization",
+  "migrationFileCount": 13,
+  "schemaTablesChanged": false,
+  "catalogAuthAccessTests": {
+    "tests": 32,
+    "pass": 32,
+    "fail": 0
+  },
+  "passwordAuthAccessTests": {
+    "tests": 34,
+    "pass": 34,
+    "fail": 0
+  },
+  "expenseBrowserTests": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0
+  },
+  "countsAreSeparateExecutionsNotUniqueTotal": true,
+  "upgrade": "passed: populated 11 to current 13; preserve rows and fill defaults idempotently",
+  "apiBuild": "passed",
+  "apiAndTestTypes": "passed",
+  "syntheticScreenshot": true,
+  "productionDataTouched": false
+}

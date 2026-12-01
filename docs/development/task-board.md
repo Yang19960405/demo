@@ -6,6 +6,12 @@
 
 [整体架构工作页](../architecture/overall-architecture.md) · [分模块技术方案](../architecture/modules/README.md) · [UI模块与职责](module-plan.md) · [设计分包](../design/ui-v1/modules/README.md)
 
+## 常用费用分类预置（2026-12-01）
+
+- [x] EXPENSE-DEFAULTS.CODE — 9项可维护分类，微信/密码新组织初始化及第13条旧数据补齐迁移；不覆盖自定义/停用/改名数据。[交接](default-expense-categories-20261201/README.md)。
+- [x] EXPENSE-DEFAULTS.VERIFY-LOCAL — 32项分类/认证/门店、34项账号/认证/门店、7项费用浏览器分别通过，重复不加总；旧数据升级与重复补齐、API构建/类型检查通过。
+- [ ] EXPENSE-DEFAULTS.PRODUCTION — 尚未发布；含后端与数据迁移，和待发布的日期前端修复一起发布时应使用联合范围。
+
 ## 报表日期单选修复（2026-12-01）
 
 - [x] DATE-PRESET.CODE — 月初/第7天范围重合时只保留一个选中身份，刷新保留，自定义明确区分；不影响API日期、权限和计算。[交接](../design/report-period-20261201/README.md)。

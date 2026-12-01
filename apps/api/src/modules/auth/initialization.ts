@@ -1,3 +1,4 @@
+import { seedExpenseCategories } from '../catalog/expense-defaults.js';
 import { randomUUID } from 'node:crypto';
 import type { PrismaClient, Prisma } from '../../generated/prisma/client.js';
 import type { MembershipRole } from '@store-ledger/contracts';
@@ -18,6 +19,7 @@ export async function bootstrapOrganization(db: PrismaClient, input: { organizat
   return db.$transaction(async tx => {
     const orgId = randomUUID(), storeId = randomUUID();
     await tx.organization.create({ data: { id: orgId, name: name(input.organizationName) } });
+    await seedExpenseCategories(tx, orgId);
     await tx.store.create({ data: { id: storeId, orgId, name: name(input.storeName) } });
     await tx.storeCalendarRule.create({ data: { id: randomUUID(), orgId, storeId, version: 1,
       businessDayStartMinutes: 0, effectiveAt: new Date(0) } });

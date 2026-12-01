@@ -32,6 +32,7 @@ async function fixture(t: TestContext) {
 }
 test('password-only startup, salted scrypt and existing opaque refresh/logout work without WeChat', async t => {
   const f = await fixture(t);
+  assert.deepEqual((await f.db.expenseCategory.findMany({where:{orgId:f.org.orgId}})).map(row=>row.name).sort(),['房租','水费','电费','燃气费','员工宿舍','包装耗材','维修维护','运输费','其他费用'].sort());
   const cfg = await f.request('/auth/config'); assert.equal(cfg.body.data.passwordLoginEnabled, true); assert.equal(cfg.body.data.wechatConfigured, false);
   const row = await f.db.passwordCredential.findUniqueOrThrow({ where: { userId: f.org.userId } });
   assert.match(row.passwordHash, /^scrypt\$32768\$8\$1\$/); assert.equal(await verifyPassword(f.password, row.passwordHash), true); assert.ok(!row.passwordHash.includes(f.password));
