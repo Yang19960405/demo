@@ -10,7 +10,7 @@
 
 - [x] NAV.CODE — 底部五分类、货品新增直达、按服务端权限显示；保留原有流程。[交接](../design/home-navigation-20261201/README.md)。
 - [x] NAV.VERIFY-LOCAL — 38路由三宽度、真实货品新增/返回与四角色权限覆盖；原完整集54/55后修正剩余权限测试流程，3条相关复验全部通过。23条基础H5、类型和双端构建通过，详见交接，重复不加总。
-- [ ] NAV.PRODUCTION — 本轮未发布；明确发布时仅frontend。
+- [ ] NAV.PRODUCTION — 已按用户“发布”执行仅frontend；CI46605117180和签名发布46610976361成功，ledger-30/Deployment8190748287仍queued，20分钟确认超时退出1；网页仍0ce6ace、API4207c4c且ready正常，需服务器代理日志。[待确认记录](../design/home-navigation-20261201/release.md)。不得重新发包或勾完成。
 
 ## 专业文案统一（2026-12-01）
 

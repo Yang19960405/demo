@@ -24,6 +24,8 @@
 
 ## 当前阶段与授权范围
 
+- 2026-12-01用户已明确“发布”首页分类导航：pnpm release:frontend已执行，源码594e8ef674935519eaa22cf99a15eeb3c50c5895，CI46605117180/发布46610976361成功并复用成品；ledger-30-594e8ef67493、Deployment8190748287于16:53:08北京时间queued，20分钟确认超时退出1。网页仍0ce6ace、API4207c4c且ready正常；SSH22拒绝连接，已请求服务器ledger-delivery.service只读journal。根因未确认；先跟踪原Deployment，不因本记录改变HEAD而重新发布，也不把超时说成服务器明确失败。授权持续有效，恢复后核验独立版本和实际导航资源再补记完成。见docs/design/home-navigation-20261201/release.md；下方未授权发布为代码阶段。
+
 - 2026-12-01用户要求首页底部导航按能力分类，并补充“注意权限 显示”：工作台分首页、记账/账目、货品、报表、管理/我的，添加原料/商品直达既有编辑器；按服务端actions、canManage和独立工资/导出授权显示入口，不扩大角色权限。本地构建与角色/货品/返回链路已验证，截图与记录见docs/design/home-navigation-20261201/README.md。本轮修改没有新发布授权。
 
 - 2026-12-01用户明确“发布”专业文案：ledger-27-0ce6aced0ce9仅frontend于14:22:47北京时间healthy，CI46575128290/发布46589842509成功，Deployment8188025190；网页0ce6ace、后端保持4207c4c，健康与实际新文案资源200。首次独立前端生产更新已验收。初始CLI轮询临时GitHub请求错误退出1，继续跟踪同一Deployment核实成功，没有重发；详见docs/design/professional-copy-20261201/release.md。下方尚未发布为代码阶段。

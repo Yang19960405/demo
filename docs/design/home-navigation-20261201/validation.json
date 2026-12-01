@@ -38,5 +38,8 @@
   "h5Build": "passed with existing bundle-size warning",
   "wechatBuild": "passed; 7 native components verified",
   "designDetectorFindings": 0,
-  "physicalWechatDevice": "not verified"
+  "physicalWechatDevice": "not verified",
+  "ciSourceRun": 46605117180,
+  "ciConclusion": "success",
+  "productionRelease": "awaiting-server; see release.json"
 }

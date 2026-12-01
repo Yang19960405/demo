@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2026-12-01T09:14:11.514177+00:00",
+  "productionDeployed": false,
+  "state": "awaiting-server",
+  "target": "frontend",
+  "sha": "594e8ef674935519eaa22cf99a15eeb3c50c5895",
+  "releaseId": "ledger-30-594e8ef67493",
+  "deploymentId": 8190748287,
+  "ciSourceRun": 46605117180,
+  "ciConclusion": "success",
+  "publishRun": 46610976361,
+  "publishConclusion": "success",
+  "reusedSuccessfulCandidate": true,
+  "archiveBytes": 2070163,
+  "queuedAt": "2026-12-01T08:53:08Z",
+  "latestReceipt": {
+    "state": "queued",
+    "description": "ledger:ledger-30-594e8ef67493;awaiting-server"
+  },
+  "cliExitCode": 1,
+  "cliReason": "20-minute receipt timeout; delivery not confirmed, not repeated",
+  "liveVersions": {
+    "frontend": "0ce6aced0ce9cda4b2a497e760c9c628f126650c",
+    "backend": "4207c4cbdaa139a750dec011e231cd3339488996"
+  },
+  "ready": "ready",
+  "manifestDownloadFromCloud": "passed; exact sha, frontend target and component versions confirmed",
+  "ssh": "connection to 123.56.156.229:22 refused",
+  "cause": "unconfirmed; requires server delivery-agent journal",
+  "duplicateDeploymentCreated": false
+}
