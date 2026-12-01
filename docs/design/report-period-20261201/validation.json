@@ -1,0 +1,28 @@
+{
+  "productionDeployed": false,
+  "runtimeScope": "frontend",
+  "reportBrowser": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0
+  },
+  "typecheck": "passed",
+  "testTypes": "passed",
+  "h5Build": "passed with existing bundle-size warning",
+  "wechatBuild": "passed; 7 native components verified",
+  "designDetectorFindings": 0,
+  "edgeCases": [
+    "month first day: today/month",
+    "month seventh day: week/month",
+    "refresh retains choice",
+    "default month",
+    "old date-only links",
+    "mismatched hint",
+    "custom filter",
+    "single visual and aria-pressed selection",
+    "period never forwarded to report API",
+    "unchanged summary for equal ranges"
+  ],
+  "screenshotSynthetic": true,
+  "previousNavigationRelease": "ledger-30 confirmed healthy; this date fix not published"
+}

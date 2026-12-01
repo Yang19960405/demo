@@ -24,6 +24,10 @@
 
 ## 当前阶段与授权范围
 
+- 2026-12-01用户截图反馈经营概览“今天/本月”同时选中：修复为单一快捷身份并保留页面选择，period不传报表API；仅前端，不改日期、金额或权限。月初、第7天、刷新和自定义回归见docs/design/report-period-20261201/README.md。本修复尚未发布；下方导航发布已单独晚到验收完成。
+
+- 2026-12-01续查原导航发布：ledger-30-594e8ef67493、Deployment8190748287于17:24:10北京时间晚到healthy，已外部核验网页594e8ef/API4207c4c、导航JS/CSS与live/ready；没有重发。原20分钟超时退出1保留，首次等待原因未确认。本次导航上线已完成，不再要求日志来确认上线；延迟原因另行待查。详见docs/design/home-navigation-20261201/release.md。下方queued为当时阶段。
+
 - 2026-12-01用户已明确“发布”首页分类导航：pnpm release:frontend已执行，源码594e8ef674935519eaa22cf99a15eeb3c50c5895，CI46605117180/发布46610976361成功并复用成品；ledger-30-594e8ef67493、Deployment8190748287于16:53:08北京时间queued，20分钟确认超时退出1。网页仍0ce6ace、API4207c4c且ready正常；SSH22拒绝连接，已请求服务器ledger-delivery.service只读journal。根因未确认；先跟踪原Deployment，不因本记录改变HEAD而重新发布，也不把超时说成服务器明确失败。授权持续有效，恢复后核验独立版本和实际导航资源再补记完成。见docs/design/home-navigation-20261201/release.md；下方未授权发布为代码阶段。
 
 - 2026-12-01用户要求首页底部导航按能力分类，并补充“注意权限 显示”：工作台分首页、记账/账目、货品、报表、管理/我的，添加原料/商品直达既有编辑器；按服务端actions、canManage和独立工资/导出授权显示入口，不扩大角色权限。本地构建与角色/货品/返回链路已验证，截图与记录见docs/design/home-navigation-20261201/README.md。本轮修改没有新发布授权。

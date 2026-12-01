@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "productionDeployed": false,
+  "productionDeployed": true,
   "runtimeScope": "frontend",
   "configuredRoutes": 38,
   "widths": [
@@ -41,5 +41,5 @@
   "physicalWechatDevice": "not verified",
   "ciSourceRun": 46605117180,
   "ciConclusion": "success",
-  "productionRelease": "awaiting-server; see release.json"
+  "productionRelease": "ledger-30-594e8ef67493; late healthy confirmed at 17:24:10 CST; see release.json"
 }

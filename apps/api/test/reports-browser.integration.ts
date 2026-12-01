@@ -26,7 +26,7 @@ test('incomplete month keeps core figures and pending counts visible, with a dir
   const start = f.today.slice(0, 7) + '-01';
   const report = await f.report({ start, end: f.today });
   assert.equal(report.quality.pendingDocuments, 8);
-  await f.page.goto('http://127.0.0.1:5173/#/pages/reports/index?orgId=' + f.org.orgId + '&start=' + start + '&end=' + f.today);
+  await f.page.goto('http://127.0.0.1:5173/#/pages/reports/index?orgId=' + f.org.orgId + '&start=' + start + '&end=' + f.today + '&period=month');
   await expect(f.page.getByText('所选 2 家店', { exact: true })).toBeVisible();
   const notice = f.page.locator('.reports-notice');
   await expect(notice).toContainText('营业额待补 ' + report.quality.missingSalesDays + ' 天');
@@ -56,4 +56,35 @@ test('incomplete month keeps core figures and pending counts visible, with a dir
   await notice.getByRole('button', { name: '去核对', exact: true }).click();
   await expect(f.page).toHaveURL(/pages\/closing\/index/);
   assert.equal(await f.page.evaluate(user => JSON.parse(localStorage.getItem('store-ledger:selection:v1:' + user)!).data.storeId, f.owner.context.user.id), f.org.storeId);
+});
+
+
+test('date shortcuts select one explicit identity when today, week and month share a range', {timeout:60000}, async t => {
+ const f=await reportUi(t,reportsFixture,evidence),page=f.page,first=f.start,seventh=first.slice(0,8)+'07';
+ // Use the previous month so the server always accepts these historical dates.
+ await page.clock.setFixedTime(new Date(first+'T04:00:00Z'));
+ const requests:URL[]=[];page.on('request',r=>{const url=new URL(r.url());if(url.pathname.endsWith('/reports')&&url.pathname.startsWith('/api/v1/'))requests.push(url);});
+ const origin='http://127.0.0.1:5173/#/pages/reports/index?orgId='+f.org.orgId;
+ async function selected(label:string|null){
+  await expect(page.locator('.reports-summary')).toBeVisible();
+  await expect(page.locator('.reports-shortcuts [aria-pressed="true"]')).toHaveCount(label?1:0);
+  await expect(page.locator('.reports-period--selected')).toHaveCount(label?1:0);
+  for(const name of ['今天','近7天','本月'])await expect(page.getByRole('button',{name,exact:true})).toHaveAttribute('aria-pressed',String(name===label));
+ }
+ await page.goto(origin);await selected('本月');
+ await page.getByRole('button',{name:'今天',exact:true}).click();await expect(page).toHaveURL(/period=today/);await selected('今天');
+ await page.reload();await selected('今天');
+ const summary=await page.locator('.reports-summary').innerText();
+ await page.getByRole('button',{name:'本月',exact:true}).click();await expect(page).toHaveURL(/period=month/);await selected('本月');assert.equal(await page.locator('.reports-summary').innerText(),summary);
+ await page.reload();await selected('本月');
+ await page.screenshot({path:evidence+'/13-month-start-single-choice.png',animations:'disabled'});
+ await page.goto(origin+'&start='+first+'&end='+first);await selected('今天');
+ await page.goto(origin+'&start='+first+'&end='+first+'&period=week');await selected('今天');
+ await page.getByRole('button',{name:'筛选门店与日期',exact:true}).click();
+ await page.getByRole('button',{name:'查看这些账目',exact:true}).click();await expect(page).toHaveURL(/period=custom/);await selected(null);
+ await page.clock.setFixedTime(new Date(seventh+'T04:00:00Z'));
+ await page.goto(origin+'&start='+first+'&end='+seventh+'&period=month');await selected('本月');
+ await page.getByRole('button',{name:'近7天',exact:true}).click();await expect(page).toHaveURL(/period=week/);await selected('近7天');
+ await page.reload();await selected('近7天');
+ assert.ok(requests.length>0);assert.ok(requests.every(url=>!url.searchParams.has('period')),'UI selection metadata must not change the report API contract');
 });

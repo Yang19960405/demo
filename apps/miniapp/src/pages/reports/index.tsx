@@ -35,6 +35,14 @@ function QualityNotice({ quality: q, onReview }: { quality: ReportQuality; onRev
   </View>;
 }
 
+const quickPeriods = ['today', 'week', 'month'] as const;
+type QuickPeriod = typeof quickPeriods[number];
+function periodRange(kind: QuickPeriod, end: string): Pick<ReportFilter, 'start' | 'end'> {
+  const date = new Date(end);
+  if (kind === 'week') date.setUTCDate(date.getUTCDate() - 6);
+  return { start: kind === 'month' ? end.slice(0, 7) + '-01' : kind === 'today' ? end : date.toISOString().slice(0, 10), end };
+}
+
 type ReportView = 'overview' | 'days' | 'products' | 'expenses' | 'stock';
 const views: { id: ReportView; label: string; name: string }[] = [
   { id: 'overview', label: '汇总', name: '经营汇总' }, { id: 'days', label: '每天', name: '每天的账' },
@@ -43,39 +51,35 @@ const views: { id: ReportView; label: string; name: string }[] = [
 ];
 
 export default function ReportsPage() {
-  const p = useRouter().params;
-  const filter: ReportFilter = { start: p.start ?? today().slice(0, 7) + '-01', end: p.end ?? today(), ...(p.storeIds ? { storeIds: p.storeIds.split(',') } : {}) };
+  const p = useRouter().params, businessToday = today();
+  const filter: ReportFilter = { start: p.start ?? businessToday.slice(0, 7) + '-01', end: p.end ?? businessToday, ...(p.storeIds ? { storeIds: p.storeIds.split(',') } : {}) };
   const page = useStorePage(p.orgId, s => reportsApi.get(s.orgId, filter));
   const scope = page.state?.data.scope, data = page.state?.data.value;
   const [versions, setVersions] = useState(false), [custom, setCustom] = useState(false), [calculation, setCalculation] = useState(false), [cash, setCash] = useState(false);
   const [start, setStart] = useState(filter.start), [end, setEnd] = useState(filter.end), [ids, setIds] = useState<string[] | undefined>(filter.storeIds);
   const [validation, setValidation] = useState(''), [view, setView] = useState<ReportView>('overview');
-  function apply(f: ReportFilter) {
+  const matches = quickPeriods.filter(kind => { const range = periodRange(kind, businessToday); return filter.start === range.start && filter.end === range.end; });
+  // Date ranges can coincide on the first or seventh day. Keep a single identity,
+  // preserve explicit choice in the page URL, and never forward it to the API.
+  const selectedPeriod = p.period === 'custom' ? null : matches.find(kind => kind === p.period) ?? (!p.start && !p.end && matches.includes('month') ? 'month' : matches[0] ?? null);
+  function apply(f: ReportFilter, period: QuickPeriod | 'custom' = selectedPeriod ?? 'custom') {
     const parsed = reportFilterSchema.safeParse(f);
     if (!scope || !parsed.success || f.end > today()) { setValidation('请选择正确日期、至少一家门店，最多366天'); return; }
-    void Taro.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&' + reportQuery(parsed.data) });
+    void Taro.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&' + reportQuery(parsed.data) + '&period=' + period });
   }
-  function quick(kind: 'today' | 'week' | 'month') {
-    const end = today(), d = new Date(end); if (kind === 'week') d.setUTCDate(d.getUTCDate() - 6);
-    apply({ ...filter, start: kind === 'month' ? end.slice(0, 7) + '-01' : kind === 'today' ? end : d.toISOString().slice(0, 10), end });
-  }
-  function isQuick(kind: 'today' | 'week' | 'month') {
-    const end = today(), d = new Date(end); if (kind === 'week') d.setUTCDate(d.getUTCDate() - 6);
-    const start = kind === 'month' ? end.slice(0, 7) + '-01' : kind === 'today' ? end : d.toISOString().slice(0, 10);
-    return filter.start === start && filter.end === end;
-  }
+  function quick(kind: QuickPeriod) { apply({ ...filter, ...periodRange(kind, today()) }, kind); }
   function entries(kind: ReportKind) { if (scope && data) businessNavigate('report-entries', scope.orgId, undefined, { ...reportParams(data.filter), kind, token: data.token }); }
   function review() { if (scope && data) businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: data.stores.find(s => !s.quality.verified)?.id ?? scope.store.id }); }
   return <Page title='经营概览' loading={page.loading} error={page.error} reload={page.reload}>{scope && data && <View className='reports-page'>
     <View className='reports-filter'>
       <View className='reports-filter__top'><Text className='reports-section-title'>{data.stores.length === 1 ? data.stores[0]!.name : '所选 ' + data.stores.length + ' 家店'}</Text><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店与日期'}</Button></View>
       <Text className='reports-caption'>{data.filter.start} 至 {data.filter.end}</Text>
-      <View className='reports-shortcuts'>{(['today', 'week', 'month'] as const).map((v, i) => <Button key={v} className={'reports-period' + (isQuick(v) ? ' reports-period--selected' : '')} selected={isQuick(v)} onClick={() => quick(v)}>{['今天', '近7天', '本月'][i]}</Button>)}</View>
+      <View className='reports-shortcuts'>{quickPeriods.map((v, i) => <Button key={v} className={'reports-period' + (v === selectedPeriod ? ' reports-period--selected' : '')} selected={v === selectedPeriod} onClick={() => quick(v)}>{['今天', '近7天', '本月'][i]}</Button>)}</View>
       {custom && <View className='ledger-section reports-filter__fields'>
         <DateField label='从哪天开始看' value={start} onChange={setStart} max={today()} /><DateField label='截止日期' value={end} onChange={setEnd} max={today()} />
         <Consent checked={!ids} onChange={checked => setIds(checked ? undefined : data.filter.storeIds)}>全部已授权门店</Consent>
         {data.availableStores.map(s => <Consent key={s.id} checked={!ids || ids.includes(s.id)} onChange={checked => { const current = ids ?? data.availableStores.map(v => v.id); setIds(checked ? [...current, s.id] : current.filter(v => v !== s.id)); }}>{s.name}</Consent>)}
-        <Button className='auth-page__action' onClick={() => apply({ start, end, ...(ids ? { storeIds: ids } : {}) })}>查看这些账目</Button>{validation && <Feedback kind='error' title={validation} />}
+        <Button className='auth-page__action' onClick={() => apply({ start, end, ...(ids ? { storeIds: ids } : {}) }, 'custom')}>查看这些账目</Button>{validation && <Feedback kind='error' title={validation} />}
       </View>}
     </View>
 
