@@ -1,0 +1,51 @@
+{
+  "origin": "http://123.56.156.229",
+  "verifiedAt": "2026-12-01T06:24:30.987985+00:00",
+  "target": "frontend",
+  "frontendSha": "0ce6aced0ce9cda4b2a497e760c9c628f126650c",
+  "backendSha": "4207c4cbdaa139a750dec011e231cd3339488996",
+  "releaseId": "ledger-27-0ce6aced0ce9",
+  "deploymentId": 8188025190,
+  "ciSourceRun": 46575128290,
+  "publishRun": 46589842509,
+  "reusedSuccessfulCandidate": true,
+  "artifactBytes": 2067258,
+  "healthyAt": "2026-12-01T06:22:47Z",
+  "checks": {
+    "/version.json": {
+      "http": 200,
+      "sha": "0ce6aced0ce9cda4b2a497e760c9c628f126650c"
+    },
+    "/api/v1/health/version": {
+      "http": 200,
+      "sha": "4207c4cbdaa139a750dec011e231cd3339488996"
+    },
+    "/api/v1/health/live": {
+      "http": 200,
+      "status": "ok"
+    },
+    "/api/v1/health/ready": {
+      "http": 200,
+      "status": "ready"
+    }
+  },
+  "page": 200,
+  "script": {
+    "path": "/chunk/208.js",
+    "http": 200,
+    "present": [
+      "供应商",
+      "采购明细",
+      "登记已付金额",
+      "付款账户"
+    ],
+    "absent": [
+      "向谁买的？",
+      "收到什么货？"
+    ]
+  },
+  "initialCliExitCode": 1,
+  "initialCliNote": "Transient GitHub API polling request failure after dispatch; followed original deployment, did not redeploy.",
+  "sameVersionCommandExitCode": 0,
+  "duplicateDeploymentCreated": false
+}

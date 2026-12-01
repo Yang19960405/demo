@@ -10,7 +10,7 @@
 
 - [x] COPY.CODE — 所有现有页面的内置问句和聊天式标签改为专业字段/动作；统一规则写入最高产品约定。[交接与截图](../design/professional-copy-20261201/README.md)。
 - [x] COPY.VERIFY-LOCAL — 38路由三种宽度覆盖、23条基础H5、类型与双端构建通过；完整浏览器集52/53后修正选择器，相关8条复验全部通过，详见交接。
-- [ ] COPY.PRODUCTION — 当前只改前端，尚未发布；不改动既有ledger-24生产记录。
+- [x] COPY.PRODUCTION — 用户明确“发布”后，仅前端ledger-27于12月1日14:22:47北京时间healthy；网页0ce6ace、API保持4207c4c，准确回执、健康和实际文案资源均已核验，见[生产记录](../design/professional-copy-20261201/release.md)。
 
 ## 全页面精简与独立发布（2026-12-01）
 
@@ -20,7 +20,7 @@
 - [x] DELIVERY-SPLIT.CODE — frontend/backend/all成品、指纹与基线门禁、独立SHA、组件回退与目录保留、一份工作流和三个明确命令已实现。[发布边界](../deployment/split-releases.md)。
 - [x] DELIVERY-SPLIT.VERIFY-LOCAL — 46条工具/协议/分类检查、4条命令检查通过；需成品的1条原生演练在单独真实PM2/MySQL/Nginx运行中通过。前端/后端/联合成品分别烟测通过，前端API PID/数据库不动、后端网页inode不动、启动失败恢复通过；[机器记录](../deployment/split-release-validation.json)。生产启用不一并勾选。
 - [x] DELIVERY-SPLIT.COMPAT-UPGRADE.PRODUCTION — 本次已说明后执行一次联合兼容升级，复用CI成品，ledger-24 healthy；业务后端/迁移未变化，发布器已随完整包更新，不要求手工安装。
-- [ ] DELIVERY-SPLIT.FRONTEND-PRODUCTION — 下一次实际纯UI更新只发frontend并核验独立版本；不为验收制造无关生产改动。
+- [x] DELIVERY-SPLIT.FRONTEND-PRODUCTION — 用户本轮明确发布专业文案修订，ledger-27仅frontend成功，网页/API独立版本与健康均已核验；未制造无关生产测试更新。
 
 
 ## CI/CD一条指令发布（2026年11月30日实现）
