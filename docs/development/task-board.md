@@ -34,7 +34,7 @@
 
 - [x] SALES-UX.TECH/CODE — 渠道、金额、记账主次分层；当前页授权添加渠道并保留金额；低频操作收起；已有总额直达原单；管理渠道保持明确来源门店。复用原扣费接口和主题，不加服务/路由/迁移。
 - [x] SALES-UX.VERIFY-LOCAL — 57项后端集成、10项H5流程、类型/API/H5/微信构建通过；320/390/1280宽及跨店、权限、未知响应重试验证通过。见[交接与截图](../design/usability-20261130-sales/README.md)，重复回归不加入旧总数。
-- [ ] SALES-UX.PRODUCTION — 已按“发布”完成bce413d精确版本的完整CI/成品/签名，版本ledger-20-bce413d0e254、Deployment8166435523仍queued；20分钟服务器回执超时，网站/API仍df8f34f且ready。SSH连接被拒，待一次服务器日志定位；不重发或冒称上线。见[发布状态](../design/usability-20261130-sales/release.md)，真实手机/人员试用与ITER完成数不变。
+- [x] SALES-UX.PRODUCTION — 12月1日核实ledger-20-bce413d0e254 / Deployment8166435523已于11月30日21:59健康成功；网页/API完整SHA一致，新版静态包与健康均200。保留20分钟客户端超时退出1历史，未重发。近1小时前置等待的原因与流程提速仍未解决，见[发布记录](../design/usability-20261130-sales/release.md)；真实手机/人员试用与ITER完成数不变。
 
 ## 报表信息层级修订（2026年11月30日）
 
