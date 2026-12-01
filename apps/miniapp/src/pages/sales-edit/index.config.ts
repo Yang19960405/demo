@@ -1,1 +1,1 @@
-export default definePageConfig({navigationBarTitleText:'记营业额'});
+export default definePageConfig({navigationBarTitleText:'营业额登记'});

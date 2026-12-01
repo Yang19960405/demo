@@ -29,7 +29,7 @@ export default function StoreEditPage() {
     const parsed = id ? updateStoreSchema.safeParse({ ...fields, version, status }) : createStoreSchema.safeParse({ ...fields, requestId });
     if (!parsed.success) { page.report(new ApiError('INPUT_VALIDATION_FAILED', '请填写门店名称，并将日期分界写成00:00这样的时间')); return; }
     if (state.data?.status === 'ACTIVE' && status === 'DISABLED') {
-      const answer = await confirmAction({ title: '停用这家店？', content: '历史账目保留，成员将只能查看，不能继续记账。', confirmText: '确认停用', cancelText: '继续编辑' }); if (!answer) return;
+      const answer = await confirmAction({ title: '确认停用门店', content: '历史账目保留，成员将只能查看，不能继续记账。', confirmText: '确认停用', cancelText: '继续编辑' }); if (!answer) return;
     }
     const result = await operation.run(() => id ? accessApi.updateStore(state.org!.orgId, id, updateStoreSchema.parse(parsed.data)) : accessApi.createStore(state.org!.orgId, createStoreSchema.parse(parsed.data)));
     if (!result) return; workspace.clearDraft(scope, 'store-profile'); setSaved('门店资料已保存');
@@ -41,7 +41,7 @@ export default function StoreEditPage() {
     <Field label='门店名称（必填）' value={form.name} placeholder='例如：中山路店' onChange={name => change({ name })} disabled={operation.busy} />
     <Field label='所在超市或位置（选填）' value={form.location} placeholder='方便大家辨认这家店' max={200} onChange={location => change({ location })} disabled={operation.busy} />
     <Field label='负责人称呼（选填）' value={form.managerName} placeholder='例如：陈店长' max={80} onChange={managerName => change({ managerName })} disabled={operation.busy} />
-    <Field label='每天从几点算新的一天？' value={form.businessDayStart} placeholder='00:00' max={5} onChange={businessDayStart => change({ businessDayStart })} disabled={operation.busy} />
+    <Field label='营业日分界时间' value={form.businessDayStart} placeholder='00:00' max={5} onChange={businessDayStart => change({ businessDayStart })} disabled={operation.busy} />
     <Text className='auth-page__hint'>北京时间；新分界从明天生效，历史不变。</Text>
     {state.data?.pendingRule && <View className='auth-page__card'><Text>当前分界：{state.data.currentRule.businessDayStart}</Text><Text>待生效分界：{state.data.pendingRule.businessDayStart}</Text></View>}
     {id && <StatusChoices value={form.status} onChange={status => change({ status })} disabled={operation.busy} />}

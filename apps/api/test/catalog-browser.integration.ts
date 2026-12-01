@@ -40,8 +40,8 @@ test('real UI and MySQL: configure a unit/material then preview and save a confi
   const field = await f.db.fieldDefinition.findFirstOrThrow({ where: { orgId: f.org.orgId, name: '联调包装状态' } }); assert.equal(field.required, true); assert.deepEqual(field.choices, ['完好', '需检查']);await expect(page).toHaveURL(new RegExp('&id='+field.id));await capture(page,'custom-field-mobile');
   await page.goto(`${origin}/#/pages/fee-rules/index?orgId=${f.org.orgId}`);
   await page.getByRole('button', { name: '添加售卖渠道', exact: true }).click();
-  await page.getByLabel('适用渠道').fill('联调超市'); await page.getByLabel('扣几个点（%）').fill('6'); await page.getByLabel('从哪天开始？').fill('2030-01-01');
-  await page.getByRole('button',{name:'先试算一笔',exact:true}).click();await page.getByLabel('退款前销售额（元）').fill('1000'); await page.getByLabel('退款金额（元）').fill('100');
+  await page.getByLabel('适用渠道').fill('联调超市'); await page.getByLabel('扣点比例（%）').fill('6'); await page.getByLabel('生效日期',{exact:true}).fill('2030-01-01');
+  await page.getByRole('button',{name:'扣费试算',exact:true}).click();await page.getByLabel('退款前销售额（元）').fill('1000'); await page.getByLabel('退款金额（元）').fill('100');
   await page.getByRole('button', { name: '查看试算结果', exact: true }).click(); await expect(page.getByText('应扣：54.00元', { exact: true })).toBeVisible();
   await expect(page.getByText('应结算：846.00元', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: '保存新规则', exact: true }).click(); await expect(page.getByRole('button', { name: '添加售卖渠道', exact: true })).toBeVisible();

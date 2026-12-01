@@ -16,5 +16,5 @@ export default function ReceiptUpload({disabled,onUpload}:ReceiptUploadProps){
     }
     if(await onUpload(value.source,value.requestId))setPending(null);
   }
-  return <><Button className='access-page__card' disabled={disabled} onClick={()=>void choose()}>{pending?'重试上传这张票据':'添加票据（拍照或文件）'}</Button>{pending&&<Button className='auth-page__link' disabled={disabled} onClick={()=>setPending(null)}>换一张票据</Button>}</>;
+  return <><Button className='access-page__card' disabled={disabled} onClick={()=>void choose()}>{pending?'重新上传票据':'添加票据（拍照或文件）'}</Button>{pending&&<Button className='auth-page__link' disabled={disabled} onClick={()=>setPending(null)}>换一张票据</Button>}</>;
 }

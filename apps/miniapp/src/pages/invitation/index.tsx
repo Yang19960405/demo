@@ -32,10 +32,10 @@ export default function InvitationPage() {
   return <Page title='邀请新成员' error={page.error} loading={page.loading} reload={page.reload}>{state && form && <>{issued ? <>
     <View className='auth-page__hero'><Text className='auth-page__heading'>{issued.alreadyCreated ? '这个邀请已经创建' : '邀请已创建'}</Text>{issued.invitationCode ? <Text className='access-page__code'>{issued.invitationCode.match(/.{1,4}/g)?.join(' ')}</Text> : <Text>邀请码只显示一次。请返回邀请记录撤销，再重新创建。</Text>}<Text className='auth-page__hint'>24小时内有效，仅能使用一次。请只交给要邀请的人。</Text></View>
     {issued.invitationCode && <Button className='auth-page__action' disabled={operation.busy} onClick={() => void copy()}>{copied ? '已复制邀请码' : '复制邀请码'}</Button>}
-    <Button className='auth-page__link' onClick={() => { setIssued(null); setCopied(false); setForm({ role: 'STAFF', grants: [], requestId: operationId(), memberName: '' }); }}>再创建一个邀请</Button>
+    <Button className='auth-page__link' onClick={() => { setIssued(null); setCopied(false); setForm({ role: 'STAFF', grants: [], requestId: operationId(), memberName: '' }); }}>新增邀请</Button>
   </> : <>
     <Text className='auth-page__hint'>选好身份和门店，再把邀请码交给本人。</Text>
-    <Field label='邀请谁？（称呼选填）' value={form.memberName} placeholder='例如：陈店长、李股东' max={80} onChange={memberName => change({ memberName })} disabled={operation.busy} />
+    <Field label='受邀成员（选填）' value={form.memberName} placeholder='例如：陈店长、李股东' max={80} onChange={memberName => change({ memberName })} disabled={operation.busy} />
     <RoleChoices value={form.role} onChange={role => change({ role })} disabled={operation.busy} />
     <GrantChoices stores={state.data} value={form.grants} onChange={grants => change({ grants })} disabled={operation.busy} />
     <Button className={`auth-page__action${operation.busy || !state.data.length ? ' auth-page__action--disabled' : ''}`} disabled={operation.busy || !state.data.length} loading={operation.busy} onClick={() => void create()}>{operation.busy ? '正在创建…' : '创建邀请码'}</Button>

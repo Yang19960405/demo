@@ -1,7 +1,7 @@
 import type { CatalogBase, CatalogQuery, FeePreviewInput, FeePreviewResult, FeeRecord, ItemRecord, PageResult } from '@store-ledger/contracts';
 import { authorizedRequest } from './api';
 export type CatalogKind = 'units' | 'suppliers' | 'categories' | 'fields' | 'MATERIAL' | 'PRODUCT';
-export const catalogLabels: Record<CatalogKind, string> = { units: '单位', suppliers: '供应商', categories: '花销分类', fields: '补充字段', MATERIAL: '原料', PRODUCT: '商品' };
+export const catalogLabels: Record<CatalogKind, string> = { units: '单位', suppliers: '供应商', categories: '费用分类', fields: '补充字段', MATERIAL: '原料', PRODUCT: '商品' };
 export const isCatalogKind = (value: string | undefined): value is CatalogKind => Boolean(value && Object.hasOwn(catalogLabels, value));
 export const catalogPath = (org: string, store: string) => `/orgs/${encodeURIComponent(org)}/stores/${encodeURIComponent(store)}/catalog`;
 const resource = (kind: CatalogKind) => kind === 'MATERIAL' || kind === 'PRODUCT' ? 'items' : kind;

@@ -10,11 +10,12 @@ test('all configured routes render synthetic records at phone and desktop widths
  const f=await reportUi(t,reportsFixture,evidence),page=f.page;
  const sample=await f.sample();
  const expense=(await f.request<DocumentRecord>(f.root+'/workflow/documents',{requestId:crypto.randomUUID(),type:'EXPENSE'},f.token)).data!;
+ const purchaseDraft=(await f.doc<DocumentRecord>('',{requestId:crypto.randomUUID(),type:'PURCHASE'})).data!;
  const sale=(await f.doc<DocumentRecord>('',{requestId:crypto.randomUUID(),type:'SALE'})).data!;
  const staff=await f.member('STAFF');
  const membership={id:staff.memberId};
  const cases:Record<string,Record<string,string>>={
-  login:{},account:{},'password-change':{},'password-account':{},help:{},stores:{},'store-home':{},'store-manage':{},'store-edit':{id:f.org.storeId},members:{},'member-edit':{id:membership.id},invitation:{},exports:{},activity:{},trace:{id:sample.purchase.id,kind:'DOCUMENT'},reports:{},'report-entries':{kind:'SALES'},closing:{},correction:{kind:'DOCUMENT',sourceId:sample.sale.id},finance:{},'settlement-edit':{},funds:{},expenses:{month:f.end.slice(0,7)},'expense-edit':{id:expense.id},employees:{},sales:{date:f.end},'sales-edit':{id:sale.id},documents:{},'document-edit':{id:sample.purchase.id},inventory:{},payables:{},'workflow-settings':{},catalog:{},'catalog-list':{kind:'MATERIAL'},'catalog-edit':{kind:'MATERIAL',id:sample.item.id},'fee-rules':{},components:{},foundation:{}
+  login:{},account:{},'password-change':{},'password-account':{},help:{},stores:{},'store-home':{},'store-manage':{},'store-edit':{id:f.org.storeId},members:{},'member-edit':{id:membership.id},invitation:{},exports:{},activity:{},trace:{id:sample.purchase.id,kind:'DOCUMENT'},reports:{},'report-entries':{kind:'SALES'},closing:{},correction:{kind:'DOCUMENT',sourceId:sample.sale.id},finance:{},'settlement-edit':{},funds:{},expenses:{month:f.end.slice(0,7)},'expense-edit':{id:expense.id},employees:{},sales:{date:f.end},'sales-edit':{id:sale.id},documents:{},'document-edit':{id:purchaseDraft.id},inventory:{},payables:{},'workflow-settings':{},catalog:{},'catalog-list':{kind:'MATERIAL'},'catalog-edit':{kind:'MATERIAL',id:sample.item.id},'fee-rules':{},components:{},foundation:{}
  };
  const config=await readFile(new URL('../../miniapp/src/app.config.ts',import.meta.url),'utf8');
  assert.deepEqual([...config.matchAll(/'pages\/([^']+)\/index'/g)].map(m=>m[1]).sort(),Object.keys(cases).sort(),'Every configured route must be reviewed');
@@ -24,35 +25,35 @@ test('all configured routes render synthetic records at phone and desktop widths
 'catalog-edit':page=>page.getByLabel('名称（必填）',{exact:true}),
 'catalog-list':page=>page.getByRole('button',{name:/^原料鸡肉/}),
 'catalog':page=>page.getByRole('button',{name:/^售卖渠道与扣点/}),
-'closing':page=>page.getByRole('button',{name:'记录齐了，确认日结',exact:true}),
+'closing':page=>page.getByRole('button',{name:'确认日结',exact:true}),
 'components':page=>page.getByLabel('名称',{exact:true}),
-'correction':page=>page.getByLabel('正确的金额是多少？（元）',{exact:true}),
-'document-edit':page=>page.getByText('已记好了',{exact:true}),
+'correction':page=>page.getByLabel('更正金额（元）',{exact:true}),
+'document-edit':page=>page.getByText('采购明细',{exact:true}),
 'documents':page=>page.getByRole('button',{name:'全部记录',exact:true}),
 'employees':page=>page.getByRole('button',{name:'添加员工',exact:true}),
-'expense-edit':page=>page.getByLabel('这笔费用多少钱？（元）',{exact:true}),
+'expense-edit':page=>page.getByLabel('费用金额（元）',{exact:true}),
 'expenses':page=>page.getByText('本月费用',{exact:true}),
 'exports':page=>page.getByText('导出范围',{exact:true}),
 'fee-rules':page=>page.getByRole('button',{name:'添加售卖渠道',exact:true}),
 'finance':page=>page.getByRole('button',{name:'核对新的超市结算',exact:true}),
 'foundation':page=>page.getByRole('button',{name:'检查服务连接',exact:true}),
 'funds':page=>page.getByRole('button',{name:'添加收付款账户',exact:true}),
-'help':page=>page.getByText('登录有问题？',{exact:true}),
+'help':page=>page.getByText('登录帮助',{exact:true}),
 'inventory':page=>page.getByRole('button',{name:/^原料鸡肉/}),
-'invitation':page=>page.getByLabel('邀请谁？（称呼选填）',{exact:true}),
+'invitation':page=>page.getByLabel('受邀成员（选填）',{exact:true}),
 'login':page=>page.getByPlaceholder('填写登录账号'),
 'member-edit':page=>page.getByLabel('成员称呼（选填）',{exact:true}),
 'members':page=>page.getByRole('button',{name:'添加登录账号',exact:true}),
 'password-account':page=>page.getByLabel('成员称呼',{exact:true}),
 'password-change':page=>page.getByLabel('原密码',{exact:true}),
-'payables':page=>page.getByRole('button',{name:'记录已付的钱',exact:true}),
+'payables':page=>page.getByRole('button',{name:'登记付款',exact:true}),
 'report-entries':page=>page.getByText('¥-100.00',{exact:true}),
 'reports':page=>page.locator('.reports-profit-value'),
 'sales':page=>page.getByText('净营业额',{exact:true}),
-'sales-edit':page=>page.getByLabel('今天卖了多少钱？（元）',{exact:true}),
-'settlement-edit':page=>page.getByLabel('超市实际扣了多少点费？（元）',{exact:true}),
+'sales-edit':page=>page.getByLabel('营业额（元）',{exact:true}),
+'settlement-edit':page=>page.getByLabel('实际扣点金额（元）',{exact:true}),
 'store-edit':page=>page.getByLabel('门店名称（必填）',{exact:true}),
-'store-home':page=>page.getByRole('button',{name:'记营业额',exact:true}),
+'store-home':page=>page.getByRole('button',{name:'营业额登记',exact:true}),
 'store-manage':page=>page.getByRole('button',{name:'新增门店',exact:true}),
 'stores':page=>page.getByRole('button',{name:/^业务隔离测试店/}),
 'trace':page=>page.getByRole('button',{name:/^关联记录/}),
@@ -85,8 +86,8 @@ test('all configured routes render synthetic records at phone and desktop widths
  }
  await f.go(page,'expense-edit',{id:expense.id});
  const more=page.getByRole('button',{name:'更多操作',exact:true});await expect(more).toHaveAttribute('aria-expanded','false');
- await expect(page.getByRole('button',{name:'这张不需要了，取消草稿',exact:true})).toHaveCount(0);
- await more.click();await expect(more).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('button',{name:'这张不需要了，取消草稿',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'取消草稿',exact:true})).toHaveCount(0);
+ await more.click();await expect(more).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('button',{name:'取消草稿',exact:true})).toBeVisible();
  await f.go(page,'store-home');await page.getByRole('button',{name:'售卖渠道与扣点',exact:true}).click();await expect(page.getByRole('button',{name:'添加售卖渠道',exact:true})).toBeVisible();
  await mkdir(evidence,{recursive:true});await writeFile(evidence+'/coverage.json',JSON.stringify({synthetic:true,routes:results},null,2));
 });

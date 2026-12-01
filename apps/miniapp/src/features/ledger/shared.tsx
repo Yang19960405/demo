@@ -16,4 +16,4 @@ export function useStorePage<T>(orgId: string | undefined, load: (scope: StoreAc
 export function businessNavigate(page:string,org:string,id?:string,extra:Record<string,string>={}){const params={orgId:org,...(id?{id}:{}),...extra};void Taro.navigateTo({url:'/pages/'+page+'/index?'+Object.entries(params).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&')});}
 
 export const unitLabel = (name: string) => ({kg:'公斤',g:'克',L:'升',ml:'毫升'} as Record<string,string>)[name] ?? name;
-export const recordLabel = (type: string) => ({PURCHASE:'记进货',CONSUMPTION:'记用量',PURCHASE_RETURN:'退货',STOCK_OPENING:'登记原有库存',SALE:'营业额',SALE_REFUND:'销售退款',EXPENSE:'日常费用',PAYROLL:'员工工资'} as Record<string,string>)[type] ?? '查看记录';
+export const recordLabel = (type: string) => ({PURCHASE:'采购登记',CONSUMPTION:'原料领用',PURCHASE_RETURN:'退货',STOCK_OPENING:'登记期初库存',SALE:'营业额',SALE_REFUND:'销售退款',EXPENSE:'日常费用',PAYROLL:'员工工资'} as Record<string,string>)[type] ?? '查看记录';

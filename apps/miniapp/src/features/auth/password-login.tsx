@@ -35,6 +35,6 @@ export default function PasswordLogin() {
     {!ready && <Text className='auth-page__hint'>{unavailable ? '暂时连不上登录服务，请检查网络后重试。' : configuration ? '账号密码登录暂未启用，请联系负责人。' : '正在连接登录服务…'}</Text>}
     <Button className={`auth-page__action${!ready || busy ? ' auth-page__action--disabled' : ''}`} disabled={!ready || busy} loading={busy} onClick={() => void submit()}>{busy ? '正在登录…' : '登录账本'}</Button>
     {unavailable && <Button className='auth-page__link' onClick={() => void load()}>重新连接</Button>}
-    <Text className='auth-page__hint'>忘记密码？请联系负责人重置。</Text>
+    <Text className='auth-page__hint'>忘记密码请联系负责人重置。</Text>
   </View>;
 }

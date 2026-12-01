@@ -31,7 +31,7 @@ export default function AccountPage() {
   }
   return <View className='auth-page account-page'>
     <Text className='auth-page__title'>我的</Text>
-    {context ? <View className='auth-page__hero'><Text className='auth-page__heading'>{context.user.displayName ?? '微信成员'}</Text><Text>{context.needsInvitation ? '已登录，等待加入门店' : '我的门店'}</Text></View> : <Text>正在读取账号信息…</Text>}
+    {context ? <View className='auth-page__hero'><Text className='auth-page__heading'>{context.user.displayName ?? '微信成员'}</Text><Text>{context.needsInvitation ? '已登录，等待加入门店' : '门店工作台'}</Text></View> : <Text>正在读取账号信息…</Text>}
     {context?.memberships.map(m => <View className='auth-page__card' key={m.id}><Text className='auth-page__heading'>{m.organization.name}</Text><Text className='auth-page__hint'>{roleNames[m.role]}</Text>{m.stores.map(store => <Text key={store.id}>{store.name}</Text>)}{!m.stores.length && <Text>暂未分配门店，请联系负责人。</Text>}</View>)}
     {context && !context.needsInvitation && <Button className='auth-page__action' onClick={() => void Taro.navigateTo({ url: '/pages/stores/index' })}>选择门店</Button>}
     {context?.memberships.some(m=>m.role==='OWNER')&&<Details title='门店与成员管理'>{context?.memberships.filter(m => m.role === 'OWNER').map(m => <View className='auth-page__card' key={'manage-' + m.id}><Text className='auth-page__heading'>{m.organization.name} · 管理</Text><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/store-manage/index?orgId=${m.organization.id}` })}>管理门店</Button><Button className='auth-page__link' onClick={() => void Taro.navigateTo({ url: `/pages/members/index?orgId=${m.organization.id}` })}>成员与邀请</Button></View>)}

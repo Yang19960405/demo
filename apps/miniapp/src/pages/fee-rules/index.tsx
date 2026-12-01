@@ -55,13 +55,13 @@ export default function FeeRulesPage() {
     {form && form.userId === scope?.userId && form.storeId === scope?.storeId ? <>
       {form.replaceId && <Text className='ui-field__hint'>原费率保留到新规则开始前；新日期须为未来日期，已记账的旧单据保持原快照。</Text>}
       <TextField label='适用渠道' value={form.channel} onChange={channel => change({ channel })} placeholder='例如：超市前台、线上' max={60} disabled={operation.busy || Boolean(form.replaceId)} />
-      <Card title='按哪个金额算？' description={baseLabels[form.base]} disabled={operation.busy} onClick={() => setPicker('base')} />
-      <DecimalInput label='扣几个点' unit='%' value={form.percentage} onChange={percentage => change({ percentage })} scale={6} placeholder='按合同填写，0表示不扣点' disabled={operation.busy} />
+      <Card title='计费基数' description={baseLabels[form.base]} disabled={operation.busy} onClick={() => setPicker('base')} />
+      <DecimalInput label='扣点比例' unit='%' value={form.percentage} onChange={percentage => change({ percentage })} scale={6} placeholder='按合同填写，0表示不扣点' disabled={operation.busy} />
       <Card title='计提方式' description={periodLabels[form.period]} disabled={operation.busy} onClick={() => setPicker('period')} />
-      <DateField label='从哪天开始？' value={form.startsOn} onChange={startsOn => change({ startsOn })} disabled={operation.busy} />
+      <DateField label='生效日期' value={form.startsOn} onChange={startsOn => change({ startsOn })} disabled={operation.busy} />
       <Consent checked={form.finite} disabled={operation.busy} onChange={finite => change({ finite })}><Text>设置停止生效日期</Text></Consent>
-      {form.finite && <DateField label='从哪天起不再适用？' value={form.endsBefore} onChange={endsBefore => change({ endsBefore })} disabled={operation.busy} />}
-      <Details title='先试算一笔'><Text className='ui-field__hint'>填写同一周期的销售与退款，金额自动四舍五入到分。</Text>
+      {form.finite && <DateField label='失效日期' value={form.endsBefore} onChange={endsBefore => change({ endsBefore })} disabled={operation.busy} />}
+      <Details title='扣费试算'><Text className='ui-field__hint'>填写同一周期的销售与退款，金额自动四舍五入到分。</Text>
         <DecimalInput label='退款前销售额' unit='元' value={form.grossSales} onChange={grossSales => change({ grossSales })} placeholder='填本期销售额' disabled={operation.busy} />
         <DecimalInput label='退款金额' unit='元' value={form.refunds} onChange={refunds => change({ refunds })} disabled={operation.busy} />
         <Button className='auth-page__link' disabled={operation.busy} onClick={() => void preview()}>查看试算结果</Button>

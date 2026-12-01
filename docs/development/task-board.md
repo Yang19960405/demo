@@ -6,6 +6,12 @@
 
 [整体架构工作页](../architecture/overall-architecture.md) · [分模块技术方案](../architecture/modules/README.md) · [UI模块与职责](module-plan.md) · [设计分包](../design/ui-v1/modules/README.md)
 
+## 专业文案统一（2026-12-01）
+
+- [x] COPY.CODE — 所有现有页面的内置问句和聊天式标签改为专业字段/动作；统一规则写入最高产品约定。[交接与截图](../design/professional-copy-20261201/README.md)。
+- [x] COPY.VERIFY-LOCAL — 38路由三种宽度覆盖、23条基础H5、类型与双端构建通过；完整浏览器集52/53后修正选择器，相关8条复验全部通过，详见交接。
+- [ ] COPY.PRODUCTION — 当前只改前端，尚未发布；不改动既有ledger-24生产记录。
+
 ## 全页面精简与独立发布（2026-12-01）
 
 - [x] UI-ALL.TECH/CODE — 38路由按“核心结果→具体待办→按需详情”统一；共用Details和平台展开状态，主金额/主动作明确，首页分组，渠道入口直达，低频历史/管理收起。[逐模块说明与总览](../design/usability-20261201-all-pages/README.md)。

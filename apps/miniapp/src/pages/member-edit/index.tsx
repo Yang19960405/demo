@@ -32,7 +32,7 @@ export default function MemberEditPage() {
     if (!form || !state || !scope || !id) return;
     const parsed = updateMemberSchema.safeParse(form); if (!parsed.success) { page.report(new ApiError('INPUT_VALIDATION_FAILED', '请至少选择一家门店，并检查成员设置')); return; }
     if (state.data.member.status === 'ACTIVE' && form.status === 'DISABLED') {
-      const result = await confirmAction({ title: '停用这个成员？', content: '保存后，对方将不能查看或操作本组织的门店。历史记录保留。', confirmText: '确认停用', cancelText: '继续编辑' }); if (!result) return;
+      const result = await confirmAction({ title: '确认停用成员', content: '保存后，对方将不能查看或操作本组织的门店。历史记录保留。', confirmText: '确认停用', cancelText: '继续编辑' }); if (!result) return;
     }
     const result = await operation.run(() => accessApi.updateMember(state.org!.orgId, id, parsed.data));
     if (!result) return; workspace.clearDraft(scope, kind); setSaved('权限已保存'); page.updateData({ ...state.data, member: result });

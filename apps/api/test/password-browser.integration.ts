@@ -65,7 +65,7 @@ test('real H5 password flow: login, create shareholder, preserve permission boun
   await reader.getByRole('button', { name: '登录账本', exact: true }).click();
   await expect(reader.getByRole('button', { name: '管理门店', exact: true })).toHaveCount(0);
   await reader.getByRole('button', { name: /示例熟食店/ }).click();
-  await expect(reader.getByRole('button', { name: /^记进货/ })).toHaveCount(0);
+  await expect(reader.getByRole('button', { name: /^采购登记/ })).toHaveCount(0);
   await page.goto(origin + `/#/pages/password-account/index?orgId=${org.orgId}&id=${membership.id}`);
   await page.getByPlaceholder('至少8位，最多128位').fill('Reset-password-01');
   await page.getByRole('button', { name: '保存新密码', exact: true }).click();
@@ -76,10 +76,10 @@ test('real H5 password flow: login, create shareholder, preserve permission boun
   await reader.getByRole('button', { name: '我的账号', exact: true }).click();
   await reader.getByRole('button', { name: '修改密码', exact: true }).click();
   await reader.getByPlaceholder('填写现在的密码').fill('Reset-password-01'); await reader.getByPlaceholder('至少8位，最多128位').fill('Changed-password-02');
-  await reader.getByPlaceholder('再填一次，避免记错').fill('mismatch');
+  await reader.getByPlaceholder('再次输入新密码').fill('mismatch');
   await reader.getByRole('button', { name: '保存并重新登录', exact: true }).click();
   await expect(reader.getByText('两次新密码不一样，请再检查一下', { exact: true })).toBeVisible();
-  await reader.getByPlaceholder('再填一次，避免记错').fill('Changed-password-02');
+  await reader.getByPlaceholder('再次输入新密码').fill('Changed-password-02');
   await reader.screenshot({ path: `${evidence}/change-password.png`, fullPage: true });
   await reader.getByRole('button', { name: '保存并重新登录', exact: true }).click(); await expect(reader).toHaveURL(/pages\/login/);
   await reader.getByPlaceholder('填写登录账号').fill(memberUsername); await reader.getByPlaceholder('填写登录密码').fill('Changed-password-02');

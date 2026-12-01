@@ -21,7 +21,7 @@ export default function MembersPage() {
   }
   async function revoke(invitation: InvitationProfile) {
     if (!state) return;
-    const answer = await confirmAction({ title: '撤销这个邀请？', content: '撤销后，这个邀请码将无法再用于加入门店。', confirmText: '撤销邀请', cancelText: '保留邀请' }); if (!answer) return;
+    const answer = await confirmAction({ title: '确认撤销邀请', content: '撤销后，这个邀请码将无法再用于加入门店。', confirmText: '撤销邀请', cancelText: '保留邀请' }); if (!answer) return;
     const result = await operation.run(() => accessApi.revoke(state.org!.orgId, invitation.id, invitation.version));
     if (result) page.updateData({ ...state.data, invitations: { ...state.data.invitations, items: state.data.invitations.items.map(i => i.id === result.id ? result : i) } });
   }

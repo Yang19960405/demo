@@ -1,0 +1,347 @@
+{
+  "synthetic": true,
+  "routes": [
+    {
+      "route": "login",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "login.png"
+    },
+    {
+      "route": "account",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "account.png"
+    },
+    {
+      "route": "password-change",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "password-change.png"
+    },
+    {
+      "route": "password-account",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "password-account.png"
+    },
+    {
+      "route": "help",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "help.png"
+    },
+    {
+      "route": "stores",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "stores.png"
+    },
+    {
+      "route": "store-home",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "store-home.png"
+    },
+    {
+      "route": "store-manage",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "store-manage.png"
+    },
+    {
+      "route": "store-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "store-edit.png"
+    },
+    {
+      "route": "members",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "members.png"
+    },
+    {
+      "route": "member-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "member-edit.png"
+    },
+    {
+      "route": "invitation",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "invitation.png"
+    },
+    {
+      "route": "exports",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "exports.png"
+    },
+    {
+      "route": "activity",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "activity.png"
+    },
+    {
+      "route": "trace",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "trace.png"
+    },
+    {
+      "route": "reports",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "reports.png"
+    },
+    {
+      "route": "report-entries",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "report-entries.png"
+    },
+    {
+      "route": "closing",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "closing.png"
+    },
+    {
+      "route": "correction",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "correction.png"
+    },
+    {
+      "route": "finance",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "finance.png"
+    },
+    {
+      "route": "settlement-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "settlement-edit.png"
+    },
+    {
+      "route": "funds",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "funds.png"
+    },
+    {
+      "route": "expenses",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "expenses.png"
+    },
+    {
+      "route": "expense-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "expense-edit.png"
+    },
+    {
+      "route": "employees",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "employees.png"
+    },
+    {
+      "route": "sales",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "sales.png"
+    },
+    {
+      "route": "sales-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "sales-edit.png"
+    },
+    {
+      "route": "documents",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "documents.png"
+    },
+    {
+      "route": "document-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "document-edit.png"
+    },
+    {
+      "route": "inventory",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "inventory.png"
+    },
+    {
+      "route": "payables",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "payables.png"
+    },
+    {
+      "route": "workflow-settings",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "workflow-settings.png"
+    },
+    {
+      "route": "catalog",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "catalog.png"
+    },
+    {
+      "route": "catalog-list",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "catalog-list.png"
+    },
+    {
+      "route": "catalog-edit",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "catalog-edit.png"
+    },
+    {
+      "route": "fee-rules",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "fee-rules.png"
+    },
+    {
+      "route": "components",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "components.png"
+    },
+    {
+      "route": "foundation",
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "screenshot": "foundation.png"
+    }
+  ]
+}

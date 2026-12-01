@@ -79,7 +79,7 @@ test('shareholder sees read-only context and cannot request management pages thr
   await expect(page.getByRole('button', { name: '管理门店', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: /展示一店/ }).click();
   await expect(page).toHaveURL(/pages\/store-home\/index/);
-  await expect(page.getByRole('button', { name: '看记录', exact: true })).toBeVisible();await expect(page.getByRole('button', { name: /^记进货/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '单据记录', exact: true })).toBeVisible();await expect(page.getByRole('button', { name: /^采购登记/ })).toHaveCount(0);
   await page.goto(`/#/pages/members/index?orgId=${org}`);
   await expect(page.getByText('当前没有管理权限，请联系负责人', { exact: true })).toBeVisible();
   expect(f.memberRequests).toBe(0);

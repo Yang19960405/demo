@@ -37,7 +37,7 @@ function QualityNotice({ quality: q, onReview }: { quality: ReportQuality; onRev
 
 type ReportView = 'overview' | 'days' | 'products' | 'expenses' | 'stock';
 const views: { id: ReportView; label: string; name: string }[] = [
-  { id: 'overview', label: '汇总', name: '看汇总' }, { id: 'days', label: '每天', name: '每天的账' },
+  { id: 'overview', label: '汇总', name: '经营汇总' }, { id: 'days', label: '每天', name: '每天的账' },
   { id: 'products', label: '商品', name: '商品销量' }, { id: 'expenses', label: '费用', name: '费用分类' },
   { id: 'stock', label: '库存', name: '截止库存' },
 ];
@@ -68,11 +68,11 @@ export default function ReportsPage() {
   function review() { if (scope && data) businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: data.stores.find(s => !s.quality.verified)?.id ?? scope.store.id }); }
   return <Page title='经营概览' loading={page.loading} error={page.error} reload={page.reload}>{scope && data && <View className='reports-page'>
     <View className='reports-filter'>
-      <View className='reports-filter__top'><Text className='reports-section-title'>{data.stores.length === 1 ? data.stores[0]!.name : '所选 ' + data.stores.length + ' 家店'}</Text><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '换日期或门店'}</Button></View>
+      <View className='reports-filter__top'><Text className='reports-section-title'>{data.stores.length === 1 ? data.stores[0]!.name : '所选 ' + data.stores.length + ' 家店'}</Text><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店与日期'}</Button></View>
       <Text className='reports-caption'>{data.filter.start} 至 {data.filter.end}</Text>
       <View className='reports-shortcuts'>{(['today', 'week', 'month'] as const).map((v, i) => <Button key={v} className={'reports-period' + (isQuick(v) ? ' reports-period--selected' : '')} selected={isQuick(v)} onClick={() => quick(v)}>{['今天', '近7天', '本月'][i]}</Button>)}</View>
       {custom && <View className='ledger-section reports-filter__fields'>
-        <DateField label='从哪天开始看' value={start} onChange={setStart} max={today()} /><DateField label='看到哪一天' value={end} onChange={setEnd} max={today()} />
+        <DateField label='从哪天开始看' value={start} onChange={setStart} max={today()} /><DateField label='截止日期' value={end} onChange={setEnd} max={today()} />
         <Consent checked={!ids} onChange={checked => setIds(checked ? undefined : data.filter.storeIds)}>全部已授权门店</Consent>
         {data.availableStores.map(s => <Consent key={s.id} checked={!ids || ids.includes(s.id)} onChange={checked => { const current = ids ?? data.availableStores.map(v => v.id); setIds(checked ? [...current, s.id] : current.filter(v => v !== s.id)); }}>{s.name}</Consent>)}
         <Button className='auth-page__action' onClick={() => apply({ start, end, ...(ids ? { storeIds: ids } : {}) })}>查看这些账目</Button>{validation && <Feedback kind='error' title={validation} />}
@@ -112,7 +112,7 @@ export default function ReportsPage() {
     </>}
     {view === 'days' && <View className='reports-section'><Text className='reports-caption'>费用按月分到每天，库存余额不能累加。</Text>{data.daily.map(d => <Card key={d.date} title={d.date} onClick={() => apply({ ...data.filter, start: d.date, end: d.date })}><View className='ledger-detail'><Text>净营业额 {amount(d.metrics.netSales)} · 利润 {amount(d.metrics.profit)}</Text><Text className='reports-caption'>原料 ¥{d.metrics.consumption} · 费用 ¥{d.metrics.expenses} · 截止库存 {d.metrics.hasStock ? '¥' + d.metrics.stockValue : '尚未记录'}</Text></View></Card>)}</View>}
     {view === 'products' && <View className='reports-section'><Text className='reports-caption'>日汇总营业额不推算商品销量。</Text>{data.products.length === 0 && <Feedback kind='empty' title='还没有记录到具体商品' />}{data.products.map(s => <Card key={s.itemId + s.name + s.unitName} title={s.name}><Text>已记销售 ¥{s.gross} · 数量 {s.quantityComplete ? s.quantity + ' ' + s.unitName : '未完整记录'}</Text></Card>)}<Text className='reports-caption'>未分到商品的营业额 ¥{data.unassignedSales}</Text><Text className='reports-caption'>未分到商品的退款 ¥{data.unassignedRefunds}</Text></View>}
-    {view === 'expenses' && <View className='reports-section'><Text className='reports-caption'>暂估和更正已计入，付款不重复计费。</Text>{data.categories.length === 0 && <Feedback kind='empty' title='这段日期还没有费用记录' />}{data.categories.map(c => <Card key={c.name} title={c.name}><Text className='reports-store-profit'>¥{c.amount}</Text></Card>)}<Button className='access-page__card' onClick={() => entries('EXPENSE')}>看费用来源与票据</Button></View>}
+    {view === 'expenses' && <View className='reports-section'><Text className='reports-caption'>暂估和更正已计入，付款不重复计费。</Text>{data.categories.length === 0 && <Feedback kind='empty' title='这段日期还没有费用记录' />}{data.categories.map(c => <Card key={c.name} title={c.name}><Text className='reports-store-profit'>¥{c.amount}</Text></Card>)}<Button className='access-page__card' onClick={() => entries('EXPENSE')}>查看费用来源与票据</Button></View>}
     {view === 'stock' && <View className='reports-section'><Text className='reports-caption'>截止 {data.filter.end} 的账面库存，非实际盘点。</Text>{data.stocks.length === 0 && <Feedback kind='empty' title='还没有库存记录' />}{data.stocks.map(s => <Card key={s.storeId + s.itemId} title={s.name}><View className='ledger-detail'><Text className='reports-caption'>{s.storeName}</Text><Text>{s.quantity} {s.unitName} · 价值 ¥{s.value}</Text></View></Card>)}</View>}
 
     <View><Button className='reports-disclosure' expanded={versions} onClick={() => setVersions(!versions)}><Text>结账记录与说明</Text><Text className='reports-toggle-label'>{versions ? '收起' : '展开'}</Text></Button>{versions && <View className='reports-section reports-expanded'>
