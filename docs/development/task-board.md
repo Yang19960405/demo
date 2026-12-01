@@ -10,10 +10,11 @@
 
 - [x] UI-ALL.TECH/CODE — 38路由按“核心结果→具体待办→按需详情”统一；共用Details和平台展开状态，主金额/主动作明确，首页分组，渠道入口直达，低频历史/管理收起。[逐模块说明与总览](../design/usability-20261201-all-pages/README.md)。
 - [x] UI-ALL.VERIFY-LOCAL — 53条隔离MySQL浏览器检查（含38路由×3种宽度）、23条基础交互、10条客户端、类型/H5/微信构建及7个原生组件核验通过；最后资金授权文案6条重复复验通过，不重复加总。截图与机器记录见上方交接；没有将历史235项和本轮检查混加。
-- [ ] UI-ALL.PRODUCTION — 尚未获得本轮新发布指令，未发布；微信手机与实际人员试用继续待验收。
+- [x] UI-ALL.PRODUCTION — 按用户本轮“发布一下”完成ledger-24-4207c4cbdaa1，12月1日11:53:26北京时间healthy，命令返回0；网页/API准确SHA、live/ready和新版分包CSS已核验200，见[发布记录](../design/usability-20261201-all-pages/release.md)。微信手机与实际人员试用继续待验收。
 - [x] DELIVERY-SPLIT.CODE — frontend/backend/all成品、指纹与基线门禁、独立SHA、组件回退与目录保留、一份工作流和三个明确命令已实现。[发布边界](../deployment/split-releases.md)。
 - [x] DELIVERY-SPLIT.VERIFY-LOCAL — 46条工具/协议/分类检查、4条命令检查通过；需成品的1条原生演练在单独真实PM2/MySQL/Nginx运行中通过。前端/后端/联合成品分别烟测通过，前端API PID/数据库不动、后端网页inode不动、启动失败恢复通过；[机器记录](../deployment/split-release-validation.json)。生产启用不一并勾选。
-- [ ] DELIVERY-SPLIT.PRODUCTION — 旧服务器需一次明确的联合兼容升级；不把它藏在仅前端操作内，不要求重复手工安装。当前生产ledger-20不变。
+- [x] DELIVERY-SPLIT.COMPAT-UPGRADE.PRODUCTION — 本次已说明后执行一次联合兼容升级，复用CI成品，ledger-24 healthy；业务后端/迁移未变化，发布器已随完整包更新，不要求手工安装。
+- [ ] DELIVERY-SPLIT.FRONTEND-PRODUCTION — 下一次实际纯UI更新只发frontend并核验独立版本；不为验收制造无关生产改动。
 
 
 ## CI/CD一条指令发布（2026年11月30日实现）

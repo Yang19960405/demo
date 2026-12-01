@@ -345,7 +345,7 @@
     }
   ],
   "date": "2026-12-01",
-  "productionDeployed": false,
+  "productionDeployed": true,
   "screenshotKind": "390x844 viewport; synthetic fixtures",
   "functionalBrowserTests": {
     "passed": 53,
@@ -374,5 +374,8 @@
     }
   },
   "realDeviceVerified": false,
-  "source": "local working tree; source commit will be built again in GitHub CI"
+  "source": "committed code passed GitHub CI; production evidence is separate from synthetic screenshots",
+  "productionAcceptance": "release.json",
+  "sourceCommit": "4207c4cbdaa139a750dec011e231cd3339488996",
+  "sourceCiRun": 46565137769
 }

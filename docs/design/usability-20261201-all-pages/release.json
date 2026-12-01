@@ -1,0 +1,49 @@
+{
+  "origin": "http://123.56.156.229",
+  "sha": "4207c4cbdaa139a750dec011e231cd3339488996",
+  "verifiedAt": "2026-12-01T03:55:05.413496+00:00",
+  "checks": {
+    "/version.json": {
+      "http": 200,
+      "sha": "4207c4cbdaa139a750dec011e231cd3339488996"
+    },
+    "/api/v1/health/version": {
+      "http": 200,
+      "sha": "4207c4cbdaa139a750dec011e231cd3339488996"
+    },
+    "/api/v1/health/live": {
+      "http": 200,
+      "status": "ok"
+    },
+    "/api/v1/health/ready": {
+      "http": 200,
+      "status": "ready"
+    }
+  },
+  "page": 200,
+  "styleAssets": [
+    {
+      "path": "/css/208.css",
+      "http": 200,
+      "markers": [
+        ".ledger-home-tasks .ledger-task",
+        ".ledger-nav-list",
+        ".ui-details__toggle"
+      ]
+    }
+  ],
+  "productionDeployed": true,
+  "releaseId": "ledger-24-4207c4cbdaa1",
+  "deploymentId": 8185642857,
+  "target": "all",
+  "compatibilityUpgrade": true,
+  "cliExitCode": 0,
+  "ciSourceRun": 46565137769,
+  "publishRun": 46571076099,
+  "publishUrl": "https://github.com/Yang19960405/demo/actions/runs/46571076099",
+  "healthyAt": "2026-12-01T11:53:26+08:00",
+  "previousSha": "bce413d0e2543b578e7a5ab4033b4c8132ce410f",
+  "reusedSuccessfulCandidate": true,
+  "businessBackendAndMigrationsChanged": false,
+  "frontendOnlyProductionRelease": "not performed; next actual UI change uses frontend target"
+}

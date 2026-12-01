@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "productionDeployed": false,
+  "productionDeployed": true,
   "localSyntheticRehearsal": true,
   "unitChecks": {
     "passed": 46,
@@ -36,5 +36,12 @@
     }
   },
   "localPackagesNote": "Smoke packages used local working-tree outputs stamped with the pre-task SHA for isolated fixtures, not a production candidate. Trusted CI rebuilds the committed source before any publication.",
-  "productionCompatibilityUpgrade": "pending explicit all release; no reinstallation required"
+  "productionCompatibilityUpgrade": {
+    "status": "healthy",
+    "releaseId": "ledger-24-4207c4cbdaa1",
+    "sha": "4207c4cbdaa139a750dec011e231cd3339488996",
+    "deploymentId": 8185642857,
+    "acceptance": "../design/usability-20261201-all-pages/release.json"
+  },
+  "frontendOnlyProductionRelease": "pending next actual UI change"
 }
