@@ -88,6 +88,81 @@ test('all configured routes render synthetic records at phone and desktop widths
  const more=page.getByRole('button',{name:'更多操作',exact:true});await expect(more).toHaveAttribute('aria-expanded','false');
  await expect(page.getByRole('button',{name:'取消草稿',exact:true})).toHaveCount(0);
  await more.click();await expect(more).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('button',{name:'取消草稿',exact:true})).toBeVisible();
- await f.go(page,'store-home');await page.getByRole('button',{name:'售卖渠道与扣点',exact:true}).click();await expect(page.getByRole('button',{name:'添加售卖渠道',exact:true})).toBeVisible();
+ await f.go(page,'store-home');await page.getByRole('button',{name:'管理',exact:true}).click();await page.getByRole('button',{name:'售卖渠道与扣点',exact:true}).click();await expect(page.getByRole('button',{name:'添加售卖渠道',exact:true})).toBeVisible();
  await mkdir(evidence,{recursive:true});await writeFile(evidence+'/coverage.json',JSON.stringify({synthetic:true,routes:results},null,2));
+});
+
+
+test('workspace categories stay reachable at mobile widths and add real material and product records in two steps', {timeout:120000}, async t => {
+ const f=await reportUi(t,reportsFixture,evidence),page=f.page;
+ assert.equal((await f.req('/units',{name:'公斤',requestId:crypto.randomUUID()})).status,200);await f.go(page,'store-home');
+ const nav=page.locator('.workspace-tabs');
+ await expect(nav.getByRole('button')).toHaveCount(5);
+ await expect(page.getByRole('button',{name:'添加原料',exact:true})).toHaveCount(0);
+ for(const width of [320,390,1280]){
+  await page.setViewportSize({width,height:844});
+  for(const name of ['首页','记账','货品','报表','管理']){
+   const button=nav.getByRole('button',{name,exact:true});await button.click();
+   await expect(button).toHaveAttribute('aria-pressed','true');
+   const box=await button.boundingBox();assert.ok(box&&box.width>=44&&box.height>=48&&box.y>=0&&box.y+box.height<=845);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+   await expect(page.locator('.ledger-home-title')).toBeInViewport();
+  }
+ }
+ assert.equal(await f.db.document.count({where:{orgId:f.org.orgId}}),0,'Switching categories must never create drafts');
+ await page.setViewportSize({width:390,height:844});
+ for(const [tab,file] of [['首页','navigation-home'],['记账','navigation-ledger'],['货品','navigation-goods'],['报表','navigation-reports'],['管理','navigation-manage']] as const){
+  await nav.getByRole('button',{name:tab,exact:true}).click();await expect(nav.getByRole('button',{name:tab,exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('.ledger-home-title')).toBeInViewport();await expect.poll(()=>page.locator('.workspace').evaluate(e=>Math.max(e.closest('.taro_page')?.scrollTop??0,window.scrollY))).toBe(0);await expect(nav.getByRole('button',{name:tab,exact:true})).toHaveCSS('background-color','rgb(255, 241, 232)');await page.screenshot({path:evidence+'/'+file+'.png',animations:'disabled'});
+ }
+ await nav.getByRole('button',{name:'货品',exact:true}).click();
+ for(const [kind,label,name] of [['MATERIAL','添加原料','导航原料'],['PRODUCT','添加商品','导航商品']] as const){
+  await page.getByRole('button',{name:label,exact:true}).click();
+  await expect(page).toHaveURL(new RegExp('kind='+kind));
+  await page.getByLabel('名称（必填）',{exact:true}).fill(name!);
+  await page.getByRole('button',{name:/^基本单位/}).click();await page.getByRole('button',{name:'公斤',exact:true}).click();await page.getByRole('button',{name:'确定选择',exact:true}).click();
+  await page.getByRole('button',{name:'保存资料',exact:true}).click();await expect(page).toHaveURL(/&id=/);
+  assert.equal((await f.db.catalogItem.findFirstOrThrow({where:{orgId:f.org.orgId,name:name!}})).kind,kind);
+  await page.getByRole('button',{name:'返回',exact:true}).click();await expect(nav.getByRole('button',{name:'货品',exact:true})).toHaveAttribute('aria-pressed','true');
+ }
+ await page.getByRole('button',{name:'原料档案',exact:true}).click();await expect(page.getByRole('button',{name:/^导航原料/})).toBeVisible();
+ await page.getByRole('button',{name:'返回',exact:true}).click();
+ await page.getByRole('button',{name:'商品档案',exact:true}).click();await expect(page.getByRole('button',{name:/^导航商品/})).toBeVisible();
+});
+
+test('workspace navigation follows server roles, independent grants, revocation and disabled-store permissions', {timeout:120000}, async t => {
+ const f=await reportUi(t,reportsFixture,evidence);
+ for(const role of ['MANAGER','STAFF','SHAREHOLDER'] as const){
+  const user=await f.member(role);let page=await f.pageFor(user);await f.go(page,'store-home');let nav=page.locator('.workspace-tabs');
+  await expect(nav.getByRole('button',{name:'管理',exact:true})).toHaveCount(0);
+  await expect(nav.getByRole('button',{name:'我的',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'待审核单据',exact:true})).toHaveCount(role==='MANAGER'?1:0);
+  await expect(page.getByRole('button',{name:'采购登记',exact:true})).toHaveCount(role==='SHAREHOLDER'?0:1);
+  await nav.getByRole('button',{name:'货品',exact:true}).click();
+  for(const name of ['添加原料','添加商品','原料档案','商品档案','计量单位','登记期初库存'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'库存查询',exact:true})).toBeVisible();
+  await nav.getByRole('button',{name:role==='SHAREHOLDER'?'账目':'记账',exact:true}).click();
+  for(const name of ['收付款与超市结算','供应商账目','收付款账户','结账核对','工资登记'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
+  await nav.getByRole('button',{name:'报表',exact:true}).click();await expect(page.getByRole('button',{name:'导出账目',exact:true})).toHaveCount(0);
+  await nav.getByRole('button',{name:'我的',exact:true}).click();
+  for(const name of ['成员与邀请','售卖渠道与扣点','管理门店资料','复核设置','基础资料与扣费'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
+  await page.screenshot({path:evidence+'/navigation-'+role.toLowerCase()+'.png',animations:'disabled'});
+  if(role==='MANAGER'){
+   const path='/orgs/'+f.org.orgId+'/members/'+user.memberId;
+   const changes={memberName:'测试店长',role:'MANAGER',status:'ACTIVE',version:1,grants:[{storeId:f.org.storeId,canViewPayrollDetails:true,canExport:true}]};
+   assert.equal((await f.request(path,changes,f.token,'PATCH')).status,200);
+   await page.reload();await nav.getByRole('button',{name:'报表',exact:true}).click();await expect(page.getByRole('button',{name:'导出账目',exact:true})).toBeVisible();
+   await nav.getByRole('button',{name:'记账',exact:true}).click();await expect(page.getByRole('button',{name:'工资登记',exact:true})).toBeVisible();
+   assert.equal((await f.request(path,{...changes,version:2,role:'SHAREHOLDER',grants:[{storeId:f.org.storeId,canViewPayrollDetails:false,canExport:false}]},f.token,'PATCH')).status,200);
+   await page.reload();await expect(nav.getByRole('button',{name:'账目',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'采购登记',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'待审核单据',exact:true})).toHaveCount(0);
+   await nav.getByRole('button',{name:'报表',exact:true}).click();await expect(page.getByRole('button',{name:'导出账目',exact:true})).toHaveCount(0);
+  }
+  await f.go(page,'catalog-edit',{kind:'MATERIAL'});await expect(page.getByText('当前没有管理权限，请联系负责人',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'保存资料',exact:true})).toHaveCount(0);
+  const denied=await f.request(f.catalog+'/items',{requestId:crypto.randomUUID(),kind:'MATERIAL',name:'越权货品',baseUnitId:f.unit.id,referencePrice:null,units:[{unitId:f.unit.id,factor:'1'}]},user.tokens.accessToken);assert.equal(denied.status,403);
+  await page.context().close();
+ }
+ const result=await f.request('/orgs/'+f.org.orgId+'/stores/'+f.org.storeId,{name:'已停用测试店',location:'',managerName:'',businessDayStart:'00:00',status:'DISABLED',version:1},f.token,'PATCH');assert.equal(result.status,200);
+ await f.go(f.page,'store-home');await expect(f.page.getByText('门店已停用，仅可查看历史记录。',{exact:true})).toBeVisible();await f.page.getByRole('button',{name:'货品',exact:true}).click();
+ for(const name of ['添加原料','添加商品','登记期初库存','计量单位'])await expect(f.page.getByRole('button',{name,exact:true})).toHaveCount(0);
+ await expect(f.page.getByRole('button',{name:'原料档案',exact:true})).toBeVisible();
+ await f.page.screenshot({path:evidence+'/navigation-disabled.png',animations:'disabled'});
 });

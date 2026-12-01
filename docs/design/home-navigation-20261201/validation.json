@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "productionDeployed": false,
+  "runtimeScope": "frontend",
+  "configuredRoutes": 38,
+  "widths": [
+    320,
+    390,
+    1280
+  ],
+  "localFullBrowser": {
+    "tests": 55,
+    "pass": 54,
+    "fail": 1,
+    "note": "Initial run; remaining permissions test used an invalid re-entry setup, corrected without changing authorization rules."
+  },
+  "finalNavigationRegression": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "covers": [
+      "all 38 routes at 3 widths",
+      "real MATERIAL and PRODUCT saves from goods tab",
+      "return preserves category",
+      "OWNER/MANAGER/STAFF/SHAREHOLDER display",
+      "independent payroll and export grants",
+      "role and grant revocation",
+      "direct-page and API denial",
+      "disabled store"
+    ]
+  },
+  "h5Basic": {
+    "tests": 23,
+    "pass": 23
+  },
+  "miniappTypes": "passed",
+  "testTypes": "passed",
+  "h5Build": "passed with existing bundle-size warning",
+  "wechatBuild": "passed; 7 native components verified",
+  "designDetectorFindings": 0,
+  "physicalWechatDevice": "not verified"
+}

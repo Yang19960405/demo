@@ -6,6 +6,12 @@
 
 [整体架构工作页](../architecture/overall-architecture.md) · [分模块技术方案](../architecture/modules/README.md) · [UI模块与职责](module-plan.md) · [设计分包](../design/ui-v1/modules/README.md)
 
+## 首页分类导航（2026-12-01）
+
+- [x] NAV.CODE — 底部五分类、货品新增直达、按服务端权限显示；保留原有流程。[交接](../design/home-navigation-20261201/README.md)。
+- [x] NAV.VERIFY-LOCAL — 38路由三宽度、真实货品新增/返回与四角色权限覆盖；原完整集54/55后修正剩余权限测试流程，3条相关复验全部通过。23条基础H5、类型和双端构建通过，详见交接，重复不加总。
+- [ ] NAV.PRODUCTION — 本轮未发布；明确发布时仅frontend。
+
 ## 专业文案统一（2026-12-01）
 
 - [x] COPY.CODE — 所有现有页面的内置问句和聊天式标签改为专业字段/动作；统一规则写入最高产品约定。[交接与截图](../design/professional-copy-20261201/README.md)。
