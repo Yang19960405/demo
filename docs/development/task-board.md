@@ -4,7 +4,7 @@
 
 - [x] LOADING-TABS.CODE — 首屏列表/表单/报表骨架、首页分类保留内容、报表同组织筛选局部更新及乱序保护；权限失效清空、编辑器资源隔离保持。[交接与截图](../design/loading-tabs-20261202/README.md)。
 - [x] LOADING-TABS.VERIFY — 类型/构建、42条不同范围浏览器检查与57条真实MySQL浏览器通过，含新增7条慢网/切换/撤权回归；初次本地API未启动的5条环境失败及复验保留记录，重复不加总。
-- [ ] LOADING-TABS.PRODUCTION — 本地改动，尚未提交/推送/发布；未来核对基线后只发frontend，现网ledger-38未变。
+- [x] LOADING-TABS.PRODUCTION — 用户明确“发布”后，仅frontend的ledger-42/Deployment8222756724于12月2日18:12:48北京时间healthy，命令返回0；公网前端c561aee、后端保持8d02e29，新骨架CSS/首页/报表资源与匿名移动登录均通过。183,532字节成品复用，无后端/数据库更新。[发布记录](../design/loading-tabs-20261202/release.md)。
 
 ## 费用录入样式修订（2026-12-02）
 

@@ -5,7 +5,7 @@
 > 1.添加一些骨架屏
 > 2.我切换一些tab的时候。会全局刷新。体验很不好
 
-这轮仅修改 Web 前端及相应浏览器检查，没有更换组件、添加依赖、改变接口或迁移。本地交付，尚未提交、推送或发布；生产仍为已验收的 ledger-38。
+这轮仅修改 Web 前端及相应浏览器检查，没有更换组件、添加依赖、改变接口或迁移。随后用户明确“发布”，已于12月2日18:12:48北京时间完成仅frontend的ledger-42上线；公网前端c561aee，后端保持8d02e29，新资源与匿名移动登录核验通过，见[发布记录](release.md)。
 
 ## 实际行为
 
@@ -30,4 +30,4 @@
 
 截图：[首页加载390](screenshots/loading-390.png)、[报表局部更新390](screenshots/report-updating.png)、[小屏](screenshots/loading-320.png)、[桌面](screenshots/loading-1280.png)。机器记录见[verification.json](verification.json)。
 
-发布边界：本次没有运行发布命令；后续用户要求发布时先核对真实线上基线，纯前端范围使用 `pnpm release:frontend`，保持后端与数据库。
+发布边界：已执行`pnpm release:frontend`并返回0，复用CI通过的183,532字节网页成品；保持后端与数据库。本地原始验证记录保留验证时点，最新生产证据见[production-status.json](production-status.json)。
