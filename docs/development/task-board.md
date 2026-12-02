@@ -4,13 +4,13 @@
 
 - [x] NAV-SHELL.CODE — 紧凑明细入口/简洁文案、业务页持续底部导航、分类任务返回轨迹与直达上级、保存区避让、提交锁定；保留权限及财务草稿隔离。[交接与截图](../design/navigation-layout-20261202/README.md)。
 - [x] NAV-SHELL.VERIFY — 前后端类型检查、前端生产构建、48条浏览器（42既有+6新增）、57条真实MySQL业务浏览器、10条客户端通过；查看320/390实际截图，行为回归覆盖1280，无横向溢出。微信真机未复验。
-- [ ] NAV-SHELL.PRODUCTION — 与上一轮圆角修订一起保留本地，未提交/推送/发布，现网ledger-42；运行改动仅前端。
+- [x] NAV-SHELL.PRODUCTION — 用户授权后，仅frontend的ledger-45/Deployment8226316628于12月2日20:49:48北京时间healthy，命令返回0；前端575a155、后端仍8d02e29，健康/实际导航和报表资源/匿名移动登录已核验。CI验证成品187,697字节复用，无重发。[发布记录](../design/navigation-layout-20261202/release.md)。
 
 ## 圆角与边距修订（2026-12-02）
 
 - [x] SPACING-RADIUS.CODE — 修复门店对比卡片与平台按钮样式冲突，分类弹层独立圆角选项组、统一留白及单次安全区；保留原组件/流程。[交接与前后对照](../design/spacing-radius-20261202/README.md)。
 - [x] SPACING-RADIUS.VERIFY — 前端类型/生产构建、42条浏览器与57条真实MySQL业务浏览器通过；390/320/1280实际截图已查看，短视口正文可滚动、标题不收缩，原选择/取消/焦点/权限保持。微信真机尚未复验。
-- [ ] SPACING-RADIUS.PRODUCTION — 本地修订，未提交/推送/发布，现网ledger-42保持；后续核对基线后只发frontend。
+- [x] SPACING-RADIUS.PRODUCTION — 随ledger-45仅前端发布，20:49:48北京时间healthy；实际分类分组CSS与公网版本核验通过，后端保持8d02e29。[发布记录](../design/navigation-layout-20261202/release.md)。
 
 ## 骨架屏与 Tab 连续交互（2026-12-02）
 
