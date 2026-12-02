@@ -65,6 +65,7 @@ test('real Taro UI → NestJS → isolated MySQL: create store, invite sharehold
   const reader = await pageFor(shareholder.tokens); await reader.goto(`${origin}/#/pages/stores/index`);
   await expect(reader.getByRole('button', { name: /原始测试店/ })).toHaveCount(0);
   await reader.getByRole('button', { name: /端到端新店/ }).click();
+  await reader.getByRole('navigation', { name: '功能分类' }).getByRole('button', { name: '账目', exact: true }).click();
   await expect(reader.getByRole('button', { name: '单据记录', exact: true })).toBeVisible();await expect(reader.getByRole('button', { name: /^采购登记/ })).toHaveCount(0);
   await expect(reader.getByRole('button', { name: '管理门店资料', exact: true })).toHaveCount(0);
   await request(`/orgs/${organization.orgId}/members/${memberId}`, { memberName: '测试股东', role: 'SHAREHOLDER', status: 'DISABLED', version: 1, grants: [{ storeId: store.id, canViewPayrollDetails: false, canExport: false }] }, owner.tokens.accessToken, 'PATCH');

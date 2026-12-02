@@ -15,9 +15,25 @@ export function useDidShow(callback: () => void) {
   const latest = useRef(callback); latest.current = callback;
   useEffect(() => {
     latest.current();
+    const route = routeSnapshot();
+    let frame = 0;
+    // Re-entering the same hash URL still needs fresh permissions and data.
+    // Changed routes are remounted by App; coalesce native popstate/hashchange.
+    const reentered = () => {
+      if (routeSnapshot() !== route) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => latest.current());
+    };
     const visible = () => { if (document.visibilityState === 'visible') latest.current(); };
     document.addEventListener('visibilitychange', visible);
-    return () => document.removeEventListener('visibilitychange', visible);
+    window.addEventListener('popstate', reentered);
+    window.addEventListener('hashchange', reentered);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('visibilitychange', visible);
+      window.removeEventListener('popstate', reentered);
+      window.removeEventListener('hashchange', reentered);
+    };
   }, []);
 }
 function navigate(url: string, replace = false, reset = false) {
