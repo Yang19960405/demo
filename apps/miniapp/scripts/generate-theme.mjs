@@ -26,6 +26,7 @@ button:focus-visible { outline: 2px solid var(--color-action); outline-offset: 3
 ::selection { background: var(--color-purchase); color: var(--color-text); }
 @media (prefers-reduced-motion: reduce) { :root { --motion-press: 0ms; } }
 `);
+await mkdir(new URL('../config/', import.meta.url), { recursive: true });
 await writeFile(new URL('../config/theme.generated.json', import.meta.url), JSON.stringify({
   designWidth, deviceRatio: { [designWidth]: 750 / designWidth },
 }, null, 2) + '\n');

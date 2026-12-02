@@ -1,8 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdir, mkdtemp, copyFile, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { defaultTheme, createTheme, dimension, themeVariables } from '../../packages/theme/dist/index.js';
+
+test('theme generation creates its output directories in a clean checkout', async () => {
+  await mkdir('apps/miniapp/.cache', { recursive: true });
+  const root = await mkdtemp('apps/miniapp/.cache/theme-clean-');
+  try {
+    await mkdir(root + '/scripts');
+    await copyFile('apps/miniapp/scripts/generate-theme.mjs', root + '/scripts/generate-theme.mjs');
+    execFileSync('node', [root + '/scripts/generate-theme.mjs']);
+    assert.equal(JSON.parse(await readFile(root + '/config/theme.generated.json', 'utf8')).designWidth, 390);
+    assert.ok((await readFile(root + '/src/styles/theme/generated.h5.scss', 'utf8')).includes(':root'));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
 
 test('platform theme converts logical dimensions once and maps native navigation', async () => {
   execFileSync('node', ['apps/miniapp/scripts/generate-theme.mjs']);
