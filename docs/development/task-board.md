@@ -4,15 +4,15 @@
 
 - [x] EXPENSE-STYLE.CODE — 保留组件，仅调整紧凑分组、层级、图标与展开指示；不改变业务/操作流程。[截图与交接](../design/expense-style-20261202/README.md)。
 - [x] EXPENSE-STYLE.VERIFY — 前端类型与构建、30项既有隔离接口浏览器检查通过；已查看实际手机截图。
-- [ ] EXPENSE-STYLE.PRODUCTION — 尚未发布。
+- [ ] EXPENSE-STYLE.PRODUCTION — ledger-38/Deployment8221120389已排队；20分钟确认超时退出1，17:14外部仍为旧版，等待服务器只读状态。未重发；[发布记录](../design/expense-style-20261202/release.md)。
 
 ## Web 移动端布局改版（2026-12-02）
 
 - [x] WEB-UI.TECH — 用户确认仅参考 ezBookkeeping 前端，暂停小程序；采用 React/Vite、保留现有后端与共享契约，独立主题及原 hash 路由兼容。
 - [x] WEB-UI.CODE — Web 构建入口、38 个现有页面迁移、公共紧凑布局、经营数据首页、货品新增入口、费用金额优先与原权限门禁。[交接](../design/web-ezbookkeeping-20261202/README.md)。
 - [x] WEB-UI.VERIFY-BROWSER — 前端类型/构建、30 条隔离接口浏览器检查及 13 条客户端/主题检查通过，含草稿恢复、失败重试、角色与多尺寸。
-- [ ] WEB-UI.VERIFY-DATABASE — 当前环境没有 Docker/MySQL，完整真实数据库/38 页业务遍历与发布 CI 尚未执行；历史通过结果不代替当前验证。
-- [ ] WEB-UI.PRODUCTION — 未发布；本地改动不代表上线，基线尚含其他待发布后端变更，发布需先核对范围。
+- [x] WEB-UI.VERIFY-DATABASE — 当前运行源码8d02e29完整CI46843963606通过，含57条真实MySQL浏览器（38路由×3宽度、角色撤权与原业务流程）、35条基础浏览器及真实成品/PM2/备份恢复演练；本地重复检查不加总。[证据与发布记录](../design/expense-style-20261202/release.md)。
+- [ ] WEB-UI.PRODUCTION — 用户授权联合发布，已签名ledger-38/Deployment8221120389；20分钟确认超时，旧版正常，服务器状态待取，尚未上线。不把queued或客户端超时冒充服务器明确成功/失败。
 
 
 更新日期：2026年12月1日（全页面精简与独立发布本地验证）。**13已完成，14工程与隔离运维交付已完成；14按最新约10位总使用者收敛，待日常规模与真实环境验收，完整DONE保留。00、02、04、05、06、07、08、10、11、12、13共11/15轮DONE；01真实微信/03手机待验收；09暂缓不计完成。**

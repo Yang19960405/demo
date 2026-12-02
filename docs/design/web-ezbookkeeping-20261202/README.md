@@ -1,6 +1,6 @@
 # Web 前端改版：ezBookkeeping 移动端布局
 
-日期：2026-12-02。代码基线：`746cbae2d9079891af3747ab6bce002fe2b2fec5`；开发目录 `/workspace/store-ledger-web`，分支 `codex/web-ezbookkeeping`。本轮没有提交、推送或发布。
+日期：2026-12-02。代码基线：`746cbae2d9079891af3747ab6bce002fe2b2fec5`；开发目录 `/workspace/store-ledger-web`，分支 `codex/web-ezbookkeeping`。后续用户授权发布：当前运行源码8d02e29已推送master，完整CI46843963606通过；ledger-38已签名排队，服务器上线尚待确认。最新证据以[发布记录](../expense-style-20261202/release.md)为准，下方原本地交付记录保留其验证时点。
 
 ## 用户当前决定
 
