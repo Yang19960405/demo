@@ -1,4 +1,4 @@
-import { Text, View } from '@tarojs/components';
+import { Text, View } from '../../platform/elements';
 import type { FundsAccountRecord, ReconciliationQuote } from '@store-ledger/contracts';
 import { Button, SelectionPanel } from '../ledger/shared';
 import { useState } from 'react';

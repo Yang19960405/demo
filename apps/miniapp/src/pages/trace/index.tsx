@@ -1,7 +1,7 @@
 import { systemLabel } from '../../features/ledger/terminology';
 import Details from '../../components/details';
-import { Text,View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text,View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { TraceQuery } from '@store-ledger/contracts';
 import { traceApi } from '../../services/exports';
 import { openReceipt } from '../../services/files';

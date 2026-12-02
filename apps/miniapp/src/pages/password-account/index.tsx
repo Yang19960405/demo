@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import { createPasswordAccountSchema, resetPasswordSchema } from '@store-ledger/contracts';
 import type { CreatePasswordAccount, StoreProfile } from '@store-ledger/contracts';
 import { passwordApi } from '../../services/password';
@@ -29,7 +29,7 @@ export default function PasswordAccountPage() {
   }
   return <Page title={id ? '设置登录密码' : '添加登录账号'} loading={page.loading} error={page.error} reload={page.reload}>{state && <>{done ? <>
     <View className='auth-page__hero'><Text className='auth-page__heading'>{id ? '密码已设置，旧登录已失效' : '账号已添加，可以登录了'}</Text><Text>登录账号：{form.username}</Text><Text className='auth-page__hint'>请把账号和刚设置的密码私下交给本人。</Text></View>
-    <Button className='auth-page__action' onClick={() => void Taro.redirectTo({ url: `/pages/members/index?orgId=${state.org!.orgId}` })}>返回成员列表</Button>
+    <Button className='auth-page__action' onClick={() => void Browser.redirectTo({ url: `/pages/members/index?orgId=${state.org!.orgId}` })}>返回成员列表</Button>
   </> : !state.data.canReset ? <Text>不能在这里重置负责人或自己的密码；本人请到“我的”修改。</Text> : <>
     <Text className='auth-page__hint'>{id ? `为${state.data.memberName}设置密码；对方需重新登录，门店权限保留。` : '设置账号、身份和可用门店。'}</Text>
     {!id && <Field label='成员称呼' value={form.memberName} placeholder='例如：陈店长、李股东' max={80} disabled={operation.busy} onChange={memberName => change({ memberName })} />}

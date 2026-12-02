@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import { reconciliationDraftSchema, reconciliationSchema } from '@store-ledger/contracts';
 import type { CategoryRecord, FundsAccountRecord, MarketSettlementRecord, ReconciliationInput, ReconciliationQuote, ReconciliationSource } from '@store-ledger/contracts';
 import { financeApi, collectFinancePages } from '../../services/finance';

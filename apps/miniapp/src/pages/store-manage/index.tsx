@@ -1,5 +1,5 @@
-import { Text } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { PageResult, StoreProfile } from '@store-ledger/contracts';
 import { accessApi } from '../../services/access';
 import { Button, navigate, Page, useAccessPage, useOperation } from '../../features/stores/shared';

@@ -1,7 +1,7 @@
 import Details from '../../components/details';
 import { useEffect,useRef,useState } from 'react';
-import { Text,View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text,View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { ExportTaskRecord } from '@store-ledger/contracts';
 import { reportsApi } from '../../services/reports';
 import { exportsApi } from '../../services/exports';

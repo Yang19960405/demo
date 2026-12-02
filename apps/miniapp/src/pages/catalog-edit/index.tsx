@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import type { CatalogBase, CategoryRecord, FieldRecord, ItemRecord, StoreAccess, SupplierRecord, UnitRecord } from '@store-ledger/contracts';
 import { categoryInputSchema, categoryUpdateSchema, fieldInputSchema, fieldUpdateSchema, itemInputSchema, itemUpdateSchema, supplierInputSchema, supplierUpdateSchema, unitInputSchema, unitUpdateSchema } from '@store-ledger/contracts';
 import { Page, Button, Consent, StatusChoices, useAccessPage, useOperation } from '../../features/stores/shared';
@@ -56,7 +56,7 @@ export default function CatalogEditPage() {
     if (state.data.record?.status === 'ACTIVE' && form.status === 'DISABLED' && !await confirmAction({ title: '确认停用资料', content: '历史记录保留，新的录入将不能再选择它。', confirmText: '确认停用', cancelText: '继续编辑' })) return;
     const record = await operation.run(() => catalogApi.save<Model>(state.data.scope.orgId, state.data.scope.store.id, kind, result.data, id));
     if (!record) return; workspace.clearDraft(scope, draftKind); setSaved('资料已保存');
-    if (!id) void Taro.redirectTo({ url: `/pages/catalog-edit/index?orgId=${state.data.scope.orgId}&kind=${kind}&id=${record.id}` });
+    if (!id) void Browser.redirectTo({ url: `/pages/catalog-edit/index?orgId=${state.data.scope.orgId}&kind=${kind}&id=${record.id}` });
     else page.updateData({ ...state.data, record });
   }
   function reload() { if (scope) workspace.clearDraft(scope, draftKind); setForm(null); setSaved(''); void page.reload(); }

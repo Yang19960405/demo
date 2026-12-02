@@ -1,7 +1,7 @@
 import { confirmAction } from '../../services/confirmation';
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import { createStoreSchema, updateStoreSchema } from '@store-ledger/contracts';
 import type { StoreProfile } from '@store-ledger/contracts';
 import { accessApi, operationId, workspace } from '../../services/access';
@@ -33,7 +33,7 @@ export default function StoreEditPage() {
     }
     const result = await operation.run(() => id ? accessApi.updateStore(state.org!.orgId, id, updateStoreSchema.parse(parsed.data)) : accessApi.createStore(state.org!.orgId, createStoreSchema.parse(parsed.data)));
     if (!result) return; workspace.clearDraft(scope, 'store-profile'); setSaved('门店资料已保存');
-    if (!id) { void Taro.redirectTo({ url: `/pages/store-edit/index?orgId=${state.org!.orgId}&id=${result.id}` }); return; }
+    if (!id) { void Browser.redirectTo({ url: `/pages/store-edit/index?orgId=${state.org!.orgId}&id=${result.id}` }); return; }
     page.updateData(result); setForm({ ...form, version: result.version });
   }
   function reload() { if (scope) workspace.clearDraft(scope, 'store-profile'); setForm(null); setSaved(''); void page.reload(); }

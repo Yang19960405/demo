@@ -1,5 +1,7 @@
 # 多店铺经营账目系统
 
+当前前端已切换为 **React + Vite Web**，小程序暂缓。启动 `pnpm install --frozen-lockfile` 后执行 `pnpm dev:web`；构建 `pnpm build:web`。后端仍为现有 NestJS/MySQL，开发时另起 API（默认 3000 端口）。旧目录名 `apps/miniapp` 及 `dist-h5` 保留供发布兼容；它们不表示仍使用 Taro。详情见 [Web 改版交接](docs/design/web-ezbookkeeping-20261202/README.md)。下方原双端说明为历史记录，当前方向以上述交接为准。
+
 面向熟食档口和多店经营的记账系统，供店员记录、财务复核、老板和授权股东看汇总与明细。
 
 当前已实现00工程、01身份本地代码、02门店权限、03自有主题、04配置、05单据复核、06采购库存、07销售、08费用工资、10收付款结算、11日月结更正，以及[12概览报表](docs/development/iter12-reports.md)、[13导出与追溯](docs/development/iter13-exports-trace.md)。235项功能/运维检查及类型/API/微信/H5构建通过；[14部署与恢复交接](docs/development/iter14-release.md)已交付。用户已明确总使用者约10位，按小团队简化方案；旧百万数据/50并发不再是首版门槛。10人日常专项检查、真实微信/手机、生产配置与门店试点仍待验收；09暂缓，14完整DONE保留。[任务清单](docs/development/task-board.md)为唯一进度入口，当前11/15轮DONE。

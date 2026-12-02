@@ -1,5 +1,5 @@
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import type { PageResult, StoreProfile } from '@store-ledger/contracts';
 import { accessApi, workspace } from '../../services/access';
 import { Button, navigate, Page, roleLabels, useAccessPage, useOperation } from '../../features/stores/shared';
@@ -11,7 +11,7 @@ export default function StoresPage() {
     if (!state?.org) return;
     const selected = await operation.run(() => accessApi.storeContext(state.org!.orgId, storeId));
     if (!selected) return; workspace.select(state.context.user.id, { orgId: selected.orgId, storeId: selected.store.id });
-    void Taro.navigateTo({ url: `/pages/store-home/index?orgId=${selected.orgId}` });
+    void Browser.navigateTo({ url: `/pages/store-home/index?orgId=${selected.orgId}` });
   }
   async function more() {
     if (!state?.org || !state.data.nextCursor) return;
@@ -20,7 +20,7 @@ export default function StoresPage() {
   }
   const selected = state ? workspace.selection(state.context.user.id) : null;
   return <Page title='选择门店' error={page.error} loading={page.loading} reload={page.reload}>{state && <>
-    {state.context.memberships.length > 1 && <View className='access-page__group'><Text className='auth-page__heading'>经营组织</Text>{state.context.memberships.map(org => <Button key={org.id} className={`access-page__card${state.org?.id === org.id ? ' access-page__card--selected' : ''}`} onClick={() => void Taro.redirectTo({ url: `/pages/stores/index?orgId=${org.orgId}` })}>{org.organizationName}{org.id === state.org?.id ? ' · 当前' : ''}</Button>)}</View>}
+    {state.context.memberships.length > 1 && <View className='access-page__group'><Text className='auth-page__heading'>经营组织</Text>{state.context.memberships.map(org => <Button key={org.id} className={`access-page__card${state.org?.id === org.id ? ' access-page__card--selected' : ''}`} onClick={() => void Browser.redirectTo({ url: `/pages/stores/index?orgId=${org.orgId}` })}>{org.organizationName}{org.id === state.org?.id ? ' · 当前' : ''}</Button>)}</View>}
     {state.org && <Text className='auth-page__heading'>{state.org.organizationName} · {roleLabels[state.org.role]}</Text>}
     {state.data.items.map(store => <Button key={store.id} className={`access-page__card${selected?.storeId === store.id && selected.orgId === store.orgId ? ' access-page__card--selected' : ''}`} disabled={operation.busy} onClick={() => void select(store.id)}>
       <Text className='auth-page__heading'>{store.name}{selected?.storeId === store.id ? ' · 当前' : ''}</Text><Text>{store.status === 'DISABLED' ? '已停用 · 历史只读' : store.actions.includes('record') ? '可记账' : '只读查看'}</Text>{store.location && <Text className='auth-page__hint'>{store.location}</Text>}

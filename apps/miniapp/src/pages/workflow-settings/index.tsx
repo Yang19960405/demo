@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { WorkflowPolicy } from '@store-ledger/contracts';
 import Consent from '../../components/consent';
 import { documentApi } from '../../services/documents';

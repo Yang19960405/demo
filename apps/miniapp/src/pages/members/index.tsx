@@ -1,7 +1,7 @@
 import { confirmAction } from '../../services/confirmation';
 import { useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import type { InvitationProfile, MemberProfile, PageResult } from '@store-ledger/contracts';
 import { accessApi } from '../../services/access';
 import { Button, navigate, Page, roleLabels, useAccessPage, useOperation } from '../../features/stores/shared';

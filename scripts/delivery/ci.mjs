@@ -12,7 +12,7 @@ try{
  const frontend=process.env.DELIVERY_CHECK_TARGET==='frontend';
  await run('pnpm',['setup:local']);await run('pnpm',['db:up']);if(frontend){
   await run('pnpm',['build:packages']);await run('pnpm',['--filter','@store-ledger/miniapp','typecheck']);await run('pnpm',['test:client']);
-  await run('pnpm',['--filter','@store-ledger/miniapp','build']);await run('pnpm',['--filter','@store-ledger/miniapp','build:h5']);
+  await run('pnpm',['--filter','@store-ledger/miniapp','build:h5']);
   // Compile the existing API only as an isolated browser fixture; it is never shipped in a frontend package.
   await run('pnpm',['--filter','@store-ledger/api','build']);
  }else await run('pnpm',['check']);
@@ -21,7 +21,7 @@ try{
  await run('pnpm',['test:finance:upgrade']);await run('pnpm',['test:closing:upgrade']);await run('node',['scripts/test-reports-upgrade.mjs']);await run('node',['scripts/test-exports-upgrade.mjs']);await run('pnpm',['test:password:upgrade']);
  }
  // Upgrade tests create isolated DBs. The base local API only needs health/config.
- // Use production outputs: taro --watch deletes dist-h5 and would corrupt later packaging.
+ // Serve immutable Vite production outputs while verifying the release candidate.
  serve('node',['--env-file=.env','apps/api/dist/main.js'],'.cache/delivery/api.log');serve('node',['scripts/delivery/serve-h5.mjs'],'.cache/delivery/h5.log');
  await ready('http://127.0.0.1:3000/api/v1/health/live');await ready('http://127.0.0.1:5173/');
  await run('pnpm',['test:h5']);await run('node',['scripts/test-auth-database.mjs','--frontend-ui']);

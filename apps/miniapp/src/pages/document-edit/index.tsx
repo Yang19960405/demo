@@ -1,8 +1,8 @@
 import Details from '../../components/details';
 import { DocumentClosingActions,ReversalNotice } from '../../features/closing/shared';
 import { useEffect, useRef, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import { documentSaveSchema, documentStatusLabels } from '@store-ledger/contracts';
 import type { DocumentAuditRecord, DocumentPreview, DocumentRecord, DocumentSave, FundsAccountRecord, ItemRecord, PurchaseLineRecord, SupplierRecord, WorkflowPolicy } from '@store-ledger/contracts';
 import { allCatalog } from '../../services/catalog';
@@ -26,7 +26,7 @@ export default function DocumentEditPage(){
   const state=page.state,scope=state?.data.scope,data=state?.data.value,row=data?.doc,operation=useOperation(page.report,page.revision,page.clearError);
   const [stored,setStored]=useState<Form|null>(null),[picker,setPicker]=useState<Picker|null>(null),[reason,setReason]=useState(''),[preview,setPreview]=useState<{key:string;pricingKey:string;result:DocumentPreview}|null>(null);
   const [showDate,setShowDate]=useState(false),[showPayment,setShowPayment]=useState(false),[showExtras,setShowExtras]=useState(false),[showAudit,setShowAudit]=useState(false),[showReturn,setShowReturn]=useState(false),[focus,setFocus]=useState(''),[validation,setValidation]=useState('');
-  useEffect(()=>{if(scope&&row&&['SALE','SALE_REFUND','EXPENSE','PAYROLL'].includes(row.type))void Taro.redirectTo({url:'/pages/'+(['EXPENSE','PAYROLL'].includes(row!.type)?'expense-edit':'sales-edit')+'/index?orgId='+encodeURIComponent(scope.orgId)+'&id='+encodeURIComponent(row.id)+'&sourceStoreId='+encodeURIComponent(scope.store.id)});},[scope?.orgId,row?.id]);
+  useEffect(()=>{if(scope&&row&&['SALE','SALE_REFUND','EXPENSE','PAYROLL'].includes(row.type))void Browser.redirectTo({url:'/pages/'+(['EXPENSE','PAYROLL'].includes(row!.type)?'expense-edit':'sales-edit')+'/index?orgId='+encodeURIComponent(scope.orgId)+'&id='+encodeURIComponent(row.id)+'&sourceStoreId='+encodeURIComponent(scope.store.id)});},[scope?.orgId,row?.id]);
   const actionKeys=useRef<Record<string,string>>({});
   const key=scope&&row?[scope.userId,scope.orgId,scope.store.id,row.id].join(':'):'',form=stored?.key===key?stored:null;
   const draftScope=scope?{userId:scope.userId,orgId:scope.orgId,storeId:scope.store.id}:null,kind='document:'+id;
@@ -73,7 +73,7 @@ export default function DocumentEditPage(){
     workspace.clearDraft(draftScope,kind);page.updateData({...state!.data,value:{...data!,doc:result.doc}});
     if(result.error){page.report(result.error);return false;}return true;
   }
-  async function next(){if(!scope||!row)return;const k=key+':next',requestId=actionKeys.current[k]??operationId();actionKeys.current[k]=requestId;const result=await operation.run(()=>documentApi.create(scope.orgId,scope.store.id,{type:row.type,requestId}));if(result){delete actionKeys.current[k];void Taro.redirectTo({url:'/pages/document-edit/index?orgId='+encodeURIComponent(scope.orgId)+'&id='+encodeURIComponent(result.id)});}}
+  async function next(){if(!scope||!row)return;const k=key+':next',requestId=actionKeys.current[k]??operationId();actionKeys.current[k]=requestId;const result=await operation.run(()=>documentApi.create(scope.orgId,scope.store.id,{type:row.type,requestId}));if(result){delete actionKeys.current[k];void Browser.redirectTo({url:'/pages/document-edit/index?orgId='+encodeURIComponent(scope.orgId)+'&id='+encodeURIComponent(result.id)});}}
   const input=form?.input;
   const line=picker?.lineId?input?.lines.find(l=>l.id===picker.lineId):null;
   const item=line?data?.items.find(i=>i.id===line.itemId):null;

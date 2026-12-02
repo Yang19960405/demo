@@ -1,6 +1,6 @@
 import { useRef,useState } from 'react';
-import { Text,View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text,View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { EmployeeRecord,StoreProfile } from '@store-ledger/contracts';
 import { allEmployees,expensesApi,myStores } from '../../services/expenses';
 import { operationId } from '../../services/access';

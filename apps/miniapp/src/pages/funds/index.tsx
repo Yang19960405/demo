@@ -1,7 +1,7 @@
 import Details from '../../components/details';
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { AccountLedger, FinanceAccount, FundsAccountRecord } from '@store-ledger/contracts';
 import { financeApi } from '../../services/finance';
 import { inventoryApi } from '../../services/documents';

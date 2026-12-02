@@ -1,0 +1,17 @@
+{
+  "scope": "Expense page styling and shared disclosure indicator only",
+  "components": "Existing React/HTML components and existing Lucide icons; no Framework7 dependency",
+  "typecheck": "passed",
+  "productionBuild": "passed",
+  "browser": {
+    "startTime": "2026-12-02T08:14:34.055Z",
+    "duration": 18158.697,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "backend": "Isolated HTTP fixtures; no production data or real database used",
+  "businessChanges": false,
+  "published": false
+}

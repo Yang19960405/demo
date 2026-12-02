@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import { createInvitationSchema } from '@store-ledger/contracts';
 import type { CreateInvitation, InvitationIssued, StoreProfile } from '@store-ledger/contracts';
 import { accessApi, managementStores, operationId, workspace } from '../../services/access';
@@ -27,7 +27,7 @@ export default function InvitationPage() {
   }
   async function copy() {
     if (!issued?.invitationCode) return;
-    const value = await operation.run(async () => { await Taro.setClipboardData({ data: issued.invitationCode! }); return true; }); if (value) setCopied(true);
+    const value = await operation.run(async () => { await Browser.setClipboardData({ data: issued.invitationCode! }); return true; }); if (value) setCopied(true);
   }
   return <Page title='邀请新成员' error={page.error} loading={page.loading} reload={page.reload}>{state && form && <>{issued ? <>
     <View className='auth-page__hero'><Text className='auth-page__heading'>{issued.alreadyCreated ? '这个邀请已经创建' : '邀请已创建'}</Text>{issued.invitationCode ? <Text className='access-page__code'>{issued.invitationCode.match(/.{1,4}/g)?.join(' ')}</Text> : <Text>邀请码只显示一次。请返回邀请记录撤销，再重新创建。</Text>}<Text className='auth-page__hint'>24小时内有效，仅能使用一次。请只交给要邀请的人。</Text></View>

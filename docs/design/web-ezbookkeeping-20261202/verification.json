@@ -1,0 +1,200 @@
+{
+  "checkedAt": "2026-12-02T07:55:39.016468+00:00",
+  "baseCommit": "746cbae2d9079891af3747ab6bce002fe2b2fec5",
+  "workingTree": "codex/web-ezbookkeeping; uncommitted changes",
+  "frontendSourceDigestSha256": "730ab278270ac54cd5f2c60f938a0309b456e0a44e2c9ed207e649c7339d2f31",
+  "upstreamLayoutReference": {
+    "repo": "mayswind/ezbookkeeping",
+    "commit": "7e4003b5527e1672cfa9e9299ea57a209856f556"
+  },
+  "productionBuild": {
+    "command": "pnpm build:web",
+    "status": "passed",
+    "output": "apps/miniapp/dist-h5",
+    "totalBytes": 594205,
+    "nativeWechatBuild": false
+  },
+  "typecheck": {
+    "frontend": "passed",
+    "newBrowserTests": "passed; pnpm exec tsc -p tests/e2e/tsconfig.web.json"
+  },
+  "frozenLockfileInstall": "passed; scripts skipped for repeated install check",
+  "clientUnitTests": 10,
+  "themeBoundaryTests": 3,
+  "productionBrowser": {
+    "command": "H5_PREVIEW_URL=http://127.0.0.1:5180 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm exec playwright test tests/e2e/auth-ui.spec.ts tests/e2e/access-ui.spec.ts tests/e2e/components-ui.spec.ts tests/e2e/web-redesign.spec.ts",
+    "backend": "Isolated Playwright HTTP fixtures, not a real database or production server",
+    "stats": {
+      "startTime": "2026-12-02T07:54:18.151Z",
+      "duration": 18443.538,
+      "expected": 30,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "file": "access-ui.spec.ts",
+        "name": "owner selects a store and enters current context with matching scoped selection",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "shareholder sees read-only context and cannot request management pages through direct navigation",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "revoked selected store clears the selection and shows an actionable refusal",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "failed store creation retains input and retries with the same operation key",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "member editor keeps changes on conflict, then reloads authoritative data",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "invitation specifies store/role independently and never saves its secret code in storage",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "member permission cards and controls fit at 320px",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "member permission cards and controls fit at 390px",
+        "status": "expected"
+      },
+      {
+        "file": "access-ui.spec.ts",
+        "name": "member permission cards and controls fit at 1280px",
+        "status": "expected"
+      },
+      {
+        "file": "auth-ui.spec.ts",
+        "name": "Web login is independent of WeChat and never sends a WeChat login request",
+        "status": "expected"
+      },
+      {
+        "file": "auth-ui.spec.ts",
+        "name": "anonymous account page returns to login without displaying account context",
+        "status": "expected"
+      },
+      {
+        "file": "auth-ui.spec.ts",
+        "name": "login is readable without horizontal overflow at 320px",
+        "status": "expected"
+      },
+      {
+        "file": "auth-ui.spec.ts",
+        "name": "login is readable without horizontal overflow at 1280px",
+        "status": "expected"
+      },
+      {
+        "file": "components-ui.spec.ts",
+        "name": "decimal editing preserves precision and rejects scientific notation without coercion",
+        "status": "expected"
+      },
+      {
+        "file": "components-ui.spec.ts",
+        "name": "selection sheet cancels safely, traps focus, handles keyboard and restores focus",
+        "status": "expected"
+      },
+      {
+        "file": "components-ui.spec.ts",
+        "name": "shared controls and sheet fit 320px with enlarged text",
+        "status": "expected"
+      },
+      {
+        "file": "components-ui.spec.ts",
+        "name": "shared controls and sheet fit 390px with enlarged text",
+        "status": "expected"
+      },
+      {
+        "file": "components-ui.spec.ts",
+        "name": "shared controls and sheet fit 1280px with enlarged text",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "home uses live response values and all five functional sections at 320",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "home uses live response values and all five functional sections at 390",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "home uses live response values and all five functional sections at 1280",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "missing sales remain visibly missing instead of becoming zero",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "SHAREHOLDER sees only authorized recording, goods, payroll and export actions",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "STAFF sees only authorized recording, goods, payroll and export actions",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "expense creation, selection, failed submission and retry preserve input and request identity",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "catalog entry is visible above the list, selection sheet returns focus, and browser back works",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "report shortcut still has exactly one selection after the route is replaced",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "both goods creation entries save a real request with the selected unit and retain the goods section on return",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "document list keeps category, date, posting status and exact amount in a compact row",
+        "status": "expected"
+      },
+      {
+        "file": "web-redesign.spec.ts",
+        "name": "browser back cancels a pending destructive confirmation before any update is sent",
+        "status": "expected"
+      }
+    ]
+  },
+  "backendBusinessContractDatabaseChanges": [],
+  "layoutDetector": [],
+  "allChangedDetector": [],
+  "screenshotsContainSyntheticData": true,
+  "notRun": [
+    "Docker/MySQL business integration",
+    "All 38 routes with real database records",
+    "Full delivery CI",
+    "Physical phone and virtual keyboard acceptance",
+    "Production deployment"
+  ],
+  "published": false
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text,View } from '@tarojs/components';
+import { Text,View } from '../../platform/elements';
 import type { ClosingTotals,DocumentRecord,StoreAccess } from '@store-ledger/contracts';
 import { operationId,workspace } from '../../services/access';
 import { documentApi } from '../../services/documents';

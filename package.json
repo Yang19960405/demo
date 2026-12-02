@@ -2,7 +2,7 @@
   "name": "store-ledger-monorepo",
   "version": "0.0.0",
   "private": true,
-  "description": "多店铺经营账目系统：Taro 小程序与 NestJS 后端",
+  "description": "多店铺经营账目系统：React Web 与 NestJS 后端",
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=24 <25",
@@ -11,12 +11,11 @@
   "scripts": {
     "workspace:list": "pnpm -r list --depth -1",
     "build:packages": "pnpm --filter \"./packages/*\" -r build",
-    "build": "pnpm build:packages && pnpm --filter @store-ledger/api build && pnpm --filter @store-ledger/miniapp build && pnpm --filter @store-ledger/miniapp build:h5",
+    "build": "pnpm build:packages && pnpm --filter @store-ledger/api build && pnpm --filter @store-ledger/miniapp build:h5",
     "typecheck": "pnpm build:packages && pnpm -r typecheck",
     "test": "pnpm build:packages && pnpm --filter @store-ledger/api test && node --test tests/foundation/*.test.mjs && pnpm test:client",
     "check": "pnpm typecheck && pnpm test && pnpm build",
     "dev:api": "pnpm build:packages && pnpm --filter @store-ledger/api dev",
-    "dev:miniapp": "pnpm build:packages && pnpm --filter @store-ledger/miniapp dev",
     "dev:h5": "pnpm build:packages && pnpm --filter @store-ledger/miniapp dev:h5",
     "build:h5": "pnpm build:packages && pnpm --filter @store-ledger/miniapp build:h5",
     "test:h5": "playwright test",
@@ -70,7 +69,9 @@
     "delivery:setup": "node scripts/delivery/setup.mjs",
     "release:frontend": "node scripts/delivery/release.mjs --target frontend",
     "release:backend": "node scripts/delivery/release.mjs --target backend",
-    "release:all": "node scripts/delivery/release.mjs --target all"
+    "release:all": "node scripts/delivery/release.mjs --target all",
+    "dev:web": "pnpm build:packages && pnpm --filter @store-ledger/miniapp dev",
+    "build:web": "pnpm build:packages && pnpm --filter @store-ledger/miniapp build:h5"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

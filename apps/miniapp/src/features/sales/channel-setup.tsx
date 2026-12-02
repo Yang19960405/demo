@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text, View } from '@tarojs/components';
+import { Text, View } from '../../platform/elements';
 import type { FeeInput, FeeRecord, StoreAccess } from '@store-ledger/contracts';
 import { feeInputSchema } from '@store-ledger/contracts';
 import Sheet from '../../components/selection-panel/sheet';

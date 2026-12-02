@@ -1,7 +1,7 @@
 import Details from '../../components/details';
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { FeePreviewResult, FeeRecord, PageResult, StoreAccess } from '@store-ledger/contracts';
 import { feeInputSchema, feeReplaceSchema, feePreviewSchema } from '@store-ledger/contracts';
 import { Page, Button, Consent, useAccessPage, useOperation } from '../../features/stores/shared';

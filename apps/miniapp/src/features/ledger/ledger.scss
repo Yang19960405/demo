@@ -7,7 +7,7 @@
 .ledger-note{white-space:pre-wrap;overflow-wrap:anywhere;}
 .ledger-line{display:flex;flex-direction:column;gap:var(--space-regular);border-bottom:1px solid var(--color-border);padding-bottom:var(--space-large);}
 .ledger-home-title,.ledger-context{display:flex;gap:var(--space-small);align-items:center;justify-content:space-between;min-width:0;flex-wrap:wrap;}
-.ledger-home-title>view{display:flex;flex-direction:column;gap:var(--space-small);}
+.ledger-home-title>div{display:flex;flex-direction:column;gap:var(--space-small);}
 .ledger-home-tasks,.ledger-home-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-regular);}
 .ledger-task{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-small);padding:var(--space-large);border-radius:var(--radius-card);text-align:left;color:var(--color-text);font-size:var(--font-secondary);min-height:calc(var(--button-height) * 2);white-space:normal;}
 .ledger-task--purchase{background:var(--color-purchase);}
@@ -54,5 +54,5 @@
 .ledger-editor .ledger-complete, .finance-editor .ledger-complete { gap: var(--space-small); }
 .ledger-meta { font-size: var(--font-secondary); color: var(--color-secondary); }
 .ledger-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-regular); }
-.ledger-metrics > view { display: flex; flex-direction: column; gap: var(--space-small); }
+.ledger-metrics > div { display: flex; flex-direction: column; gap: var(--space-small); }
 .ledger-timeline { display: flex; flex-direction: column; gap: var(--space-small); padding: var(--space-regular) 0; border-bottom: 1px solid var(--color-border); }

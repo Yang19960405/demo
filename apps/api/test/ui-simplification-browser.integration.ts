@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { expect } from '@playwright/test';
 import type { DocumentRecord } from '@store-ledger/contracts';
 import { reportsFixture } from './support/reports-fixture.js';
@@ -17,8 +17,8 @@ test('all configured routes render synthetic records at phone and desktop widths
  const cases:Record<string,Record<string,string>>={
   login:{},account:{},'password-change':{},'password-account':{},help:{},stores:{},'store-home':{},'store-manage':{},'store-edit':{id:f.org.storeId},members:{},'member-edit':{id:membership.id},invitation:{},exports:{},activity:{},trace:{id:sample.purchase.id,kind:'DOCUMENT'},reports:{},'report-entries':{kind:'SALES'},closing:{},correction:{kind:'DOCUMENT',sourceId:sample.sale.id},finance:{},'settlement-edit':{},funds:{},expenses:{month:f.end.slice(0,7)},'expense-edit':{id:expense.id},employees:{},sales:{date:f.end},'sales-edit':{id:sale.id},documents:{},'document-edit':{id:purchaseDraft.id},inventory:{},payables:{},'workflow-settings':{},catalog:{},'catalog-list':{kind:'MATERIAL'},'catalog-edit':{kind:'MATERIAL',id:sample.item.id},'fee-rules':{},components:{},foundation:{}
  };
- const config=await readFile(new URL('../../miniapp/src/app.config.ts',import.meta.url),'utf8');
- assert.deepEqual([...config.matchAll(/'pages\/([^']+)\/index'/g)].map(m=>m[1]).sort(),Object.keys(cases).sort(),'Every configured route must be reviewed');
+ const routes=await readdir(new URL('../../miniapp/src/pages/',import.meta.url),{withFileTypes:true});
+ assert.deepEqual(routes.filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort(),Object.keys(cases).sort(),'Every Vite page route must be reviewed');
  const ready:Record<string,(page:typeof f.page)=>ReturnType<typeof page.locator>>={
 'account':page=>page.getByRole('button',{name:'选择门店',exact:true}),
 'activity':page=>page.getByText('业务隔离测试店',{exact:true}),
@@ -112,7 +112,7 @@ test('workspace categories stay reachable at mobile widths and add real material
  assert.equal(await f.db.document.count({where:{orgId:f.org.orgId}}),0,'Switching categories must never create drafts');
  await page.setViewportSize({width:390,height:844});
  for(const [tab,file] of [['首页','navigation-home'],['记账','navigation-ledger'],['货品','navigation-goods'],['报表','navigation-reports'],['管理','navigation-manage']] as const){
-  await nav.getByRole('button',{name:tab,exact:true}).click();await expect(nav.getByRole('button',{name:tab,exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('.ledger-home-title')).toBeInViewport();await expect.poll(()=>page.locator('.workspace').evaluate(e=>Math.max(e.closest('.taro_page')?.scrollTop??0,window.scrollY))).toBe(0);await expect(nav.getByRole('button',{name:tab,exact:true})).toHaveCSS('background-color','rgb(255, 241, 232)');await page.screenshot({path:evidence+'/'+file+'.png',animations:'disabled'});
+  await nav.getByRole('button',{name:tab,exact:true}).click();await expect(nav.getByRole('button',{name:tab,exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('.ledger-home-title')).toBeInViewport();await expect.poll(()=>page.locator('.workspace').evaluate(e=>Math.max(e.closest('.taro_page')?.scrollTop??0,window.scrollY))).toBe(0);await expect(nav.getByRole('button',{name:tab,exact:true})).toHaveCSS('color','rgb(194, 65, 12)');await page.screenshot({path:evidence+'/'+file+'.png',animations:'disabled'});
  }
  await nav.getByRole('button',{name:'货品',exact:true}).click();
  for(const [kind,label,name] of [['MATERIAL','添加原料','导航原料'],['PRODUCT','添加商品','导航商品']] as const){

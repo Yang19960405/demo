@@ -1,7 +1,7 @@
 import { DocumentClosingActions,ReversalNotice } from '../../features/closing/shared';
 import { useEffect, useRef, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import { documentSaveSchema } from '@store-ledger/contracts';
 import type { DocumentAuditRecord, DocumentPreview, DocumentRecord, DocumentSave, FeeRecord, ItemRecord, SaleInput, SalesContext, SalesPostingRecord, WorkflowPolicy } from '@store-ledger/contracts';
 import { allCatalog } from '../../services/catalog';
@@ -135,7 +135,7 @@ export default function SalesEditPage() {
     async function create(type: 'SALE' | 'SALE_REFUND') { if (!scope || !row)
         return; const k = key + type; const requestId = keys.current[k] ?? operationId(); keys.current[k] = requestId; const result = await operation.run(() => documentApi.create(scope.orgId, scope.store.id, { requestId, type, ...(type === 'SALE_REFUND' ? { sourceDocumentId: row.id } : {}) })); if (result) {
         delete keys.current[k];
-        void Taro.redirectTo({ url: '/pages/sales-edit/index?orgId=' + encodeURIComponent(scope.orgId) + '&id=' + encodeURIComponent(result.id) });
+        void Browser.redirectTo({ url: '/pages/sales-edit/index?orgId=' + encodeURIComponent(scope.orgId) + '&id=' + encodeURIComponent(result.id) });
     } }
     async function upload(source: ReceiptSource, requestId: string) { if (!scope || !row || !input || !form || !data || !state || !draftScope)
         return false; const result = await operation.run(async () => { const saved = form.dirty ? await documentApi.save(scope.orgId, scope.store.id, row.id, input) : row; try {

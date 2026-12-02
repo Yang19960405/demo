@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import { ChevronLeft } from 'lucide-react';
+import { Text, View } from '../../platform/elements';
+import Browser, { useDidShow } from '../../platform/browser';
 import type { AccessContext, AccessMembership, StoreGrant, StoreProfile } from '@store-ledger/contracts';
 import { roleLabels } from '@store-ledger/contracts';
 import Button from '../../components/platform-button';
@@ -13,7 +14,7 @@ import { accessApi, workspace } from '../../services/access';
 import '../auth/auth.scss';
 import './stores.scss';
 export { Button, Consent, roleLabels };
-export const navigate = (path: string, orgId?: string, id?: string) => void Taro.navigateTo({ url: `/pages/${path}/index${orgId ? '?orgId=' + encodeURIComponent(orgId) : ''}${id ? '&id=' + encodeURIComponent(id) : ''}` });
+export const navigate = (path: string, orgId?: string, id?: string) => void Browser.navigateTo({ url: `/pages/${path}/index${orgId ? '?orgId=' + encodeURIComponent(orgId) : ''}${id ? '&id=' + encodeURIComponent(id) : ''}` });
 export function useAccessPage<T>(orgId: string | undefined, ownerOnly: boolean, load: (context: AccessContext, org: AccessMembership | null) => Promise<T>) {
   const [state, setState] = useState<{ context: AccessContext; org: AccessMembership | null; data: T } | null>(null);
   const [error, setError] = useState(''); const [loading, setLoading] = useState(true);
@@ -24,12 +25,12 @@ export function useAccessPage<T>(orgId: string | undefined, ownerOnly: boolean, 
     setError(errorMessage(failure));
     if (failure instanceof ApiError && ['ACCESS_DENIED', 'AUTH_FORBIDDEN', 'AUTH_SESSION_REVOKED', 'AUTH_UNAUTHENTICATED'].includes(failure.code)) {
       if (identity.current) workspace.clearSelection(identity.current); setState(null);
-      if (!credentials()) void Taro.redirectTo({ url: '/pages/login/index' });
+      if (!credentials()) void Browser.redirectTo({ url: '/pages/login/index' });
     }
   }
   async function reload() {
     const current = ++sequence.current, generation = sessionGeneration(); setLoading(true); setError(''); setState(null);
-    if (!credentials()) { setLoading(false); void Taro.redirectTo({ url: '/pages/login/index' }); return; }
+    if (!credentials()) { setLoading(false); void Browser.redirectTo({ url: '/pages/login/index' }); return; }
     try {
       const context = await accessApi.context();
       if (current !== sequence.current || generation !== sessionGeneration()) return;
@@ -58,9 +59,9 @@ export function useOperation(report: (failure: unknown) => void, revision?: () =
   }
   return { busy, run };
 }
-export function Page({ title, children, error, loading, reload }: { title: string; children?: ReactNode; error?: string; loading?: boolean; reload?: () => void }) {
+export function Page({ title, children, error, loading, reload, showBack = true }: { title: string; children?: ReactNode; error?: string; loading?: boolean; reload?: () => void; showBack?: boolean }) {
   return <View className='auth-page access-page'>
-    <View className='access-page__top'><Button className='access-page__back' onClick={() => void Taro.navigateBack().catch(() => Taro.redirectTo({ url: '/pages/account/index' }))}>返回</Button><Text className='auth-page__title'>{title}</Text></View>
+    <header className='access-page__top'>{showBack && <Button className='access-page__back' accessibleName='返回' onClick={() => void Browser.navigateBack().catch(() => Browser.redirectTo({ url: '/pages/account/index' }))}><ChevronLeft aria-hidden='true' /></Button>}<h1 className='auth-page__title'>{title}</h1></header>
     {loading && <Feedback kind='loading' title='正在读取，请稍候…' />}
     {error && <Feedback kind='error' title={error} {...(reload ? { action: '重新载入', onAction: reload } : {})} />}
     {!loading && children}

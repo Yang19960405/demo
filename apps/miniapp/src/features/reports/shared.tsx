@@ -1,4 +1,4 @@
-import { Text,View } from '@tarojs/components';
+import { Text,View } from '../../platform/elements';
 import type { ReportFilter,ReportMetrics,ReportEntry } from '@store-ledger/contracts';
 import { businessNavigate } from '../ledger/shared';
 export const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);

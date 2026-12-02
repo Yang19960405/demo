@@ -1,4 +1,6 @@
 .ui-details { min-width: 0; width: 100%; border-top: 1px solid var(--color-border); }
 .ui-details__toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-regular); width: 100%; margin: 0; padding: var(--space-small) 0; min-height: var(--touch-target); background: transparent; color: var(--color-text); font-size: var(--font-body); text-align: left; white-space: normal; }
 .ui-details__state { flex-shrink: 0; font-size: var(--font-secondary); color: var(--color-secondary); }
+.ui-details__chevron { flex-shrink: 0; width: 1rem; height: 1rem; color: var(--color-secondary); transition: transform 160ms ease; }
+.ui-details__chevron--open { transform: rotate(180deg); }
 .ui-details__body { display: flex; flex-direction: column; gap: var(--space-regular); padding: var(--space-small) 0 var(--space-regular); min-width: 0; }

@@ -1,7 +1,7 @@
 import { confirmAction } from '../../services/confirmation';
 import { useEffect, useState } from 'react';
-import { Text } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import { Text } from '../../platform/elements';
+import Browser, { useRouter } from '../../platform/browser';
 import { updateMemberSchema } from '@store-ledger/contracts';
 import type { MemberProfile, StoreProfile, UpdateMember } from '@store-ledger/contracts';
 import { accessApi, managementStores, workspace } from '../../services/access';

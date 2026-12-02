@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import Browser from '../../platform/browser';
 import { changePasswordSchema } from '@store-ledger/contracts';
 import PasswordField from '../../components/fields/password-field';
 import Button from '../../components/platform-button';
@@ -16,7 +16,7 @@ export default function PasswordChangePage() {
     if (!input.success) { setError('请填写原密码，新密码需要8—128位'); return; }
     if (newPassword !== confirmation) { setError('两次新密码不一样，请再检查一下'); return; }
     working.current = true; setBusy(true); setError('');
-    try { await passwordApi.change(currentPassword, newPassword); setCurrent(''); setNew(''); setConfirmation(''); forgetCredentials(); await Taro.showToast({ title: '密码已修改，请重新登录', icon: 'none' }); await Taro.reLaunch({ url: '/pages/login/index' }); }
+    try { await passwordApi.change(currentPassword, newPassword); setCurrent(''); setNew(''); setConfirmation(''); forgetCredentials(); await Browser.showToast({ title: '密码已修改，请重新登录', icon: 'none' }); await Browser.reLaunch({ url: '/pages/login/index' }); }
     catch (failure) { setError(errorMessage(failure)); }
     finally { working.current = false; setBusy(false); }
   }

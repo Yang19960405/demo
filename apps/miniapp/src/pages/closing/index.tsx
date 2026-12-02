@@ -1,7 +1,7 @@
 import Details from '../../components/details';
 import { useEffect,useState } from 'react';
-import { Text,View } from '@tarojs/components';
-import Taro,{ useRouter } from '@tarojs/taro';
+import { Text,View } from '../../platform/elements';
+import Browser,{ useRouter } from '../../platform/browser';
 import type { CategoryRecord,ClosingCheck,ClosingPolicyInput,ClosingQuery,ClosingRecord,CorrectionRecord,PageResult } from '@store-ledger/contracts';
 import { closingApi } from '../../services/closing';
 import { allCatalog } from '../../services/catalog';
@@ -25,7 +25,7 @@ export default function ClosingPage(){
  async function confirm(){if(!scope||!check)return;if(!ready){setValidation('请先补齐缺项，明确没有营业或领用时写明原因');return;}const r=await operation.run(()=>closingApi.confirm(scope.orgId,scope.store.id,{requestId:confirmKey,grain,key:periodKey,token:check.token,noTrading,noConsumption:noUsage,declarationReason:reason,acknowledged:true}));if(r)void page.reload();}
  async function savePolicy(){if(!scope||!policy)return;if(!policy.reason.trim()){setValidation('请写明本店结账要求的依据');return;}const r=await operation.run(()=>closingApi.policy(scope.orgId,scope.store.id,policy));if(r){setSettings(false);void page.reload();}}
  async function reopen(){if(!scope||!check)return;if(!reopenReason.trim()){setValidation('请填写重开原因');return;}const r=await operation.run(()=>closingApi.reopen(scope.orgId,scope.store.id,{requestId:reopenKey,grain,key:periodKey,version:check.version,reason:reopenReason}));if(r)void page.reload();}
- function resolve(action:string|null,date?:string){if(!scope)return;if(action==='policy'){setSettings(true);setTimeout(()=>void Taro.pageScrollTo({selector:'#closing-policy',duration:180}),60);return;}if(action==='closing'&&date){businessNavigate('closing',scope.orgId,undefined,{grain:'DAY',key:date});return;}if(action)businessNavigate(action,scope.orgId);}
+ function resolve(action:string|null,date?:string){if(!scope)return;if(action==='policy'){setSettings(true);setTimeout(()=>void Browser.pageScrollTo({selector:'#closing-policy',duration:180}),60);return;}if(action==='closing'&&date){businessNavigate('closing',scope.orgId,undefined,{grain:'DAY',key:date});return;}if(action)businessNavigate(action,scope.orgId);}
  async function moreCorrections(){if(!scope||!data?.corrections.nextCursor||!state)return;const r=await operation.run(()=>closingApi.corrections(scope.orgId,scope.store.id,data.corrections.nextCursor!));if(r)page.updateData({...state.data,value:{...data,corrections:{...r,items:[...data.corrections.items,...r.items]}}});}
  return <Page title='结账与更正' loading={page.loading} error={page.error} reload={page.reload}>{scope&&data&&check&&<View className={!check.closed&&scope.store.actions.includes('close')?'closing-editor':'ledger-section'}>
   <View className='ledger-context'><Text className='auth-page__heading'>{scope.store.name}</Text><Button className='ledger-quiet-button' onClick={()=>setShowDates(!showDates)}>{periodKey} · 修改日期</Button></View>

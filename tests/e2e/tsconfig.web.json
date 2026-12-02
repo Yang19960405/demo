@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "noEmit": true,
+    "paths": { "@store-ledger/contracts": ["../../packages/contracts/src/index.ts"] }
+  },
+  "include": ["web-redesign.spec.ts", "support/web-fixture.ts"]
+}

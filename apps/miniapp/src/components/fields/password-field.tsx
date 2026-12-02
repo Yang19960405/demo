@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View } from '@tarojs/components';
+import { View } from '../../platform/elements';
 import Button from '../platform-button';
 import TextField from './text-field';
 import type { TextFieldProps } from './types';

@@ -1,5 +1,7 @@
 # 项目文档导航
 
+最新前端方向：[2026-12-02 Web 改版与源码对照](design/web-ezbookkeeping-20261202/README.md)。用户已暂停小程序，当前 React + Vite；原双端时点与真实微信验收记录保留，不能覆盖最新决定。
+
 首先遵守[最高优先级交互设计哲学：多展示，少操作](design/interaction-principles.md)，权威提示词位于根目录AGENTS.md。此原则适用于所有现有和后续模块。
 
 最新模块：[14发布、恢复与验收交接](development/iter14-release.md)（按最新10人规模，日常专项与真实条件待验收）、[12经营概览与报表](development/iter12-reports.md)、[13导出、追溯与异常恢复](development/iter13-exports-trace.md)，实际验收状态见唯一任务清单。

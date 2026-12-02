@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Text, View } from '@tarojs/components';
+import { Text, View } from '../../platform/elements';
 import Button from '../../components/platform-button';
 import { checkApi } from '../../services/health';
 import './index.scss';

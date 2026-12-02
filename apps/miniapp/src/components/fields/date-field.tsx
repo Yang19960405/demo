@@ -1,6 +1,7 @@
-import { Picker, Text, View } from '@tarojs/components';
-import '../ui.scss';
+import { useId } from 'react';
 export interface DateFieldProps { label: string; value: string; onChange: (value: string) => void; disabled?: boolean; min?: string; max?: string }
+import '../ui.scss';
 export default function DateField({ label, value, onChange, disabled = false, min = '2000-01-01', max = '2100-12-31' }: DateFieldProps) {
-  return <View className='ui-field'><Text>{label}</Text><Picker mode='date' value={value} start={min} end={max} disabled={disabled} onChange={event => onChange(event.detail.value)}><View className='ui-field__input'>{value || '点击选择日期'}</View></Picker></View>;
+  const id = 'date-' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  return <div className='ui-field'><label htmlFor={id}>{label}</label><input className='ui-field__input' id={id} type='date' value={value} min={min} max={max} disabled={disabled} onChange={event => onChange(event.target.value)} /></div>;
 }

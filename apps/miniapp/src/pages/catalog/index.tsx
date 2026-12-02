@@ -1,5 +1,5 @@
-import { Text } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import { Page, useAccessPage, Button, navigate } from '../../features/stores/shared';
 import { catalogNavigate, selectedCatalogStore } from '../../features/catalog/shared';
 import { catalogLabels } from '../../services/catalog';

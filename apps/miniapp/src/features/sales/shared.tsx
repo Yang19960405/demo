@@ -1,4 +1,4 @@
-import { Text, View } from '@tarojs/components';
+import { Text, View } from '../../platform/elements';
 import type { FieldSnapshot, SaleQuote, SaleRuleSnapshot } from '@store-ledger/contracts';
 import { Button, DateField, DecimalInput, Field } from '../ledger/shared';
 export {CustomFields} from '../ledger/custom-fields';

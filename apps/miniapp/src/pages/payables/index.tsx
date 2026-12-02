@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text, View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import type { FundsAccountRecord, PageResult, PayableRecord, PaymentRecord } from '@store-ledger/contracts';
 import { inventoryApi } from '../../services/documents';
 import { operationId } from '../../services/access';

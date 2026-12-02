@@ -1,5 +1,7 @@
 # Monorepo 结构说明
 
+当前前端：React + Vite，目录 `apps/miniapp` / workspace 名沿用以保持发布和测试路径兼容；`src/main.tsx` 为浏览器入口，`platform/` 提供原生 HTML、Hash 导航、存储与请求；`styles/theme/web.ts` 承接独立主题。小程序入口与平台依赖已从当前构建退出。API、contracts、数据库目录不变。详见 [本轮交接](../design/web-ezbookkeeping-20261202/README.md)，下方 Taro 双端目录叙述是历史阶段。
+
 当前02增量：apps/api/src/modules/access提供统一门禁和管理接口；miniapp/features/stores与7个页面提供选店/门店/成员/邀请场景，services/access和workspace-storage提供真实接口及隔离存储；contracts/access为唯一跨端权限契约；数据库新增规则/审计及增量迁移。见[02交接](../development/iter02-access.md)，下方00时点说明保留历史。
 
 ## 工程选择

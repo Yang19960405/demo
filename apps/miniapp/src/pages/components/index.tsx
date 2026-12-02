@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text, View } from '@tarojs/components';
+import { Text, View } from '../../platform/elements';
 import DecimalInput from '../../components/fields/decimal-input';
 import TextField from '../../components/fields/text-field';
 import Card from '../../components/card';

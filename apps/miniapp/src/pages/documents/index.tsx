@@ -1,6 +1,8 @@
+import Details from '../../components/details';
 import { useRef, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { FileText, ChevronRight, Plus } from 'lucide-react';
+import { Text, View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import { documentTypeSchema } from '@store-ledger/contracts';
 import type { DocumentRecord, DocumentStatus, DocumentType, PageResult } from '@store-ledger/contracts';
 import { documentApi } from '../../services/documents';
@@ -18,14 +20,13 @@ export default function DocumentsPage(){
   const [showCreate,setShowCreate]=useState(false);
   const scope=state?.data.scope;
   return <Page title='单据记录' loading={page.loading} error={page.error} reload={page.reload}>{state&&scope&&<>
-    <Text className='auth-page__heading'>{scope.store.name}</Text>
-    {scope.store.actions.includes('record')&&<Button className='access-page__card' onClick={()=>setShowCreate(!showCreate)}>{showCreate?'收起新增入口':'新增一笔记录'}</Button>}
+    <div className='web-list-header'><h2>{scope.store.name}</h2>{scope.store.actions.includes('record')&&<Button className='web-add-button' onClick={()=>setShowCreate(!showCreate)}><Plus size={16} aria-hidden='true'/>{showCreate?'收起新增入口':'新增记录'}</Button>}</div>
     {showCreate&&scope.store.actions.includes('record')&&<View className='ledger-section'><Text className='auth-page__heading'>单据类型</Text>{(['PURCHASE','CONSUMPTION','PURCHASE_RETURN',...(scope.role==='OWNER'?['STOCK_OPENING' as const]:[])] as DocumentType[]).map(type=><Button key={type} className='access-page__card' disabled={operation.busy} onClick={()=>void create(type)}><Text className='auth-page__heading'>{recordLabel(type)}</Text></Button>)}</View>}
-    <View className='ledger-row'><Button className='auth-page__link' onClick={()=>businessNavigate('inventory',scope.orgId)}>库存查询</Button><Button className='auth-page__link' onClick={()=>businessNavigate('payables',scope.orgId)}>供应商往来</Button></View>
-    {scope.store.actions.includes('configure')&&<Button className='auth-page__link' onClick={()=>businessNavigate('workflow-settings',scope.orgId)}>复核设置</Button>}
     <View className='ledger-row'>{[{id:'',name:'全部记录'},{id:'DRAFT',name:'草稿'},{id:'SUBMITTED',name:'待审核'},{id:'POSTED',name:'已入账'}].map(tab=><Button key={tab.id} className={`access-page__choice${(filterStatus??'')===tab.id?' access-page__card--selected':''}`} disabled={operation.busy} onClick={()=>businessNavigate('documents',scope.orgId,undefined,tab.id?{status:tab.id}:{})}>{tab.name}</Button>)}</View>
-    {!state.data.value.items.length&&<Feedback kind='empty' title='这里还没有记录' detail={scope.store.actions.includes('record')?'点“新增一笔记录”开始填写。':'仅能查看已入账记录，尚未入账的内容不会显示。'}/>}
-    {state.data.value.items.map(row=><Button className='access-page__card' key={row.id} onClick={()=>businessNavigate(['EXPENSE','PAYROLL'].includes(row.type)?'expense-edit':['SALE','SALE_REFUND'].includes(row.type)?'sales-edit':'document-edit',scope.orgId,row.id)}><Text className='auth-page__heading'>{recordLabel(row.type)} · {({DRAFT:'草稿',RETURNED:'待修改',SUBMITTED:'待审核',CANCELLED:'已取消',POSTED:'已入账'})[row.status]}</Text><Text className='auth-page__hint'>{row.businessDate??'日期待填'}{row.data.supplierName?' · '+row.data.supplierName:''}</Text><Text className='ledger-amount'>{row.status==='POSTED'||row.status==='SUBMITTED'&&['PURCHASE','STOCK_OPENING'].includes(row.type)?'¥'+row.total:'金额待核算'}</Text><Text className='auth-page__hint'>{row.data.expense?'费用记录':row.data.sales?row.data.sales.mode==='SUMMARY'?'日汇总':row.data.sales.lines.length+'项商品':row.data.lines.length+'项原料'}</Text>{row.returnReason&&row.status==='RETURNED'&&<Text>退回原因：{row.returnReason}</Text>}</Button>)}
+    {!state.data.value.items.length&&<Feedback kind='empty' title='这里还没有记录' detail={scope.store.actions.includes('record')?'选择“新增记录”开始填写。':'仅能查看已入账记录，尚未入账的内容不会显示。'}/>}
+    <div>{state.data.value.items.map(row=><Button className='web-list-row' key={row.id} onClick={()=>businessNavigate(['EXPENSE','PAYROLL'].includes(row.type)?'expense-edit':['SALE','SALE_REFUND'].includes(row.type)?'sales-edit':'document-edit',scope.orgId,row.id)}><span className='web-list-row__icon'><FileText aria-hidden='true'/></span><span className='web-list-row__body'><span className='web-list-row__name'>{row.data.expense?.snapshot.categoryName||row.data.expense?.snapshot.employeeName||recordLabel(row.type)} <span className='web-badge'>{({DRAFT:'草稿',RETURNED:'待修改',SUBMITTED:'待审核',CANCELLED:'已取消',POSTED:'已入账'})[row.status]}</span></span><span className='web-list-row__meta'>{recordLabel(row.type)} · {row.businessDate??'日期待填'}{row.data.supplierName?' · '+row.data.supplierName:''}</span>{row.returnReason&&row.status==='RETURNED'&&<span className='ui-field__error'>退回原因：{row.returnReason}</span>}</span><span className='web-list-row__value'>{row.status==='POSTED'||row.status==='SUBMITTED'&&['PURCHASE','STOCK_OPENING'].includes(row.type)?'¥'+row.total:'待核算'}</span><ChevronRight className='ui-card__chevron' aria-hidden='true'/></Button>)}</div>
+    <Details title='更多操作'><View className='ledger-row'><Button className='auth-page__link' onClick={()=>businessNavigate('inventory',scope.orgId)}>库存查询</Button><Button className='auth-page__link' onClick={()=>businessNavigate('payables',scope.orgId)}>供应商往来</Button></View>
+    {scope.store.actions.includes('configure')&&<Button className='auth-page__link' onClick={()=>businessNavigate('workflow-settings',scope.orgId)}>复核设置</Button>}</Details>
     {state.data.value.nextCursor&&<Button className='auth-page__link' disabled={operation.busy} onClick={()=>void more()}>更多记录</Button>}
   </>}</Page>;
 }

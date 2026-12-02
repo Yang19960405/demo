@@ -1,5 +1,5 @@
-import { useRouter } from '@tarojs/taro';
-import { Text,View } from '@tarojs/components';
+import { useRouter } from '../../platform/browser';
+import { Text,View } from '../../platform/elements';
 import type { ReportKind } from '@store-ledger/contracts';
 import { reportsApi } from '../../services/reports';
 import { businessNavigate,Button,Card,Feedback,Page,useOperation,useStorePage } from '../../features/ledger/shared';

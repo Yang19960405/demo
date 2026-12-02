@@ -1,6 +1,6 @@
 import { systemLabel } from '../../features/ledger/terminology';
-import { Text,View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text,View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import { traceApi } from '../../services/exports';
 import { businessNavigate,Button,Card,Feedback,Page,useOperation,useStorePage } from '../../features/ledger/shared';
 export default function ActivityPage(){const p=useRouter().params,page=useStorePage(p.orgId,s=>traceApi.feed(s.orgId,s.store.id),p.sourceStoreId),state=page.state,scope=state?.data.scope,data=state?.data.value,op=useOperation(page.report,page.revision,page.clearError);

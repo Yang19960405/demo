@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Image, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { Image, Text, View } from '../../platform/elements';
+import Browser from '../../platform/browser';
 import type { AuthConfiguration } from '@store-ledger/contracts';
 import { passwordLoginSchema } from '@store-ledger/contracts';
 import Button from '../../components/platform-button';
@@ -14,14 +14,14 @@ export default function PasswordLogin() {
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [unavailable, setUnavailable] = useState(false);
   const working = useRef(false);
   async function load() { setUnavailable(false); try { setConfiguration(await authApi.configuration()); } catch { setUnavailable(true); } }
-  useEffect(() => { void load(); if (credentials()) void authApi.me().then(c => { if (c.memberships.length) void Taro.redirectTo({ url: '/pages/stores/index' }); }).catch(() => {}); }, []);
+  useEffect(() => { void load(); if (credentials()) void authApi.me().then(c => { if (c.memberships.length) void Browser.redirectTo({ url: '/pages/stores/index' }); }).catch(() => {}); }, []);
   const ready = configuration?.passwordLoginEnabled === true;
   async function submit() {
     if (working.current || !ready) return;
     const input = passwordLoginSchema.safeParse({ username, password });
     if (!input.success) { setError('请填写账号和密码'); return; }
     working.current = true; setBusy(true); setError('');
-    try { const context = await authApi.passwordLogin(input.data); setPassword(''); await Taro.redirectTo({ url: context.needsInvitation ? '/pages/account/index' : '/pages/stores/index' }); }
+    try { const context = await authApi.passwordLogin(input.data); setPassword(''); await Browser.redirectTo({ url: context.needsInvitation ? '/pages/account/index' : '/pages/stores/index' }); }
     catch (failure) { setError(errorMessage(failure)); }
     finally { working.current = false; setBusy(false); }
   }

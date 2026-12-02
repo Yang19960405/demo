@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Taro, { useRouter } from '@tarojs/taro';
-import { Text, View } from '@tarojs/components';
+import Browser, { useRouter } from '../../platform/browser';
+import { Text, View } from '../../platform/elements';
 import type { ReportFilter, ReportKind, ReportQuality } from '@store-ledger/contracts';
 import { reportFilterSchema } from '@store-ledger/contracts';
 import { reportsApi, reportQuery } from '../../services/reports';
@@ -65,7 +65,7 @@ export default function ReportsPage() {
   function apply(f: ReportFilter, period: QuickPeriod | 'custom' = selectedPeriod ?? 'custom') {
     const parsed = reportFilterSchema.safeParse(f);
     if (!scope || !parsed.success || f.end > today()) { setValidation('请选择正确日期、至少一家门店，最多366天'); return; }
-    void Taro.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&' + reportQuery(parsed.data) + '&period=' + period });
+    void Browser.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&' + reportQuery(parsed.data) + '&period=' + period });
   }
   function quick(kind: QuickPeriod) { apply({ ...filter, ...periodRange(kind, today()) }, kind); }
   function entries(kind: ReportKind) { if (scope && data) businessNavigate('report-entries', scope.orgId, undefined, { ...reportParams(data.filter), kind, token: data.token }); }

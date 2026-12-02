@@ -1,10 +1,10 @@
-import Taro from '@tarojs/taro';
+import Browser from '../platform/browser';
 import type { AccessContext, CreateInvitation, CreateStore, InvitationIssued, InvitationProfile, MemberProfile, PageResult, StoreAccess, StoreProfile, UpdateMember, UpdateStore } from '@store-ledger/contracts';
 import { authorizedRequest } from './api';
 import { createWorkspaceStorage } from './workspace-storage';
 const orgPath = (orgId: string) => '/orgs/' + encodeURIComponent(orgId);
 const query = (cursor?: string, management = false) => `?limit=50${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}${management ? '&management=true' : ''}`;
-export const workspace = createWorkspaceStorage({ read: key => Taro.getStorageSync(key), write: (key, value) => Taro.setStorageSync(key, value), remove: key => Taro.removeStorageSync(key) });
+export const workspace = createWorkspaceStorage({ read: key => Browser.getStorageSync(key), write: (key, value) => Browser.setStorageSync(key, value), remove: key => Browser.removeStorageSync(key) });
 export const accessApi = {
   context: () => authorizedRequest<AccessContext>('/access', 'GET'),
   stores: (org: string, cursor?: string, management = false) => authorizedRequest<PageResult<StoreProfile>>(orgPath(org) + '/stores' + query(cursor, management), 'GET'),

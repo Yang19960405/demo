@@ -1,4 +1,4 @@
-import { Text, View } from '@tarojs/components';
+import { Text, View } from '../../platform/elements';
 import Button from '../platform-button';
 import '../ui.scss';
 export default function Feedback({ kind, title, detail, action, onAction }: { kind: 'loading' | 'empty' | 'error' | 'offline' | 'forbidden' | 'conflict' | 'success'; title: string; detail?: string; action?: string; onAction?: () => void }) {

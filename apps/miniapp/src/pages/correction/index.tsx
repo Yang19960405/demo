@@ -1,6 +1,6 @@
 import { useEffect,useState } from 'react';
-import { Text,View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { Text,View } from '../../platform/elements';
+import { useRouter } from '../../platform/browser';
 import { correctionDraftSchema,correctionInputSchema,correctionKinds } from '@store-ledger/contracts';
 import type { CorrectionInput,CorrectionPreview,CorrectionRecord,DocumentRecord,PageResult,WorkflowPolicy } from '@store-ledger/contracts';
 import { closingApi } from '../../services/closing';
