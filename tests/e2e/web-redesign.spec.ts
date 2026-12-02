@@ -265,3 +265,72 @@ test('background refresh retains navigation, blocks recording and clears content
     await expect(page.getByText('¥1930.80', { exact: true })).toHaveCount(0);
   } finally { gate.release(); }
 });
+
+for (const width of [320,390,1280]) test(`persistent navigation keeps editor actions above the bar at ${width}`, async ({page}) => {
+  await page.setViewportSize({width,height:844}); await webFixture(page);
+  await page.goto('/#/pages/store-home/index?orgId='+ids.org);
+  await page.getByRole('button',{name:'费用登记',exact:true}).click();
+  await expect(page.getByLabel('费用金额（元）')).toBeVisible();
+  const nav=page.getByRole('navigation',{name:'功能分类'}); await expect(nav).toBeVisible();
+  await expect(nav.getByRole('button',{name:'记账',exact:true})).toHaveAttribute('aria-pressed','true');
+  const bar=await nav.boundingBox(),actions=await page.locator('.ledger-complete').boundingBox();
+  expect(actions!.y+actions!.height).toBeLessThanOrEqual(bar!.y);
+  expect(bar!.y+bar!.height).toBeLessThanOrEqual(844);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByLabel('费用金额（元）').fill('123.45');
+  await nav.getByRole('button',{name:'货品',exact:true}).click();
+  await expect(page.getByRole('button',{name:'添加原料',exact:true})).toBeVisible();
+  await page.goto('/#/pages/expense-edit/index?orgId='+ids.org+'&id='+ids.doc);
+  await expect(page.getByLabel('费用金额（元）')).toHaveValue('123.45');
+});
+
+test('switching a category resets the task trail so header Back never returns to the old category',async({page})=>{
+  await webFixture(page);await page.goto('/#/pages/store-home/index?orgId='+ids.org);
+  const nav=page.getByRole('navigation',{name:'功能分类'});
+  await nav.getByRole('button',{name:'货品',exact:true}).click();
+  await page.getByRole('button',{name:'原料档案',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'原料',exact:true})).toBeVisible();
+  await nav.getByRole('button',{name:'报表',exact:true}).click();
+  await page.getByRole('button',{name:'经营概览',exact:true}).click();
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
+  await page.getByRole('button',{name:'返回',exact:true}).click();
+  await expect(page).toHaveURL(/store-home\/index.*section=reports/);
+  await expect(nav.getByRole('button',{name:'报表',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('heading',{name:'原料',exact:true})).toHaveCount(0);
+  await nav.getByRole('button',{name:'货品',exact:true}).click();
+  await page.getByRole('button',{name:'原料档案',exact:true}).click();
+  await page.getByRole('button',{name:'新增原料',exact:true}).click();
+  await page.getByRole('button',{name:'返回',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'原料',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'返回',exact:true}).click();
+  await expect(page).toHaveURL(/store-home\/index.*section=goods/);
+});
+
+test('direct links have a predictable parent and explicit return-to-store cannot push a loop',async({page})=>{
+  await webFixture(page);await page.goto('/#/pages/expense-edit/index?orgId='+ids.org+'&id='+ids.doc);
+  await expect(page.getByLabel('费用金额（元）')).toBeVisible();
+  await page.getByRole('button',{name:'返回',exact:true}).click();
+  await expect(page).toHaveURL(/pages\/expenses\/index/);
+  await page.getByRole('navigation').getByRole('button',{name:'报表',exact:true}).click();
+  await page.getByRole('button',{name:'经营概览',exact:true}).click();
+  await expect(page.locator('.reports-profit-value')).toBeVisible();
+  await page.getByRole('button',{name:'返回',exact:true}).click();
+  await expect(page).toHaveURL(/store-home\/index.*section=reports/);
+});
+
+test('financial confirmation locks global navigation until the result and releases it after an error',async({page})=>{
+  const f=await webFixture(page);await page.goto('/#/pages/store-home/index?orgId='+ids.org);
+  await page.getByRole('button',{name:'费用登记',exact:true}).click();
+  await page.getByLabel('费用金额（元）').fill('80');
+  await page.getByRole('button',{name:/费用分类.*请选择/}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'水电费',exact:true}).click();
+  const gate=deferred();f.failNextFinish();await page.route('**/finish',async route=>{await gate.promise;await route.fallback();});
+  try{
+    await page.getByRole('button',{name:'确认入账',exact:true}).click();
+    await expect(page.getByRole('navigation').getByRole('button',{name:'货品',exact:true})).toBeDisabled();
+    await expect(page.getByRole('button',{name:'返回',exact:true})).toBeDisabled();
+    gate.release();await expect(page.getByText('暂时未能保存，请重试',{exact:true})).toBeVisible();
+    await expect(page.getByRole('navigation').getByRole('button',{name:'货品',exact:true})).toBeEnabled();
+    await expect(page.getByLabel('费用金额（元）')).toHaveValue('80');
+  }finally{gate.release();}
+});

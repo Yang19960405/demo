@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import Browser, { routeSnapshot, subscribeRoute } from './platform/browser';
 import { BrowserDialogs } from './platform/dialogs';
 import LoadingSkeleton from './components/loading-skeleton';
+import WorkspaceShell from './features/navigation/shell';
 import './styles/theme';
 import './features/auth/auth.scss';
 import './features/stores/stores.scss';
@@ -22,9 +23,9 @@ function App() {
   const Screen = routes[path];
   // Only the read-only report keeps its frame across filter changes. Editors keep
   // full resource keys, so another record/store never inherits local form state.
-  const screenKey = path === '/pages/reports/index' ? path + ':' + new URL(route, location.origin).searchParams.get('orgId') : route;
-  return <><ErrorBoundary key={screenKey}><Suspense fallback={<main className='web-loading'><LoadingSkeleton /></main>}>
+  const screenKey = ['/pages/reports/index', '/pages/store-home/index'].includes(path) ? path + ':' + new URL(route, location.origin).searchParams.get('orgId') : route;
+  return <><WorkspaceShell><ErrorBoundary key={screenKey}><Suspense fallback={<main className='web-loading'><LoadingSkeleton /></main>}>
     {Screen ? <div data-route={path}><Screen /></div> : <main className='auth-page'><h1>页面不存在</h1><button className='auth-page__action' onClick={() => void Browser.redirectTo({ url: '/pages/stores/index' })}>返回门店</button></main>}
-  </Suspense></ErrorBoundary><BrowserDialogs /></>;
+  </Suspense></ErrorBoundary></WorkspaceShell><BrowserDialogs /></>;
 }
 createRoot(document.getElementById('app')!).render(<App />);

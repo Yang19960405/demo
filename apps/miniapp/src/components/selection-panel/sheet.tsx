@@ -11,8 +11,8 @@ export default function Sheet({ open, title, onClose, children }: SheetProps) {
     if (root) root.inert = true; document.body.style.overflow = 'hidden';
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close.current(); } };
     document.addEventListener('keydown', escape, true);
-    const timer = window.setTimeout(() => ref.current?.querySelector<HTMLElement>('input,button')?.focus(), 0);
-    return () => { clearTimeout(timer); document.removeEventListener('keydown', escape, true); if (root) root.inert = Boolean(oldInert); document.body.style.overflow = overflow; previous?.focus(); };
+    const timer = window.setTimeout(() => ref.current?.querySelector<HTMLElement>('input,button')?.focus({ preventScroll: true }), 0);
+    return () => { clearTimeout(timer); document.removeEventListener('keydown', escape, true); if (root) root.inert = Boolean(oldInert); document.body.style.overflow = overflow; previous?.focus({ preventScroll: true }); };
   }, [open]);
   if (!open) return null;
   return createPortal(<div className='ui-sheet__overlay' onWheel={event => { if (event.target === event.currentTarget) event.preventDefault(); }}><div ref={ref} role='dialog' aria-modal='true' aria-labelledby={titleId} className='ui-sheet' onKeyDown={event => {

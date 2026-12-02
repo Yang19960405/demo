@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-12-02T12:12:49.340381+00:00",
+  "baseCommit": "f21d9eec50b6aa500720ffd5739004f860d1c814",
+  "state": "uncommitted local changes",
+  "productionChanged": false,
+  "frontendTypecheck": true,
+  "productionBuild": true,
+  "browserCasesPassed": 42,
+  "realDatabaseBrowserCasesPassed": 57,
+  "databaseCleanupConfirmed": true,
+  "mechanicalDesignFindings": [],
+  "before390": {
+    "card": {
+      "radius": "0px",
+      "padding": "14px 0px",
+      "border": "1px"
+    },
+    "sheet": {
+      "radius": "12px 12px 0px 0px",
+      "paddingBottom": "0px",
+      "bodyScroll": 0,
+      "bodyHeight": 507,
+      "bodyContent": 588
+    },
+    "option": {
+      "radius": "0px",
+      "padding": "14px",
+      "border": "1px",
+      "height": 52.5
+    }
+  },
+  "after390": {
+    "card": {
+      "radius": "12px",
+      "padding": "16px",
+      "border": "1px"
+    },
+    "sheet": {
+      "radius": "12px 12px 0px 0px",
+      "paddingBottom": "0px",
+      "bodyScroll": 0,
+      "bodyHeight": 554,
+      "bodyContent": 554
+    },
+    "option": {
+      "radius": "0px",
+      "padding": "12px",
+      "border": "0px",
+      "height": 48
+    }
+  },
+  "shortViewport": {
+    "card": {
+      "radius": "12px",
+      "padding": "16px",
+      "border": "1px"
+    },
+    "sheet": {
+      "radius": "12px 12px 0px 0px",
+      "paddingBottom": "0px",
+      "bodyScroll": 0,
+      "bodyHeight": 343,
+      "bodyContent": 554
+    },
+    "option": {
+      "radius": "0px",
+      "padding": "12px",
+      "border": "0px",
+      "height": 48
+    },
+    "viewport": {
+      "width": 320,
+      "height": 480
+    }
+  },
+  "desktop": {
+    "card": {
+      "radius": "12px",
+      "padding": "16px",
+      "border": "1px"
+    },
+    "sheet": {
+      "radius": "12px 12px 0px 0px",
+      "paddingBottom": "0px",
+      "bodyScroll": 0,
+      "bodyHeight": 554,
+      "bodyContent": 554
+    },
+    "option": {
+      "radius": "0px",
+      "padding": "12px",
+      "border": "0px",
+      "height": 48
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "screenshotsInspected": [
+    "after/reports-390.png",
+    "after/categories-390.png",
+    "after/categories-320.png",
+    "after/categories-1280.png"
+  ],
+  "limitations": [
+    "Screenshots use isolated synthetic records.",
+    "Mobile viewport Chromium is not iPhone WeChat or keyboard validation.",
+    "Safe-area CSS is applied once; captured headless env safe-area is zero.",
+    "No release command, database migration, dependency change or production mutation."
+  ]
+}

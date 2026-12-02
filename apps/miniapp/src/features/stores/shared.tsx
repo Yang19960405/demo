@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { clearNavigation, lockNavigation, navigationSnapshot, subscribeNavigation } from '../../platform/navigation-state';
 import type { ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { Text, View } from '../../platform/elements';
@@ -16,7 +17,7 @@ import '../auth/auth.scss';
 import './stores.scss';
 export { Button, Consent, roleLabels };
 export const navigate = (path: string, orgId?: string, id?: string) => void Browser.navigateTo({ url: `/pages/${path}/index${orgId ? '?orgId=' + encodeURIComponent(orgId) : ''}${id ? '&id=' + encodeURIComponent(id) : ''}` });
-export type PageLoadOptions = { keepContentOnRefresh?: boolean };
+export type PageLoadOptions = { keepContentOnRefresh?: boolean; loadKey?: string };
 export function useAccessPage<T>(orgId: string | undefined, ownerOnly: boolean, load: (context: AccessContext, org: AccessMembership | null) => Promise<T>, options: PageLoadOptions = {}) {
   const [state, setState] = useState<{ context: AccessContext; org: AccessMembership | null; data: T } | null>(null);
   const [error, setError] = useState(''); const [loading, setLoading] = useState(true), [refreshing, setRefreshing] = useState(false);
@@ -27,7 +28,7 @@ export function useAccessPage<T>(orgId: string | undefined, ownerOnly: boolean, 
   function report(failure: unknown) {
     setError(errorMessage(failure));
     if (failure instanceof ApiError && ['ACCESS_DENIED', 'AUTH_FORBIDDEN', 'AUTH_SESSION_REVOKED', 'AUTH_UNAUTHENTICATED'].includes(failure.code)) {
-      if (identity.current) workspace.clearSelection(identity.current); loaded.current = null; setState(null);
+      if (identity.current) workspace.clearSelection(identity.current); clearNavigation(); loaded.current = null; setState(null);
       if (!credentials()) void Browser.redirectTo({ url: '/pages/login/index' });
     }
   }
@@ -50,7 +51,7 @@ export function useAccessPage<T>(orgId: string | undefined, ownerOnly: boolean, 
     } catch (failure) { if (current === sequence.current && generation === sessionGeneration()) report(failure); }
     finally { if (current === sequence.current && generation === sessionGeneration()) { setLoading(false); setRefreshing(false); } }
   }
-  useDidShow(() => { void reload(); });
+  useDidShow(() => { void reload(); }, options.loadKey);
   function updateData(data: T) { setState(value => value ? { ...value, data } : value); }
   return { state, loading, refreshing, error, report, reload, updateData, revision: () => sequence.current, clearError: () => setError('') };
 }
@@ -59,16 +60,18 @@ export function useOperation(report: (failure: unknown) => void, revision?: () =
   useEffect(() => () => { mounted.current = false; }, []);
   async function run<T>(operation: () => Promise<T>): Promise<T | undefined> {
     if (working.current) return; const generation = sessionGeneration(), resource = revision?.(); working.current = true; clearError?.(); setBusy(true);
+    const unlock = lockNavigation();
     try { const value = await operation(); return generation === sessionGeneration() && resource === revision?.() && mounted.current ? value : undefined; }
     catch (failure) { if (generation === sessionGeneration() && resource === revision?.() && mounted.current) report(failure); }
-    finally { working.current = false; if (mounted.current) setBusy(false); }
+    finally { unlock(); working.current = false; if (mounted.current) setBusy(false); }
   }
   return { busy, run };
 }
 export function Page({ title, children, error, loading, refreshing = false, blockWhileRefreshing = true, footer, reload, showBack = true }: { title: string; children?: ReactNode; error?: string; loading?: boolean; refreshing?: boolean; blockWhileRefreshing?: boolean; footer?: ReactNode; reload?: () => void; showBack?: boolean }) {
   const path = routeSnapshot().split('?')[0]!;
+  const navigation = useSyncExternalStore(subscribeNavigation, navigationSnapshot);
   return <View className='auth-page access-page'>
-    <header className='access-page__top'>{showBack && <Button className='access-page__back' accessibleName='返回' onClick={() => void Browser.navigateBack().catch(() => Browser.redirectTo({ url: '/pages/account/index' }))}><ChevronLeft aria-hidden='true' /></Button>}<h1 className='auth-page__title'>{title}</h1></header>
+    <header className='access-page__top'>{showBack && <Button className='access-page__back' accessibleName='返回' disabled={navigation.busy > 0} onClick={() => void Browser.navigateBack().catch(() => Browser.redirectTo({ url: '/pages/account/index' }))}><ChevronLeft aria-hidden='true' /><span>返回</span></Button>}<h1 className='auth-page__title'>{title}</h1></header>
     {loading && <LoadingSkeleton variant={path.includes('-edit/') ? 'form' : path.includes('/reports/') ? 'report' : 'list'} />}
     {refreshing && <div className='page-refresh' role='status' aria-label='正在更新' />}
     {error && <Feedback kind='error' title={error} {...(reload ? { action: '重新载入', onAction: reload } : {})} />}

@@ -2,6 +2,7 @@ import Browser from '../platform/browser';
 import { API_PREFIX } from '@store-ledger/contracts';
 import type { ApiSuccess, ApiFailure } from '@store-ledger/contracts';
 import { ApiError, createAuthClient } from './session-client';
+import { clearNavigation } from '../platform/navigation-state';
 export { ApiError } from './session-client';
 const key = 'store-ledger:auth:v1';
 function baseUrl(): string {
@@ -19,7 +20,7 @@ async function send<T>(path: string, method: 'GET' | 'POST' | 'PATCH', body?: ob
   } catch { throw new ApiError('NETWORK', '暂时连接不上，请检查网络后重试'); }
   const payload = response.data;
   if (typeof payload !== 'object' || payload === null || !('meta' in payload)) throw new ApiError('INVALID_RESPONSE', '服务暂时不可用，请稍后再试');
-  if ('error' in payload) throw new ApiError(payload.error.code, payload.error.message);
+  if ('error' in payload) { if (['AUTH_UNAUTHENTICATED', 'AUTH_SESSION_REVOKED', 'AUTH_FORBIDDEN', 'ACCESS_DENIED'].includes(payload.error.code)) clearNavigation(); throw new ApiError(payload.error.code, payload.error.message); }
   if (response.statusCode < 200 || response.statusCode >= 300 || !('data' in payload)) throw new ApiError('INVALID_RESPONSE', '暂时未能完成，请重试');
   return payload.data;
 }

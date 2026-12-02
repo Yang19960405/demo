@@ -1,5 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { askConfirmation } from './dialogs';
+import { parentRoute, rootRoute, routeInfo, sectionForRoute } from './navigation-policy';
+import type { Section } from './navigation-policy';
 
 export function routeSnapshot() { return window.location.hash.slice(1) || '/pages/login/index'; }
 export function subscribeRoute(listener: () => void) {
@@ -11,16 +13,18 @@ export function useRouter() {
   const url = new URL(route, window.location.origin);
   return { path: url.pathname, params: Object.fromEntries(url.searchParams) as Record<string, string | undefined> };
 }
-export function useDidShow(callback: () => void) {
+export function useDidShow(callback: () => void, watchKey?: string) {
   const route = useSyncExternalStore(subscribeRoute, routeSnapshot);
   const latest = useRef(callback); latest.current = callback;
   useEffect(() => {
     latest.current();
     let frame = 0;
+    let lastRoute = routeSnapshot();
     // Re-entering the same hash URL still needs fresh permissions and data.
     // Route changes run this effect; coalesce native same-route reentry events.
-    const reentered = () => {
-      if (routeSnapshot() !== route) return;
+    const reentered = (event: Event) => {
+      const next = routeSnapshot(), same = next === lastRoute; lastRoute = next;
+      if ((event instanceof CustomEvent && event.detail?.navigation === 'tab') || !same) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => latest.current());
     };
@@ -34,14 +38,31 @@ export function useDidShow(callback: () => void) {
       window.removeEventListener('popstate', reentered);
       window.removeEventListener('hashchange', reentered);
     };
-  }, [route]);
+  }, [watchKey ?? route]);
 }
-function navigate(url: string, replace = false, reset = false) {
+type TrailEntry = { url: string; tab: Section };
+function navigationState() {
+  const current = routeSnapshot(), saved = history.state;
+  const valid = saved?.ledgerRoute === current;
+  const tab: Section = valid ? saved.ledgerTab : sectionForRoute(current);
+  const trail: TrailEntry[] = valid && Array.isArray(saved.ledgerTrail) ? saved.ledgerTrail : [];
+  return { current, tab, trail };
+}
+function navigate(url: string, replace = false, reset = false, tabSwitch = false) {
   if (!/^\/pages\/[a-z-]+\/index(?:\?.*)?$/.test(url)) return Promise.reject(new Error('无效的页面地址'));
-  const depth = typeof history.state?.ledgerDepth === 'number' ? history.state.ledgerDepth : 0;
-  const state = { ...history.state, ledgerDepth: reset ? 0 : depth + (replace ? 0 : 1) };
+  const { current, tab: oldTab, trail } = navigationState();
+  const destination = routeInfo(url), returningRoot = destination.pathname === '/pages/store-home/index';
+  let tab = oldTab;
+  if (returningRoot) {
+    tab = destination.searchParams.has('section') ? sectionForRoute(url) : routeInfo(current).pathname === '/pages/stores/index' ? 'home' : oldTab;
+    const org = destination.searchParams.get('orgId'); if (org) url = rootRoute(org, tab);
+    replace = true; reset = true;
+  } else if (routeInfo(current).pathname === '/pages/store-home/index' && oldTab === 'home') tab = sectionForRoute(url);
+  if (url === current && !tabSwitch && !reset) return Promise.resolve();
+  const nextTrail = reset ? [] : replace ? trail : [...trail, { url: current, tab: oldTab }];
+  const state = { ...history.state, ledgerRoute: url, ledgerTab: tab, ledgerTrail: nextTrail };
   history[replace ? 'replaceState' : 'pushState'](state, '', '#' + url);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  window.dispatchEvent(new CustomEvent('hashchange', { detail: { navigation: tabSwitch ? 'tab' : 'page' } }));
   window.scrollTo({ top: 0, behavior: 'instant' });
   return Promise.resolve();
 }
@@ -49,9 +70,12 @@ const browser = {
   navigateTo: ({ url }: { url: string }) => navigate(url),
   redirectTo: ({ url }: { url: string }) => navigate(url, true),
   reLaunch: ({ url }: { url: string }) => navigate(url, true, true),
+  switchTab: (section: Section, orgId: string) => navigate(rootRoute(orgId, section), true, true, true),
   navigateBack: () => {
-    if (!history.state?.ledgerDepth) return Promise.reject(new Error('没有上一页'));
-    history.back(); return Promise.resolve();
+    const { current, tab, trail } = navigationState();
+    if (trail.length) { history.back(); return Promise.resolve(); }
+    const parent = parentRoute(current, tab);
+    return parent && parent !== current ? navigate(parent, true) : Promise.reject(new Error('没有上一页'));
   },
   getStorageSync(key: string): unknown {
     const raw = localStorage.getItem(key); if (raw === null) return '';
@@ -62,8 +86,8 @@ const browser = {
       return value;
     } catch { return raw; }
   },
-  setStorageSync(key: string, value: unknown) { localStorage.setItem(key, JSON.stringify({ data: value })); },
-  removeStorageSync(key: string) { localStorage.removeItem(key); },
+  setStorageSync(key: string, value: unknown) { localStorage.setItem(key, JSON.stringify({ data: value })); window.dispatchEvent(new CustomEvent('ledger:storage', { detail: { key } })); },
+  removeStorageSync(key: string) { localStorage.removeItem(key); window.dispatchEvent(new CustomEvent('ledger:storage', { detail: { key } })); },
   async request<T>({ url, method, data, header, timeout = 8000 }: {
     url: string; method: string; data?: object; header?: Record<string, string>; timeout?: number;
   }) {

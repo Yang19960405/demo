@@ -1,4 +1,4 @@
-.workspace { display: flex; flex-direction: column; gap: var(--space-large); padding-bottom: calc(var(--web-nav-height) + var(--space-large) + env(safe-area-inset-bottom)); min-width: 0; }
+.workspace { display: flex; flex-direction: column; gap: var(--space-large); padding-bottom: var(--space-large); min-width: 0; }
 .ledger-home-title > div { display: flex; flex-direction: column; gap: .125rem; min-width: 0; }
 .ledger-home-title .auth-page__hero-title { font-size: var(--font-title); }
 .workspace-panel { display: flex; flex-direction: column; gap: var(--space-large); min-width: 0; }
@@ -35,8 +35,3 @@
 .workspace-add { display: flex; align-items: center; gap: .25rem; min-height: var(--touch-target); padding: var(--space-small) var(--space-medium); background: var(--color-action); color: var(--color-onAction); border-radius: var(--control-radius); font-size: var(--font-secondary); }
 .workspace-empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-small); padding: var(--space-large); color: var(--color-secondary); font-size: var(--font-secondary); }
 .workspace-empty svg { width: 1.5rem; height: 1.5rem; }
-.workspace-tabs { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; width: 100%; max-width: var(--content-max-width); margin: 0 auto; padding: .375rem var(--space-small) calc(.375rem + env(safe-area-inset-bottom)); border-top: var(--web-divider); background: var(--color-glass); backdrop-filter: blur(var(--card-blur)); }
-.workspace-tabs__item { min-height: 3.25rem; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .25rem; font-size: .75rem; color: var(--color-secondary); background: transparent; }
-.workspace-tabs__item svg { width: 1.375rem; height: 1.375rem; stroke-width: 1.6; }
-.workspace-tabs__item--selected { color: var(--color-action); font-weight: 600; }
-@media(min-width:48rem) { .workspace-tabs { border-inline: var(--web-divider); } }

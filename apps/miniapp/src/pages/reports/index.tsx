@@ -1,3 +1,4 @@
+import { TrendingUp, Package, Receipt, Wallet, ChevronDown, Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import LoadingSkeleton from '../../components/loading-skeleton';
 import Browser, { useRouter } from '../../platform/browser';
@@ -104,31 +105,34 @@ export default function ReportsPage() {
 
     {!data.quality.verified && <QualityNotice quality={data.quality} onReview={review} />}</>}
     {!waiting && <>{view === 'overview' && <>
-      {data.stores.length > 1 && <View className='reports-section'><Text className='reports-section-title'>门店对比</Text>{data.stores.map(s => <Card key={s.id} title={s.name} onClick={() => apply({ ...data.filter, storeIds: [s.id] })}>
+      {data.stores.length > 1 && <View className='reports-section'><Text className='reports-section-title'>门店对比</Text>{data.stores.map(s => <Card key={s.id} variant='surface' title={s.name} onClick={() => apply({ ...data.filter, storeIds: [s.id] })}>
         <View className='reports-value-row'><Text className='reports-label'>经营利润</Text><Text className='reports-store-profit'>{s.metrics.profit === null ? '暂未算出' : amount(s.metrics.profit)}</Text></View>
         <View className='reports-value-row reports-caption'><Text>净营业额 {s.metrics.netSales === null ? '未登记' : amount(s.metrics.netSales)}</Text><Text>{s.quality.verified ? '已核定' : '待核对'} · 查看</Text></View>
       </Card>)}</View>}
-      <View className='reports-section'><Text className='reports-section-title'>查明细</Text><View className='ledger-home-links'>
-        <Button className='access-page__card' onClick={() => entries('SALES')}>营业额与退款明细</Button><Button className='access-page__card' onClick={() => entries('COST')}>原料成本明细</Button>
-        <Button className='access-page__card' onClick={() => entries('EXPENSE')}>费用与工资明细</Button><Button className='access-page__card' onClick={() => entries('CASH')}>实际收付款明细</Button>
+      <View className='reports-section'><Text className='reports-section-title'>明细</Text><View className='reports-links'>
+        <Button className='access-page__card' onClick={() => entries('SALES')}><TrendingUp aria-hidden='true' /><Text>营业额</Text></Button><Button className='access-page__card' onClick={() => entries('COST')}><Package aria-hidden='true' /><Text>原料成本</Text></Button>
+        <Button className='access-page__card' onClick={() => entries('EXPENSE')}><Receipt aria-hidden='true' /><Text>费用工资</Text></Button><Button className='access-page__card' onClick={() => entries('CASH')}><Wallet aria-hidden='true' /><Text>收付款</Text></Button>
       </View></View>
-      <View><Button className='reports-disclosure' expanded={cash} onClick={() => setCash(!cash)}><Text>收付款概况</Text><Text className='reports-toggle-label'>{cash ? '收起' : '展开'}</Text></Button>{cash && <View className='reports-section reports-expanded'>
-        <View className='reports-value-row'><Text>预计应结</Text><Text className='reports-number'>{amount(data.metrics.expectedSettlement)}</Text></View>
-        <View className='reports-value-row'><Text>实际收款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashIn)}</Text></View>
-        <View className='reports-value-row'><Text>实际付款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashOut)}</Text></View>
-        <Text className='reports-caption'>应结不等于到账；收付款不重复计入利润。</Text>
-      </View>}</View>
+
     </>}
     {view === 'days' && <View className='reports-section'><Text className='reports-caption'>费用按月分到每天，库存余额不能累加。</Text>{data.daily.map(d => <Card key={d.date} title={d.date} onClick={() => apply({ ...data.filter, start: d.date, end: d.date })}><View className='ledger-detail'><Text>净营业额 {amount(d.metrics.netSales)} · 利润 {amount(d.metrics.profit)}</Text><Text className='reports-caption'>原料 ¥{d.metrics.consumption} · 费用 ¥{d.metrics.expenses} · 截止库存 {d.metrics.hasStock ? '¥' + d.metrics.stockValue : '尚未记录'}</Text></View></Card>)}</View>}
     {view === 'products' && <View className='reports-section'><Text className='reports-caption'>日汇总营业额不推算商品销量。</Text>{data.products.length === 0 && <Feedback kind='empty' title='还没有记录到具体商品' />}{data.products.map(s => <Card key={s.itemId + s.name + s.unitName} title={s.name}><Text>已记销售 ¥{s.gross} · 数量 {s.quantityComplete ? s.quantity + ' ' + s.unitName : '未完整记录'}</Text></Card>)}<Text className='reports-caption'>未分到商品的营业额 ¥{data.unassignedSales}</Text><Text className='reports-caption'>未分到商品的退款 ¥{data.unassignedRefunds}</Text></View>}
     {view === 'expenses' && <View className='reports-section'><Text className='reports-caption'>暂估和更正已计入，付款不重复计费。</Text>{data.categories.length === 0 && <Feedback kind='empty' title='这段日期还没有费用记录' />}{data.categories.map(c => <Card key={c.name} title={c.name}><Text className='reports-store-profit'>¥{c.amount}</Text></Card>)}<Button className='access-page__card' onClick={() => entries('EXPENSE')}>查看费用来源与票据</Button></View>}
     {view === 'stock' && <View className='reports-section'><Text className='reports-caption'>截止 {data.filter.end} 的账面库存，非实际盘点。</Text>{data.stocks.length === 0 && <Feedback kind='empty' title='还没有库存记录' />}{data.stocks.map(s => <Card key={s.storeId + s.itemId} title={s.name}><View className='ledger-detail'><Text className='reports-caption'>{s.storeName}</Text><Text>{s.quantity} {s.unitName} · 价值 ¥{s.value}</Text></View></Card>)}</View>}
 
-    <View><Button className='reports-disclosure' expanded={versions} onClick={() => setVersions(!versions)}><Text>结账记录与说明</Text><Text className='reports-toggle-label'>{versions ? '收起' : '展开'}</Text></Button>{versions && <View className='reports-section reports-expanded'>
+    <View className='reports-more'>
+    {view === 'overview' && <>      <View><Button className='reports-disclosure' expanded={cash} onClick={() => setCash(!cash)}><Text>资金概况</Text><ChevronDown className={'reports-fold-icon' + (cash ? ' reports-fold-icon--open' : '')} aria-hidden='true' /></Button>{cash && <View className='reports-section reports-expanded'>
+        <View className='reports-value-row'><Text>预计应结</Text><Text className='reports-number'>{amount(data.metrics.expectedSettlement)}</Text></View>
+        <View className='reports-value-row'><Text>实际收款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashIn)}</Text></View>
+        <View className='reports-value-row'><Text>实际付款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashOut)}</Text></View>
+        <Text className='reports-caption'>应结不等于到账；收付款不重复计入利润。</Text>
+      </View>}</View></>}
+    <View><Button className='reports-disclosure' expanded={versions} onClick={() => setVersions(!versions)}><Text>结账记录</Text><ChevronDown className={'reports-fold-icon' + (versions ? ' reports-fold-icon--open' : '')} aria-hidden='true' /></Button>{versions && <View className='reports-section reports-expanded'>
       {data.stores.map(s => <View key={s.id} className='reports-section'><Text className='reports-section-title'>{s.name}</Text>{s.versions.length === 0 && <Text className='reports-caption'>所选日期还没有结账版本</Text>}{s.versions.map(v => <Button key={v.grain + v.key} className='access-page__card' onClick={() => businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: s.id, grain: v.grain, key: v.key })}>{v.key} · {v.grain === 'MONTH' ? '月结' : '日结'} · 版本{v.version} · {v.current && v.recordId ? '当前有效' : '尚无有效核定'}</Button>)}</View>)}
       <Text className='reports-caption'>月费用按天分摊；所选月份全部月结后才算已核定。期初和余额更正不计经营收付，采购和付款不重复计成本。</Text>
       <Text className='reports-caption'>个人工资和跨店来源按权限查看；筛选不会切换录入门店。数据变化后请刷新。</Text>
     </View>}</View>
-    {data.canExport && <Button className='access-page__card' onClick={() => businessNavigate('exports', scope.orgId, undefined, { ...reportParams(data.filter), token: data.token })}>导出当前这些账目</Button>}</>}
+    </View>
+    {data.canExport && <Button className='access-page__card reports-export' onClick={() => businessNavigate('exports', scope.orgId, undefined, { ...reportParams(data.filter), token: data.token })}><Download aria-hidden='true' /><Text>导出账目</Text></Button>}</>}
   </View>}</Page>;
 }

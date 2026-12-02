@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "status": "local_verified_unpublished",
+  "runtimeScope": "frontend",
+  "productionUnchanged": "ledger-42-c561aeef25a0",
+  "checks": {
+    "frontendTypecheck": "passed",
+    "frontendProductionBuild": "passed",
+    "apiAndTestTypecheck": "passed",
+    "existingBrowser": { "passed": 42, "failed": 0 },
+    "newNavigationBrowser": { "passed": 6, "failed": 0, "widths": [320, 390, 1280] },
+    "isolatedMysqlBusinessBrowser": { "passed": 57, "failed": 0, "cleanup": "completed" },
+    "client": { "passed": 10, "failed": 0 },
+    "mechanicalDesignDetector": [],
+    "visualInspectionWidths": [320, 390]
+  },
+  "evidence": "screenshots/",
+  "limitations": ["Not deployed", "WeChat physical-device verification pending", "Header Back scopes app task history; native browser history is retained"]
+}
