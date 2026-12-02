@@ -2,9 +2,9 @@
 
 ## 2026-12-02 当前前端方向（优先于下方旧双端记录）
 
-用户已明确“发布一版我看看”，授权提交当前 Web/样式改版、推送 master、运行现有 CI/CD 并验证服务器回执。已核对生产前端594e8ef/API4207c4c，当前基线另有未上线的默认费用分类后端与第13迁移，且根依赖和Web构建变化，已向用户说明本次按联合范围发布并先备份。仍不把queued或本地检查冒充上线；进度见本轮 release.md。
+用户明确“发布一版我看看”授权的本次发布已完成：ledger-38-8d02e2927725、Deployment8221120389于2026-12-02 17:19:05北京时间healthy；公网前后端均8d02e29277256a6eeaa70d9f47cda570aba32642，健康、实际新版静态资源和390×844匿名登录已核验。当前Web/费用样式、默认费用分类与第13迁移、日期单选均已上线。后续纯UI继续选frontend，不再重复本次联合升级。
 
-本次20分钟服务器确认已超时，pnpm release:all退出1；2026-12-02 17:14北京时间外部仍是旧版且live/ready正常，Deployment8221120389仍queued，无准确healthy或明确失败回执。已请求用户提供一条只读systemctl状态输出，原因是SSH22Connection refused，服务器根因未确认；后续先跟踪这个Deployment，不能因文档HEAD变化重发。机器证据见本轮production-status.json。权限授权仍有效，恢复后直接继续核验和交付，不再次索要发布许可。
+本次pnpm release:all曾20分钟确认超时退出1，保留此历史；用户随后systemctl截图明确timer正常、17:11:41服务报“附件下载网络暂不可用”。原定时器自动重试于17:17:12进入download，17:19:05晚到healthy；未改下载通道、未重新发版，无需再请求服务器日志来证明本次上线。SSH22仍拒绝连接；下载网络故障的更底层原因和未来传输稳定性不因本次成功而宣称已修复。机器证据见本轮production-status.json。
 
 后续最新要求：**不换组件，只调整样式，使界面更现代。** 保留现有 React/HTML 组件及 Lucide，不引入 Framework7/Vue；分组、层级、间距、图标和展开指示可以调整，账目与操作流程保持。费用页修订和实际截图见 `docs/design/expense-style-20261202/README.md`。
 
@@ -12,7 +12,7 @@
 
 `apps/miniapp` 和 `@store-ledger/miniapp` 暂保留为兼容发布路径与 workspace 的旧名称，实际是纯 React Web；不再引入 Taro 或在页面增加微信分支。`pnpm dev:web` / `pnpm build:web` 为当前入口，输出 `dist-h5`。所有公共主题集中在原 theme 包与 `src/styles/theme/web.ts`，白底、苹果黑、橙色保留；主要数据用卡片，普通字段与明细用紧凑分组列表，不能机械堆大卡片。
 
-本轮基于 `746cbae` 的独立工作树 `/workspace/store-ledger-web`，运行源码 `8d02e29277256a6eeaa70d9f47cda570aba32642` 已推送master；完整CI46843963606通过（含57条真实MySQL浏览器、35条基础浏览器及实包/备份恢复演练），签名发布46845519559复用原成品成功。已创建 ledger-38-8d02e2927725、Deployment8221120389（requestId7f45ad4d-838a-46cf-82c1-e2a793479355），2026-12-02 16:54:05北京时间queued，正在跟踪同一次发布；未取得服务器healthy前不可声称上线，也不要因等待或后续文档提交重发。外部仍为网页594e8ef/API4207c4c，旧版ready正常；SSH22拒绝连接。当前基线含费用分类后端与迁移，已按用户授权联合发布。交接见 `docs/design/expense-style-20261202/release.md`。
+本轮基于 `746cbae` 的独立工作树 `/workspace/store-ledger-web`，运行源码 `8d02e29277256a6eeaa70d9f47cda570aba32642` 已推送master并上线；完整CI46843963606通过（含57条真实MySQL浏览器、35条基础浏览器及实包/备份恢复演练），签名发布46845519559复用原成品成功。ledger-38-8d02e2927725、Deployment8221120389（requestId7f45ad4d-838a-46cf-82c1-e2a793479355）已按准确healthy和公网资源验收，不因后续文档提交重发。交接见 `docs/design/expense-style-20261202/release.md`。
 
 本文件约束本仓库中的项目工作。先读用户当前指令，再读本文和对应模块说明。用户最新指令优先；目录内更具体的 AGENTS.md 可补充本约定。不要把文档中的待确认假设当成用户确认事实。
 

@@ -1,65 +1,26 @@
 {
-  "checkedAt": "2026-12-02T09:14:20.361945+00:00",
+  "checkedAt": "2026-12-02T09:20:38.104152+00:00",
   "codeSha": "8d02e29277256a6eeaa70d9f47cda570aba32642",
   "ciRun": 46843963606,
   "releaseRun": 46845519559,
   "releaseId": "ledger-38-8d02e2927725",
   "deploymentId": 8221120389,
   "requestId": "7f45ad4d-838a-46cf-82c1-e2a793479355",
-  "deploymentStatus": {
-    "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8221120389/statuses/23687125751",
-    "id": 23687125751,
-    "node_id": "DES_kwDOCdVg588AAAAFg9za9w",
-    "state": "queued",
-    "creator": {
-      "login": "github-actions[bot]",
-      "id": 41898282,
-      "node_id": "MDM6Qm90NDE4OTgyODI=",
-      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
-      "html_url": "https://github.com/apps/github-actions",
-      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
-      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
-      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
-      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
-      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
-      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
-      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
-      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
-      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
-      "type": "Bot",
-      "user_view_type": "public",
-      "site_admin": false
-    },
-    "description": "ledger:ledger-38-8d02e2927725;awaiting-server",
-    "environment": "production",
-    "target_url": "",
-    "created_at": "2026-12-02T08:54:05Z",
-    "updated_at": "2026-12-02T08:54:05Z",
-    "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8221120389",
-    "repository_url": "https://api.github.com/repos/Yang19960405/demo",
-    "environment_url": "",
-    "log_url": "",
-    "performed_via_github_app": null
-  },
-  "productionVerified": false,
-  "ssh": "Connection refused on port 22",
   "public": {
     "frontend": {
       "status": 200,
       "body": {
-        "sha": "594e8ef674935519eaa22cf99a15eeb3c50c5895"
+        "sha": "8d02e29277256a6eeaa70d9f47cda570aba32642"
       }
     },
     "backend": {
       "status": 200,
       "body": {
         "data": {
-          "sha": "4207c4cbdaa139a750dec011e231cd3339488996"
+          "sha": "8d02e29277256a6eeaa70d9f47cda570aba32642"
         },
         "meta": {
-          "requestId": "a1056b4c-9a68-45ec-8cde-51bab9e73207"
+          "requestId": "9bdc712c-e847-4401-b87c-3cdbb828fc97"
         }
       }
     },
@@ -70,7 +31,7 @@
           "status": "ok"
         },
         "meta": {
-          "requestId": "99035874-496f-4bbe-8d32-e7b5aad60b19"
+          "requestId": "660be59a-4461-47a6-8051-c4d5356990eb"
         }
       }
     },
@@ -81,9 +42,92 @@
           "status": "ready"
         },
         "meta": {
-          "requestId": "7ab82c23-6546-41b9-b387-2dc1e2198a51"
+          "requestId": "9e839794-e6ea-47f2-9d6c-2f9abdffe9ae"
         }
       }
     }
+  },
+  "productionVerified": true,
+  "browser": {
+    "anonymous": true,
+    "viewport": "390x844",
+    "passwordLoginVisible": true,
+    "noHorizontalOverflow": true,
+    "pageErrors": []
+  },
+  "assets": [
+    {
+      "path": "/assets/index-C1iHvF0g.js",
+      "status": 200,
+      "bytes": 162660
+    },
+    {
+      "path": "/assets/index-DdwCuU_j.css",
+      "status": 200,
+      "bytes": 27039
+    },
+    {
+      "path": "/assets/expense-edit-iIFo-5yl.css",
+      "status": 200,
+      "bytes": 2309
+    },
+    {
+      "path": "/assets/expense-edit-on1bUP8f.js",
+      "status": 200,
+      "bytes": 23837
+    },
+    {
+      "path": "/assets/reports-C4FyfG2n.js",
+      "status": 200,
+      "bytes": 354
+    },
+    {
+      "path": "/assets/reports-CQxHCflU.js",
+      "status": 200,
+      "bytes": 12881
+    },
+    {
+      "path": "/assets/reports-CuNG5nPg.css",
+      "status": 200,
+      "bytes": 5316
+    }
+  ],
+  "expenseStyleFound": true,
+  "deploymentStatus": {
+    "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8221120389/statuses/23688898127",
+    "id": 23688898127,
+    "node_id": "DES_kwDOCdVg588AAAAFg_fmTw",
+    "state": "success",
+    "creator": {
+      "login": "Yang19960405",
+      "id": 27818471,
+      "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Yang19960405",
+      "html_url": "https://github.com/Yang19960405",
+      "followers_url": "https://api.github.com/users/Yang19960405/followers",
+      "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+      "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+      "repos_url": "https://api.github.com/users/Yang19960405/repos",
+      "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "description": "ledger:ledger-38-8d02e2927725;sha:8d02e29277256a6eeaa70d9f47cda570aba32642;step:healthy",
+    "environment": "production",
+    "target_url": "",
+    "created_at": "2026-12-02T09:19:05Z",
+    "updated_at": "2026-12-02T09:19:05Z",
+    "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8221120389",
+    "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+    "environment_url": "http://123.56.156.229",
+    "log_url": "",
+    "performed_via_github_app": null
   }
 }

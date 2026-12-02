@@ -12,4 +12,4 @@ ezBookkeeping 移动端源码实际使用 Framework7 Vue 9.3.0（仓库固定研
 - [调整后](screenshots/expense-390.png)
 - [验证](verification.json)：前端类型、生产构建和30条既有浏览器检查通过；浏览器使用隔离接口，不冒充真实数据库联调。
 
-用户随后授权发布：源码8d02e29已推送master，完整CI（57条真实MySQL浏览器及35条基础浏览器、实包与恢复演练）通过；ledger-38已签名排队，服务器healthy与外部新版仍待确认。工作树为 /workspace/store-ledger-web。当前发布状态以[发布记录](release.md)为准。
+用户随后授权发布：源码8d02e29已推送master，完整CI（57条真实MySQL浏览器及35条基础浏览器、实包与恢复演练）通过；ledger-38于12月2日17:19:05北京时间healthy，公网前后端准确版本、新费用页JS/CSS与移动匿名登录已核验。原20分钟超时保留，服务器下载网络故障后自动重试完成，未重新发版。工作树为 /workspace/store-ledger-web。详见[发布记录](release.md)。

@@ -4,7 +4,7 @@
 
 - [x] EXPENSE-STYLE.CODE — 保留组件，仅调整紧凑分组、层级、图标与展开指示；不改变业务/操作流程。[截图与交接](../design/expense-style-20261202/README.md)。
 - [x] EXPENSE-STYLE.VERIFY — 前端类型与构建、30项既有隔离接口浏览器检查通过；已查看实际手机截图。
-- [ ] EXPENSE-STYLE.PRODUCTION — ledger-38/Deployment8221120389已排队；20分钟确认超时退出1，17:14外部仍为旧版，等待服务器只读状态。未重发；[发布记录](../design/expense-style-20261202/release.md)。
+- [x] EXPENSE-STYLE.PRODUCTION — ledger-38/Deployment8221120389于12月2日17:19:05北京时间healthy；公网前后端8d02e29、实际费用JS/CSS和匿名移动登录核验通过。原20分钟超时保留，下载网络故障后原timer自动重试完成，未重发；[发布记录](../design/expense-style-20261202/release.md)。
 
 ## Web 移动端布局改版（2026-12-02）
 
@@ -12,7 +12,7 @@
 - [x] WEB-UI.CODE — Web 构建入口、38 个现有页面迁移、公共紧凑布局、经营数据首页、货品新增入口、费用金额优先与原权限门禁。[交接](../design/web-ezbookkeeping-20261202/README.md)。
 - [x] WEB-UI.VERIFY-BROWSER — 前端类型/构建、30 条隔离接口浏览器检查及 13 条客户端/主题检查通过，含草稿恢复、失败重试、角色与多尺寸。
 - [x] WEB-UI.VERIFY-DATABASE — 当前运行源码8d02e29完整CI46843963606通过，含57条真实MySQL浏览器（38路由×3宽度、角色撤权与原业务流程）、35条基础浏览器及真实成品/PM2/备份恢复演练；本地重复检查不加总。[证据与发布记录](../design/expense-style-20261202/release.md)。
-- [ ] WEB-UI.PRODUCTION — 用户授权联合发布，已签名ledger-38/Deployment8221120389；20分钟确认超时，旧版正常，服务器状态待取，尚未上线。不把queued或客户端超时冒充服务器明确成功/失败。
+- [x] WEB-UI.PRODUCTION — 用户授权联合发布ledger-38/Deployment8221120389已healthy；公网前后端准确SHA、live/ready和实际Vite资源200，390×844匿名登录无JS错误/横向溢出。用户真实账号试用、微信及异地备份不一并完成。
 
 
 更新日期：2026年12月1日（全页面精简与独立发布本地验证）。**13已完成，14工程与隔离运维交付已完成；14按最新约10位总使用者收敛，待日常规模与真实环境验收，完整DONE保留。00、02、04、05、06、07、08、10、11、12、13共11/15轮DONE；01真实微信/03手机待验收；09暂缓不计完成。**
@@ -25,13 +25,13 @@
 
 - [x] EXPENSE-DEFAULTS.CODE — 9项可维护分类，微信/密码新组织初始化及第13条旧数据补齐迁移；不覆盖自定义/停用/改名数据。[交接](default-expense-categories-20261201/README.md)。
 - [x] EXPENSE-DEFAULTS.VERIFY-LOCAL — 32项分类/认证/门店、34项账号/认证/门店、7项费用浏览器分别通过，重复不加总；旧数据升级与重复补齐、API构建/类型检查通过。
-- [ ] EXPENSE-DEFAULTS.PRODUCTION — 尚未发布；含后端与数据迁移，和待发布的日期前端修复一起发布时应使用联合范围。
+- [x] EXPENSE-DEFAULTS.PRODUCTION — 随ledger-38联合上线，第13条增量迁移已由签名发布代理执行并回传healthy，前后端8d02e29与ready核验通过；未在生产创建测试账。
 
 ## 报表日期单选修复（2026-12-01）
 
 - [x] DATE-PRESET.CODE — 月初/第7天范围重合时只保留一个选中身份，刷新保留，自定义明确区分；不影响API日期、权限和计算。[交接](../design/report-period-20261201/README.md)。
 - [x] DATE-PRESET.VERIFY-LOCAL — 7条真实MySQL报表浏览器回归通过，含月初/第7天、刷新、自定义、旧链接和API参数隔离；类型及H5/微信构建通过，7原生组件核验通过。
-- [ ] DATE-PRESET.PRODUCTION — 本修复未发布，与已经上线的导航ledger-30区分。
+- [x] DATE-PRESET.PRODUCTION — 随ledger-38于12月2日17:19:05北京时间healthy，公网8d02e29及实际报表JS/CSS200，旧导航ledger-30记录保留为历史。
 
 ## 首页分类导航（2026-12-01）
 
