@@ -147,3 +147,121 @@ test('browser back cancels a pending destructive confirmation before any update 
   await expect(page.getByRole('heading', { name: '原料', exact: true })).toBeVisible();
   expect(f.unknown).toEqual([]);
 });
+
+function deferred() {
+  let release!: () => void;
+  const promise = new Promise<void>(resolve => { release = resolve; });
+  return { promise, release };
+}
+
+for (const width of [320, 390, 1280]) test(`slow first load reserves page and summary space at ${width}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+  await webFixture(page); const access = deferred(), report = deferred();
+  await page.route('**/api/v1/**/access', async route => { await access.promise; await route.fallback(); });
+  await page.route('**/api/v1/**/reports?*', async route => { await report.promise; await route.fallback(); });
+  try {
+    await page.goto('/#/pages/store-home/index?orgId=' + ids.org);
+    await expect(page.locator('.access-page > .ui-skeleton')).toBeVisible();
+    await expect(page.getByRole('heading', { name: '多店账本', exact: true })).toBeVisible();
+    expect(await page.locator('.ui-skeleton__shapes').first().evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+    access.release();
+    await expect(page.getByRole('status', { name: '正在加载经营概览', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '费用登记', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '货品', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: `docs/design/loading-tabs-20261202/screenshots/loading-${width}.png`, fullPage: true });
+    report.release(); await expect(page.getByText('¥1930.80', { exact: true })).toBeVisible();
+  } finally { access.release(); report.release(); }
+});
+
+test('bottom categories retain the same shell and overview without duplicate reads or document navigation', async ({ page }) => {
+  await webFixture(page); let reads = 0, navigations = 0;
+  page.on('request', req => { if (/\/reports\?|\/workflow\/documents\?/.test(req.url())) reads++; if (req.isNavigationRequest() && req.frame() === page.mainFrame()) navigations++; });
+  await page.goto('/#/pages/store-home/index?orgId=' + ids.org);
+  await expect(page.getByText('¥1930.80', { exact: true })).toBeVisible();
+  const count = reads;
+  await page.evaluate(() => { (window as any).retainedNav = document.querySelector('.workspace-tabs'); (window as any).retainedSummary = document.querySelector('.workspace-summary'); });
+  for (const name of ['货品', '报表', '管理', '记账', '首页', '首页']) {
+    await page.getByRole('navigation', { name: '功能分类' }).getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('navigation', { name: '功能分类' })).toBeVisible();
+    expect(await page.evaluate(() => (window as any).retainedNav === document.querySelector('.workspace-tabs'))).toBe(true);
+  }
+  await expect(page.getByText('¥1930.80', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => (window as any).retainedSummary === document.querySelector('.workspace-summary'))).toBe(true);
+  expect(reads).toBe(count); expect(navigations).toBe(1);
+  await expect(page.locator('.ui-skeleton')).toHaveCount(0);
+});
+
+test('rapid report periods retain controls and selected view; late response never overwrites the latest filter', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const f = await webFixture(page); await page.goto('/#/pages/reports/index?orgId=' + ids.org);
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
+  await page.getByRole('button', { name: '费用分类', exact: true }).click();
+  const tabY = (await page.locator('.reports-tabs').boundingBox())!.y;
+  await page.evaluate(() => { (window as any).reportHeader = document.querySelector('.access-page__top'); (window as any).reportTabs = document.querySelector('.reports-tabs'); });
+  const week = deferred(), day = deferred(); let requests = 0;
+  await page.route('**/api/v1/**/reports?*', async route => {
+    const url = new URL(route.request().url()), start = url.searchParams.get('start')!, end = url.searchParams.get('end')!;
+    const isDay = start === end; requests++;
+    const response = structuredClone(f.report); response.filter = { ...response.filter, start, end }; response.metrics.profit = isDay ? '100.00' : '999.00';
+    await (isDay ? day.promise : week.promise);
+    await route.fulfill({ json: { data: response, meta: { requestId: 'loading-test' } } });
+  });
+  try {
+    await page.getByRole('button', { name: '近7天', exact: true }).click();
+    await expect.poll(() => requests).toBe(1);
+    await expect(page.getByRole('status', { name: '正在更新报表', exact: true })).toBeVisible();
+    await expect(page.locator('.reports-profit-value')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '费用分类', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect((await page.locator('.reports-tabs').boundingBox())!.y).toBeCloseTo(tabY, 0);
+    await page.getByRole('button', { name: '今天', exact: true }).click();
+    await expect.poll(() => requests).toBe(2);
+    expect(await page.evaluate(() => (window as any).reportHeader === document.querySelector('.access-page__top') && (window as any).reportTabs === document.querySelector('.reports-tabs'))).toBe(true);
+    await page.screenshot({ path: 'docs/design/loading-tabs-20261202/screenshots/report-updating.png', fullPage: true });
+    day.release(); await expect(page.locator('.reports-profit-value')).toHaveText('¥100.00');
+    week.release(); await page.waitForLoadState('networkidle');
+    await expect(page.locator('.reports-profit-value')).toHaveText('¥100.00');
+    await expect(page.getByRole('button', { name: '费用分类', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: '今天', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.reports-page')).toContainText('水电费');
+    await page.getByRole('button', { name: '筛选门店与日期', exact: true }).click();
+    await page.getByRole('button', { name: '查看这些账目', exact: true }).click();
+    await expect(page.getByRole('button', { name: '筛选门店与日期', exact: true })).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.reports-profit-value')).toHaveText('¥100.00');
+  } finally { week.release(); day.release(); }
+});
+
+test('failed report filter hides old amounts, stops skeleton and retries in the same frame', async ({ page }) => {
+  await webFixture(page); await page.goto('/#/pages/reports/index?orgId=' + ids.org);
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80'); let failed = false;
+  await page.route('**/api/v1/**/reports?*', async route => {
+    if (!failed) { failed = true; await route.fulfill({ status: 503, json: { error: { code: 'DEPENDENCY_UNAVAILABLE', message: '报表暂不可用，请重试' }, meta: { requestId: 'loading-test' } } }); }
+    else await route.fallback();
+  });
+  await page.getByRole('button', { name: '今天', exact: true }).click();
+  await expect(page.getByText('报表暂不可用，请重试', { exact: true })).toBeVisible();
+  await expect(page.locator('.reports-profit-value')).toHaveCount(0);
+  await expect(page.locator('.ui-skeleton')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '今天', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: '重新载入', exact: true }).click();
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
+});
+
+test('background refresh retains navigation, blocks recording and clears content immediately on revoked permission', async ({ page }) => {
+  const f = await webFixture(page); await page.goto('/#/pages/store-home/index?orgId=' + ids.org);
+  await expect(page.getByText('¥1930.80', { exact: true })).toBeVisible(); const gate = deferred();
+  await page.route('**/api/v1/**/access', async route => { await gate.promise; await route.fulfill({ status: 403, json: { error: { code: 'ACCESS_DENIED', message: '门店权限已变化，请重新选店' }, meta: { requestId: 'loading-test' } } }); });
+  try {
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(page.getByRole('status', { name: '正在更新', exact: true })).toBeVisible();
+    expect(await page.locator('.access-page__content').evaluate(el => (el as HTMLElement).inert)).toBe(true);
+    await expect(page.getByRole('navigation', { name: '功能分类' })).toBeVisible();
+    await page.getByRole('navigation').getByRole('button', { name: '货品', exact: true }).click();
+    expect(f.writes).toHaveLength(0);
+    gate.release();
+    await expect(page.getByText('门店权限已变化，请重新选店', { exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: '功能分类' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '添加原料', exact: true })).toHaveCount(0);
+    await expect(page.getByText('¥1930.80', { exact: true })).toHaveCount(0);
+  } finally { gate.release(); }
+});

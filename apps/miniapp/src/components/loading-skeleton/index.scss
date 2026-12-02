@@ -1,0 +1,17 @@
+.ui-skeleton { width: 100%; min-width: 0; }
+.ui-skeleton__shapes { display: grid; gap: var(--space-regular); animation: skeleton-breathe 1.6s ease-in-out infinite alternate; }
+.ui-skeleton__block { display: block; background: var(--color-muted); border-radius: var(--control-radius); height: .875rem; }
+.ui-skeleton__field { display: grid; gap: var(--space-small); flex: 1; min-width: 0; }
+.ui-skeleton__label { width: 4rem; max-width: 100%; }
+.ui-skeleton__input { width: 100%; height: var(--button-height); }
+.ui-skeleton__name { width: 55%; }
+.ui-skeleton__detail { width: 75%; height: .75rem; }
+.ui-skeleton__row { display: flex; align-items: center; gap: var(--space-medium); min-height: 4.25rem; padding-block: var(--space-medium); border-bottom: var(--web-divider); }
+.ui-skeleton__icon { width: 2.5rem; height: 2.5rem; flex: none; }
+.ui-skeleton__metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-large); padding-block: var(--space-regular); }
+.ui-skeleton__amount { width: 80%; height: var(--font-hero); }
+.ui-skeleton--summary .ui-skeleton__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ui-skeleton--summary .ui-skeleton__amount { height: var(--font-title); }
+.ui-skeleton--report .ui-skeleton__metrics { border: var(--web-divider); border-radius: var(--card-radius); padding: var(--space-regular); min-height: 16rem; }
+@keyframes skeleton-breathe { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton__shapes { animation: none; } }

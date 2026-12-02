@@ -5,28 +5,31 @@ import type { DocumentRecord, ReportResult, StoreAccess } from '@store-ledger/co
 import { documentApi } from '../../services/documents';
 import { reportsApi } from '../../services/reports';
 import { errorMessage } from '../../services/api';
+import LoadingSkeleton from '../../components/loading-skeleton';
 import { navigate } from '../../features/stores/shared';
 import { businessNavigate, recordLabel } from '../../features/ledger/shared';
 
 export default function Overview({ scope, children }: { scope: StoreAccess; children?: ReactNode }) {
   const [data, setData] = useState<{ report: ReportResult; recent: DocumentRecord[] } | null>(null);
   const [error, setError] = useState(''), [revision, setRevision] = useState(0);
+  const [loading, setLoading] = useState(true);
   const end = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
   useEffect(() => {
-    let active = true; setData(null); setError('');
+    let active = true; setError(''); setLoading(true);
     Promise.all([
       reportsApi.get(scope.orgId, { start: end.slice(0, 7) + '-01', end, storeIds: [scope.store.id] }),
       documentApi.list(scope.orgId, scope.store.id, { status: 'POSTED' }),
     ]).then(([report, recent]) => { if (active) setData({ report, recent: recent.items.slice(0, 5) }); })
-      .catch(failure => { if (active) setError(errorMessage(failure)); });
+      .catch(failure => { if (active) { setData(null); setError(errorMessage(failure)); } })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [scope.orgId, scope.store.id, end, revision]);
+  }, [scope, end, revision]);
   return <>
     <section className='workspace-summary' aria-label='本月经营概览'>
       <div className='web-list-header'><h2>本月概览</h2><button onClick={() => navigate('reports', scope.orgId)}>查看报表<ChevronRight size={14} aria-hidden='true' /></button></div>
-      {error ? <div className='workspace-summary__error' role='status'><span>{error}</span><button onClick={() => setRevision(value => value + 1)}>重试</button></div> : <>
+      {error ? <div className='workspace-summary__error' role='status'><span>{error}</span><button onClick={() => setRevision(value => value + 1)}>重试</button></div> : !data ? <LoadingSkeleton variant='summary' label='正在加载经营概览' /> : <>
         <div className='workspace-summary__values'>{(['netSales','expenses','profit'] as const).map((key,index)=><div key={key}><span>{['净营业额','费用工资','经营利润'][index]}</span><strong>{!data?'—':data.report.metrics[key]===null?'未登记':'¥'+data.report.metrics[key]}</strong></div>)}</div>
-        <div className='workspace-summary__footer'>{data ? <span className={'web-badge' + (!data.report.quality.verified ? ' web-badge--warning' : '')}>{data.report.quality.verified ? '已核定' : '待核对'}</span> : <span>正在读取经营数据</span>}<span>{end.slice(0,7).replace('-',' 年 ')} 月</span></div>
+        <div className='workspace-summary__footer'><span className={'web-badge' + (!data.report.quality.verified ? ' web-badge--warning' : '')}>{data.report.quality.verified ? '已核定' : '待核对'}</span><span>{loading ? '更新中 · ' : ''}{end.slice(0,7).replace('-',' 年 ')} 月</span></div>
       </>}
     </section>
     {children}
@@ -38,7 +41,7 @@ export default function Overview({ scope, children }: { scope: StoreAccess; chil
         <span className='web-list-row__value'>¥{row.total}</span><ChevronRight className='ui-card__chevron' aria-hidden='true' />
       </button>)}
       {data && !data.recent.length && <div className='workspace-empty'><Receipt aria-hidden='true' /><span>暂无入账记录</span></div>}
-      {!data && !error && <div className='web-skeleton' aria-label='正在读取入账记录' />}
+      {!data && !error && <LoadingSkeleton variant='list' label='正在加载入账记录' />}
       {error && <span className='auth-page__hint'>记录可在“全部记录”中查看</span>}
     </section>
   </>;

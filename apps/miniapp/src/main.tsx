@@ -3,6 +3,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import Browser, { routeSnapshot, subscribeRoute } from './platform/browser';
 import { BrowserDialogs } from './platform/dialogs';
+import LoadingSkeleton from './components/loading-skeleton';
 import './styles/theme';
 import './features/auth/auth.scss';
 import './features/stores/stores.scss';
@@ -19,7 +20,10 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
 function App() {
   const route = useSyncExternalStore(subscribeRoute, routeSnapshot), path = route.split('?')[0]!;
   const Screen = routes[path];
-  return <><ErrorBoundary key={route}><Suspense fallback={<main className='web-loading' role='status'><div className='web-skeleton' /><div className='web-skeleton' /><span>正在载入</span></main>}>
+  // Only the read-only report keeps its frame across filter changes. Editors keep
+  // full resource keys, so another record/store never inherits local form state.
+  const screenKey = path === '/pages/reports/index' ? path + ':' + new URL(route, location.origin).searchParams.get('orgId') : route;
+  return <><ErrorBoundary key={screenKey}><Suspense fallback={<main className='web-loading'><LoadingSkeleton /></main>}>
     {Screen ? <div data-route={path}><Screen /></div> : <main className='auth-page'><h1>页面不存在</h1><button className='auth-page__action' onClick={() => void Browser.redirectTo({ url: '/pages/stores/index' })}>返回门店</button></main>}
   </Suspense></ErrorBoundary><BrowserDialogs /></>;
 }

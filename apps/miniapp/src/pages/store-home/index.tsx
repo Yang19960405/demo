@@ -19,16 +19,17 @@ export default function StoreHomePage() {
     const selected = workspace.selection(context.user.id);
     if (!selected || !org || selected.orgId !== org.orgId) throw new ApiError('ACCESS_DENIED', '请重新选择门店');
     return accessApi.storeContext(selected.orgId, selected.storeId);
-  });
+  }, { keepContentOnRefresh: true });
   const state = page.state, [selection,setSelection] = useState<{ scope: string; section: Section } | null>(null), keys=useRef<Record<string,string>>({});
   const scopeKey=state ? [state.data.userId,state.data.orgId,state.data.store.id,state.data.role,state.data.store.actions.join(','),state.org?.canManage].join(':') : '';
   const sectionKey='ledger:web-section:'+scopeKey;
   const savedSection=scopeKey?sessionStorage.getItem(sectionKey):null;
   const section:Section=selection?.scope===scopeKey ? selection.section : savedSection&&['home','ledger','goods','reports','manage'].includes(savedSection)?savedSection as Section:'home';
+  const [visitedHome, setVisitedHome] = useState('');
   const actions=state?.data.store.actions ?? [];
   const canRecord=actions.includes('record'),canReview=actions.includes('review'),canManage=Boolean(state?.org?.canManage),canConfigure=canManage&&actions.includes('configure');
   const sections: { id: Section; label: string; icon?: string }[]=[{id:'home',label:'首页'},{id:'ledger',label:canRecord?'记账':'账目'},{id:'goods',label:'货品'},{id:'reports',label:'报表'},{id:'manage',label:canManage?'管理':'我的',icon:canManage?'manage':'account'}];
-  function select(next: Section){sessionStorage.setItem(sectionKey,next);setSelection({scope:scopeKey,section:next});}
+  function select(next: Section){if(next===section)return;if(section==='home')setVisitedHome(scopeKey);sessionStorage.setItem(sectionKey,next);setSelection({scope:scopeKey,section:next});}
   useEffect(()=>{if(scopeKey)Browser.nextTick(()=>{void Browser.pageScrollTo({scrollTop:0,duration:0}).catch(()=>{});});},[scopeKey,section]);
   const operation=useOperation(page.report,page.revision,page.clearError);
   async function create(type:DocumentType){if(!state)return;const s=state.data,key=s.userId+s.store.id+type;const requestId=keys.current[key]??operationId();keys.current[key]=requestId;const row=await operation.run(async()=>{if(type==='SALE'){const c=await salesApi.context(s.orgId,s.store.id,new Date(Date.now()+28800000).toISOString().slice(0,10));if(c.channels.length===1&&c.sources.length===1&&c.sources[0]!.mode==='SUMMARY')return documentApi.get(s.orgId,s.store.id,c.sources[0]!.documentId);}return documentApi.create(s.orgId,s.store.id,{type,requestId});});if(row){delete keys.current[key];businessNavigate(['EXPENSE','PAYROLL'].includes(type)?'expense-edit':type==='SALE'?'sales-edit':'document-edit',s.orgId,row.id);}}
@@ -39,14 +40,14 @@ export default function StoreHomePage() {
     {extended&&actions.includes('payrollDetails')&&<Button className='workspace-action' disabled={operation.busy} onClick={()=>void create('PAYROLL')}><span className='workspace-action__icon'><Users aria-hidden='true'/></span><span>工资登记</span></Button>}
   </View>;
   const link = (label: string, path: string) => <Button className='workspace-link' onClick={()=>navigate(path,state!.data.orgId)}><Text>{label}</Text><ChevronRight className='workspace-link__chevron' aria-hidden='true'/></Button>;
-  return <Page showBack={false} title={section==='home'?'多店账本':sections.find(item=>item.id===section)!.label} error={page.error} loading={page.loading} reload={page.reload}>{state && <View className='workspace'>
+  const tabs = state && <nav className='workspace-tabs' aria-label='功能分类'>{sections.map(item=><Button key={item.id} className={'workspace-tabs__item'+(section===item.id?' workspace-tabs__item--selected':'')} accessibleName={item.label} selected={section===item.id} disabled={operation.busy} onClick={()=>select(item.id)}>{(() => { const Icon=navIcons[item.id]; return <Icon aria-hidden='true'/>; })()}<Text>{item.label}</Text></Button>)}</nav>;
+  return <Page showBack={false} title={section==='home'?'多店账本':sections.find(item=>item.id===section)!.label} error={page.error} loading={page.loading} refreshing={page.refreshing} footer={tabs} reload={page.reload}>{state && <View className='workspace'>
     <View className='ledger-home-title'><View><Text className='auth-page__hero-title'>{state.data.store.name}</Text><Text className='auth-page__hint'>{roleLabels[state.data.role]}</Text></View><Button className='ledger-quiet-button' onClick={() => navigate('stores',state.data.orgId)}>切换门店</Button></View>
     {state.data.store.status==='DISABLED'&&<Text className='auth-page__hint'>门店已停用，仅可查看历史记录。</Text>}
     <View className='workspace-panel'>
-      {section==='home'&&<>
+      {(section==='home'||visitedHome===scopeKey)&&<div hidden={section!=='home'} key={scopeKey} className='workspace-home'>
         <Overview scope={state.data}>{canRecord&&<section className='workspace-registration'><h2 className='auth-page__heading'>常用登记</h2>{registration()}</section>}{canReview&&<Button className='workspace-link' onClick={()=>businessNavigate('documents',state.data.orgId,undefined,{status:'SUBMITTED'})}><Text>待审核单据</Text><ChevronRight className='workspace-link__chevron' aria-hidden='true'/></Button>}</Overview>
-
-      </>}
+      </div>}
       {section==='ledger'&&<>
         {canRecord&&registration(true)}
         {canReview&&<Button className='workspace-link' onClick={()=>businessNavigate('documents',state.data.orgId,undefined,{status:'SUBMITTED'})}><Text>待审核单据</Text><ChevronRight className='workspace-link__chevron' aria-hidden='true'/></Button>}
@@ -81,6 +82,5 @@ export default function StoreHomePage() {
         <View className='workspace-links'>{link('操作记录','activity')}<Button className='workspace-link' onClick={()=>navigate('account')}><Text>我的账号</Text><ChevronRight className='workspace-link__chevron' aria-hidden='true'/></Button></View>
       </>}
     </View>
-    <nav className='workspace-tabs' aria-label='功能分类'>{sections.map(item=><Button key={item.id} className={'workspace-tabs__item'+(section===item.id?' workspace-tabs__item--selected':'')} accessibleName={item.label} selected={section===item.id} disabled={operation.busy} onClick={()=>select(item.id)}>{(() => { const Icon=navIcons[item.id]; return <Icon aria-hidden='true'/>; })()}<Text>{item.label}</Text></Button>)}</nav>
   </View>}{!state&&!page.loading&&<Button className='auth-page__action' onClick={()=>navigate('stores')}>重新选店</Button>}</Page>;
 }

@@ -12,13 +12,13 @@ export function useRouter() {
   return { path: url.pathname, params: Object.fromEntries(url.searchParams) as Record<string, string | undefined> };
 }
 export function useDidShow(callback: () => void) {
+  const route = useSyncExternalStore(subscribeRoute, routeSnapshot);
   const latest = useRef(callback); latest.current = callback;
   useEffect(() => {
     latest.current();
-    const route = routeSnapshot();
     let frame = 0;
     // Re-entering the same hash URL still needs fresh permissions and data.
-    // Changed routes are remounted by App; coalesce native popstate/hashchange.
+    // Route changes run this effect; coalesce native same-route reentry events.
     const reentered = () => {
       if (routeSnapshot() !== route) return;
       cancelAnimationFrame(frame);
@@ -34,7 +34,7 @@ export function useDidShow(callback: () => void) {
       window.removeEventListener('popstate', reentered);
       window.removeEventListener('hashchange', reentered);
     };
-  }, []);
+  }, [route]);
 }
 function navigate(url: string, replace = false, reset = false) {
   if (!/^\/pages\/[a-z-]+\/index(?:\?.*)?$/.test(url)) return Promise.reject(new Error('无效的页面地址'));

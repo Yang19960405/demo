@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-async function capture(page:Page,name:string){await page.reload();await expect(page.locator('.access-page')).toBeVisible();await expect(page.getByText('正在读取，请稍候…',{exact:true})).toHaveCount(0);const viewport=page.viewportSize()!;const height=await page.locator('.access-page').last().evaluate(e=>Math.ceil(e.getBoundingClientRect().height)+24);await page.setViewportSize({width:viewport.width,height:Math.max(viewport.height,height)});await page.screenshot({path:(process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/iter04/':'../../docs/architecture/validation/iter04/')+name+'.png',fullPage:true});await page.setViewportSize(viewport);}
+async function capture(page:Page,name:string){await page.reload();await expect(page.locator('.access-page')).toBeVisible();await expect(page.locator('.access-page > .ui-skeleton')).toHaveCount(0);const viewport=page.viewportSize()!;const height=await page.locator('.access-page').last().evaluate(e=>Math.ceil(e.getBoundingClientRect().height)+24);await page.setViewportSize({width:viewport.width,height:Math.max(viewport.height,height)});await page.screenshot({path:(process.env.UI_EVIDENCE_ROOT?process.env.UI_EVIDENCE_ROOT+'/iter04/':'../../docs/architecture/validation/iter04/')+name+'.png',fullPage:true});await page.setViewportSize(viewport);}
 import { businessFixture } from './support/business-fixture.js';
 test('real UI and MySQL: configure a unit/material then preview and save a configurable fee rule', async t => {
   const f = await businessFixture(t);

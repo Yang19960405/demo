@@ -66,7 +66,7 @@ test('all configured routes render synthetic records at phone and desktop widths
   // A separate context keeps login unauthenticated; the password suite also verifies successful login.
   const page=route==='login'?login:f.page;
   await f.go(page,route,extra);await page.reload();await expect(ready[route]!(page)).toBeVisible();
-  await expect(page.getByText('正在读取，请稍候…',{exact:true})).toHaveCount(0);await page.waitForLoadState('networkidle');
+  await expect(page.locator('.access-page > .ui-skeleton')).toHaveCount(0);await page.waitForLoadState('networkidle');
   await expect(page.locator('.ui-feedback--error')).toHaveCount(0);
   await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur();window.scrollTo(0,0);});
   for(const width of [320,390,1280]){

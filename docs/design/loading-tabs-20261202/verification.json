@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-02T09:47:45.562294+00:00",
+  "baseCommit": "c5442da339a6b1d6596ccfdee00957beb071689d",
+  "implementation": "uncommitted working tree",
+  "productionChanged": false,
+  "frontendTypecheck": true,
+  "productionBuild": true,
+  "apiAndTestTypecheck": true,
+  "checks": {
+    "webRegression": {
+      "passed": 19,
+      "log": ".cache/delivery/loading-web-tests.log"
+    },
+    "realDatabasePages": {
+      "passed": 57,
+      "log": ".cache/delivery/loading-real-ui.log"
+    },
+    "realDatabaseReportRecheck": {
+      "passed": 7,
+      "log": ".cache/delivery/loading-report-ui.log"
+    },
+    "browserEnvironmentRetry": {
+      "passed": 6,
+      "log": ".cache/delivery/loading-health-retry.log"
+    },
+    "finalReportBrowser": {
+      "passed": 3,
+      "log": ".cache/delivery/loading-report-browser-final.log"
+    }
+  },
+  "browserUniqueCoverage": 42,
+  "initialBrowserRun": {
+    "passed": 37,
+    "failed": 5,
+    "reason": "Local API on port 3000 was not started; unchanged health tests rerun successfully after startup."
+  },
+  "mechanicalDesignFindings": [],
+  "screenshots": "screenshots/",
+  "notes": [
+    "57 real database browser cases include all 38 routes at 3 viewport widths.",
+    "Repeated report and browser checks are not added to unique coverage.",
+    "Only isolated synthetic data used; temporary databases and accounts cleaned.",
+    "No deployment command executed; production remains ledger-38."
+  ]
+}
