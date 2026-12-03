@@ -1,0 +1,2 @@
+import Button from '../platform-button';
+export default function WarmContext({name,detail,action,onClick,disabled=false}:{name:string;detail?:string;action:string;onClick:()=>void;disabled?:boolean}){return <div className='ledger-context'><div className='ledger-context__main'><span className='ledger-context__store'>{name}</span>{detail&&<span className='ledger-context__range'>{detail}</span>}</div><Button className='warm-context-edit' disabled={disabled} onClick={onClick}>{action}</Button></div>;}

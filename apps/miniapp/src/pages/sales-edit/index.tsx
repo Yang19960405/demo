@@ -1,3 +1,5 @@
+import WarmContext from '../../components/warm/context';
+import WarmIcon from '../../components/warm/icon';
 import { DocumentClosingActions,ReversalNotice } from '../../features/closing/shared';
 import { useEffect, useRef, useState } from 'react';
 import { Text, View } from '../../platform/elements';
@@ -171,11 +173,11 @@ export default function SalesEditPage() {
  if(scope&&row&&(row.reversalOfId||row.reversedById))return <Page title='更正关联记录' error={page.error} loading={page.loading} reload={page.reload}><ReversalNotice scope={scope} doc={row}/></Page>;
     return <Page title={refund ? '退款登记' : '营业额登记'} loading={page.loading} error={page.error} reload={reload}>{scope && row && data && <View className={editable ? 'ledger-editor sales-editor' : 'ledger-section'}>{validation && <Feedback kind='error' title={validation}/>}
  {editable && input && sales ? <>
- <View className='ledger-context'><Text>{scope.store.name}</Text><Button className='ledger-quiet-button' disabled={operation.busy} onClick={() => setShowDate(!showDate)}>{input.businessDate} · 修改日期</Button></View>{showDate && <DateField label={refund ? '退款日期' : '营业日期'} value={input.businessDate ?? ''} disabled={operation.busy} onChange={value => change({ businessDate: value || null })}/>}
+ <WarmContext name={scope.store.name} detail={input.businessDate??''} action='修改日期' disabled={operation.busy} onClick={()=>setShowDate(!showDate)}/>{showDate && <DateField label={refund ? '退款日期' : '营业日期'} value={input.businessDate ?? ''} disabled={operation.busy} onChange={value => change({ businessDate: value || null })}/>}
  {row.returnReason && <Feedback kind='conflict' title={'需要修改：' + row.returnReason}/>}
  {refund ? <Card title='原销售记录'><Text>{data.source?.businessDate} · {sales.channel}</Text><Text>原销售 ¥{data.source?.total} · 已退 ¥{data.sourcePosting?.refunded}</Text><Text className='auth-page__heading'>还可退 ¥{data.sourcePosting?.refundable}</Text></Card> : <>
  <View className={'sales-channel' + (context?.channels.length ? ' sales-channel--configured' : '')}>
-   {context?.channels.length ? <><Button className='sales-channel__select' disabled={operation.busy} onClick={() => setPicker({ kind: 'channel' })}><View className='sales-channel__value'><Text className='sales-caption'>售卖渠道</Text><Text className='sales-section-title'>{sales.channel || '选择售卖渠道'}</Text></View><Text className='sales-caption'>{sales.channel ? '更换' : '请选择'}</Text></Button>
+   {context?.channels.length ? <><Button className='sales-channel__select' disabled={operation.busy} onClick={() => setPicker({ kind: 'channel' })}><WarmIcon name='cart' className='warm-row__icon'/><View className='sales-channel__value'><Text className='sales-caption'>售卖渠道</Text><Text className='sales-section-title'>{sales.channel || '选择售卖渠道'}</Text></View><Text className='sales-caption'><span aria-hidden='true'>›</span></Text></Button>
      {scope.store.actions.includes('configure') && <Button className='sales-quiet' disabled={operation.busy} onClick={() => openChannelSetup()}>添加渠道</Button>}
    </> : <><Text className='sales-section-title'>{context ? '先添加售卖渠道' : '正在读取售卖渠道'}</Text><Text className='sales-caption'>{scope.store.actions.includes('configure') ? '例如：超市收银、外卖、自营' : '请负责人设置渠道，已填金额会保留。'}</Text>{context && scope.store.actions.includes('configure') && <Button className='auth-page__action' disabled={operation.busy} onClick={() => openChannelSetup()}>添加渠道</Button>}</>}
  </View>

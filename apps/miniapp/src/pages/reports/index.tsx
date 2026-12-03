@@ -1,3 +1,4 @@
+import WarmArtwork from '../../components/warm/artwork';
 import { TrendingUp, Package, Receipt, Wallet, ChevronDown, Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import LoadingSkeleton from '../../components/loading-skeleton';
@@ -28,7 +29,7 @@ function QualityNotice({ quality: q, onReview }: { quality: ReportQuality; onRev
     <View className='reports-notice__top'><Button className='reports-notice__toggle' expanded={open} onClick={() => setOpen(!open)}>
       <View className='reports-notice__heading'><Text className='reports-section-title'>账目待核对</Text><Text className='reports-toggle-label'>{open ? '收起' : '详情'}{issues.length > 2 ? ` · ${issues.length}项` : ''}</Text></View>
       {issues.length ? issues.slice(0, 2).map(issue => <Text key={issue.label} className='reports-caption'>{issue.label} {issue.value}</Text>) : <Text className='reports-caption'>尚未完成结账核定</Text>}
-    </Button><Button className='reports-notice__review' onClick={onReview}>去核对</Button></View>
+    </Button><WarmArtwork name='mascotSmall' className='reports-notice__mascot'/><Button className='reports-notice__review' onClick={onReview}>去核对</Button></View>
     {open && <View className='reports-notice__details'>
       {issues.map(issue => <View key={issue.label} className='reports-value-row'><Text>{issue.label}</Text><Text className='reports-number'>{issue.value}</Text></View>)}
       {!issues.length && <Text>账目已登记，结账后才能核定利润。</Text>}
@@ -79,9 +80,8 @@ export default function ReportsPage() {
   function review() { if (scope && data) businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: data.stores.find(s => !s.quality.verified)?.id ?? scope.store.id }); }
   return <Page title='经营概览' loading={page.loading} refreshing={page.refreshing} blockWhileRefreshing={false} error={page.error} reload={page.reload}>{scope && data && <View className='reports-page'>
     <View className='reports-filter'>
-      <View className='reports-filter__top'><Text className='reports-section-title'>{selectedStores.length === 1 ? selectedStores[0]!.name : '所选 ' + selectedStores.length + ' 家店'}</Text><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店与日期'}</Button></View>
-      <Text className='reports-caption'>{filter.start} 至 {filter.end}</Text>
-      <View className='reports-shortcuts'>{quickPeriods.map((v, i) => <Button key={v} className={'reports-period' + (v === selectedPeriod ? ' reports-period--selected' : '')} selected={v === selectedPeriod} onClick={() => quick(v)}>{['今天', '近7天', '本月'][i]}</Button>)}</View>
+      <View className='reports-filter__top'><View className='reports-filter__identity'><Text className='reports-section-title'>{selectedStores.length === 1 ? selectedStores[0]!.name : '所选 ' + selectedStores.length + ' 家店'}</Text><Text className='reports-caption'>{filter.start} 至 {filter.end}</Text></View><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店与日期'}</Button></View>
+      <View className='reports-shortcuts'>{[...quickPeriods].reverse().map((v, i) => <Button key={v} className={'reports-period' + (v === selectedPeriod ? ' reports-period--selected' : '')} selected={v === selectedPeriod} onClick={() => quick(v)}>{{today:'今天',week:'近7天',month:'本月'}[v]}</Button>)}</View>
       {custom && <View className='ledger-section reports-filter__fields'>
         <DateField label='从哪天开始看' value={start} onChange={setStart} max={today()} /><DateField label='截止日期' value={end} onChange={setEnd} max={today()} />
         <Consent checked={!ids} onChange={checked => setIds(checked ? undefined : data.filter.storeIds)}>全部已授权门店</Consent>
@@ -91,15 +91,17 @@ export default function ReportsPage() {
     </View>
 
     <View className='reports-tabs'>{views.map(v => <Button key={v.id} accessibleName={v.name} selected={view === v.id} className={'reports-tab' + (view === v.id ? ' reports-tab--selected' : '')} onClick={() => setView(v.id)}>{v.label}</Button>)}</View>
-    {waiting ? !page.error && <LoadingSkeleton variant='report' label='正在更新报表' /> : <><View className='reports-summary'>
+    {waiting ? !page.error && <LoadingSkeleton variant='report' label='正在更新报表' /> : <><View className='reports-summary warm-hero'>
       <View className='reports-summary__heading'><Text className='reports-label'>经营利润</Text><Text className='reports-status'>{data.quality.verified ? '已核定' : '待核对'}</Text></View>
       <Text className={'reports-profit-value' + (data.metrics.profit === null ? ' reports-profit-value--missing' : '')}>{data.metrics.profit === null ? '暂未算出' : amount(data.metrics.profit)}</Text>
       {!data.quality.verified && <Text className='reports-caption'>{data.metrics.profit === null ? '补齐营业额后显示' : '仅供参考，尚未核定'}</Text>}
+      <span className='warm-hero__dots' aria-hidden='true'/><WarmArtwork name='mascotHero' className='warm-hero__mascot'/><span className='warm-hero__scallop' aria-hidden='true'/>
+    </View>
       <View className='reports-metrics'>
         <Metric label='净营业额' value={data.metrics.netSales} /><Metric label='原料成本' value={data.metrics.consumption} />
         <Metric label='费用工资' value={data.metrics.expenses} /><Metric label='合同扣费' value={data.metrics.contractFees} />
       </View>
-      <Button className='reports-disclosure' expanded={calculation} onClick={() => setCalculation(!calculation)}><Text>利润怎么算</Text><Text className='reports-toggle-label'>{calculation ? '收起' : '展开'}</Text></Button>
+      <View className='reports-calculation-card'><Button className='reports-disclosure' expanded={calculation} onClick={() => setCalculation(!calculation)}><Text>利润怎么算</Text><Text className='reports-toggle-label'>{calculation ? '收起' : '查看'}</Text></Button>
       {calculation && <ProfitBreakdown m={data.metrics} />}
     </View>
 

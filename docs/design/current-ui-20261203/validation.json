@@ -1,0 +1,18 @@
+{
+  "screens": 52,
+  "modules": 13,
+  "search": "passed",
+  "emptySearch": "passed",
+  "zoomAndEscape": "passed",
+  "singlePngDownload": "passed",
+  "mobileOverflow": false,
+  "pdfFigureOverflow": [],
+  "pageErrors": [],
+  "pdfPages": 25,
+  "pdfVisualReview": "rendered all 25 pages; overview and key pages inspected",
+  "routeCoverage": 38,
+  "businessRoutes": 36,
+  "engineeringRoutes": 2,
+  "sourceCodeSha": "5903bc420d243ca7701329b9561b809954c4d34b",
+  "zipIntegrity": "passed"
+}

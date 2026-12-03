@@ -1,0 +1,400 @@
+[
+  {
+    "frame": 1,
+    "caption": "01 · 首页本月概览、常用登记、待办和近期账目",
+    "route": "store-home",
+    "state": "home",
+    "source": "reference/screenshots/01.png",
+    "implementation": "implementation/home-unrecorded-375.png"
+  },
+  {
+    "frame": 2,
+    "caption": "02 · 记账分类营业额、采购、领用、费用及账目查询入口",
+    "route": "store-home",
+    "state": "ledger",
+    "source": "reference/screenshots/02.png",
+    "implementation": "implementation/ledger-375.png"
+  },
+  {
+    "frame": 3,
+    "caption": "03 · 货品分类原料和商品分组管理，新增入口直接可见",
+    "route": "store-home",
+    "state": "goods",
+    "source": "reference/screenshots/03.png",
+    "implementation": "implementation/goods-375.png"
+  },
+  {
+    "frame": 4,
+    "caption": "04 · 报表分类经营概览与授权报表入口",
+    "route": "store-home",
+    "state": "reports",
+    "source": "reference/screenshots/04.png",
+    "implementation": "implementation/report-home-375.png"
+  },
+  {
+    "frame": 5,
+    "caption": "05 · 管理分类负责人可用的门店、成员与业务设置",
+    "route": "store-home",
+    "state": "manage",
+    "source": "reference/screenshots/05.png",
+    "implementation": "implementation/manage-375.png"
+  },
+  {
+    "frame": 6,
+    "caption": "06 · 账号密码登录账号、密码、显示密码和明确登录动作",
+    "route": "login",
+    "state": null,
+    "source": "reference/screenshots/06.png",
+    "implementation": "implementation/login-375.png"
+  },
+  {
+    "frame": 7,
+    "caption": "07 · 选择门店展示可访问门店，选择当前工作门店",
+    "route": "stores",
+    "state": null,
+    "source": "reference/screenshots/07.png",
+    "implementation": "implementation/pages/stores-375.png"
+  },
+  {
+    "frame": 8,
+    "caption": "08 · 个人账号查看当前身份、选择门店及账号操作",
+    "route": "account",
+    "state": null,
+    "source": "reference/screenshots/08.png",
+    "implementation": "implementation/pages/account-375.png"
+  },
+  {
+    "frame": 9,
+    "caption": "09 · 修改密码验证原密码，设置新的登录密码",
+    "route": "password-change",
+    "state": null,
+    "source": "reference/screenshots/09.png",
+    "implementation": "implementation/pages/password-change-375.png"
+  },
+  {
+    "frame": 10,
+    "caption": "10 · 使用帮助登录与日常操作的帮助入口",
+    "route": "help",
+    "state": null,
+    "source": "reference/screenshots/10.png",
+    "implementation": "implementation/pages/help-375.png"
+  },
+  {
+    "frame": 11,
+    "caption": "11 · 门店管理维护门店资料和状态",
+    "route": "store-manage",
+    "state": null,
+    "source": "reference/screenshots/11.png",
+    "implementation": "implementation/pages/store-manage-375.png"
+  },
+  {
+    "frame": 12,
+    "caption": "12 · 门店资料名称、负责人、营业日等资料编辑",
+    "route": "store-edit",
+    "state": null,
+    "source": "reference/screenshots/12.png",
+    "implementation": "implementation/pages/store-edit-375.png"
+  },
+  {
+    "frame": 13,
+    "caption": "13 · 成员管理成员列表、登录账号与邀请入口",
+    "route": "members",
+    "state": null,
+    "source": "reference/screenshots/13.png",
+    "implementation": "implementation/pages/members-375.png"
+  },
+  {
+    "frame": 14,
+    "caption": "14 · 成员权限维护角色、可访问门店和独立能力",
+    "route": "member-edit",
+    "state": null,
+    "source": "reference/screenshots/14.png",
+    "implementation": "implementation/pages/member-edit-375.png"
+  },
+  {
+    "frame": 15,
+    "caption": "15 · 添加登录账号由负责人创建成员的账号密码",
+    "route": "password-account",
+    "state": null,
+    "source": "reference/screenshots/15.png",
+    "implementation": "implementation/pages/password-account-375.png"
+  },
+  {
+    "frame": 16,
+    "caption": "16 · 邀请成员配置受邀身份与门店范围",
+    "route": "invitation",
+    "state": null,
+    "source": "reference/screenshots/16.png",
+    "implementation": "implementation/pages/invitation-375.png"
+  },
+  {
+    "frame": 17,
+    "caption": "17 · 审核设置维护本人复核等必要业务控制",
+    "route": "workflow-settings",
+    "state": null,
+    "source": "reference/screenshots/17.png",
+    "implementation": "implementation/pages/workflow-settings-375.png"
+  },
+  {
+    "frame": 18,
+    "caption": "18 · 业务资料原料、商品、分类和其他业务资料入口",
+    "route": "catalog",
+    "state": null,
+    "source": "reference/screenshots/18.png",
+    "implementation": "implementation/pages/catalog-375.png"
+  },
+  {
+    "frame": 19,
+    "caption": "19 · 原料列表搜索与查看原料，保留新增入口",
+    "route": "catalog-list",
+    "state": null,
+    "source": "reference/screenshots/19.png",
+    "implementation": "implementation/pages/catalog-list-375.png"
+  },
+  {
+    "frame": 20,
+    "caption": "20 · 原料资料名称、单位及换算等基础资料",
+    "route": "catalog-edit",
+    "state": null,
+    "source": "reference/screenshots/20.png",
+    "implementation": "implementation/pages/catalog-edit-375.png"
+  },
+  {
+    "frame": 21,
+    "caption": "21 · 售卖渠道与扣点维护渠道、适用范围与扣费规则",
+    "route": "fee-rules",
+    "state": null,
+    "source": "reference/screenshots/21.png",
+    "implementation": "implementation/pages/fee-rules-375.png"
+  },
+  {
+    "frame": 22,
+    "caption": "22 · 单据记录按类别与状态查询单据",
+    "route": "documents",
+    "state": null,
+    "source": "reference/screenshots/22.png",
+    "implementation": "implementation/pages/documents-375.png"
+  },
+  {
+    "frame": 23,
+    "caption": "23 · 采购登记供应商、采购明细及可选付款/票据",
+    "route": "document-edit",
+    "state": null,
+    "source": "reference/screenshots/23.png",
+    "implementation": "implementation/pages/document-edit-375.png"
+  },
+  {
+    "frame": 24,
+    "caption": "24 · 库存查询数量、平均成本和库存价值",
+    "route": "inventory",
+    "state": null,
+    "source": "reference/screenshots/24.png",
+    "implementation": "implementation/pages/inventory-375.png"
+  },
+  {
+    "frame": 25,
+    "caption": "25 · 供应商账目货款、退货与实际付款的往来记录",
+    "route": "payables",
+    "state": null,
+    "source": "reference/screenshots/25.png",
+    "implementation": "implementation/pages/payables-375.png"
+  },
+  {
+    "frame": 26,
+    "caption": "26 · 营业额与退款营业额、退款、扣费与销售记录",
+    "route": "sales",
+    "state": null,
+    "source": "reference/screenshots/26.png",
+    "implementation": "implementation/pages/sales-375.png"
+  },
+  {
+    "frame": 27,
+    "caption": "27 · 营业额登记选择渠道、填写金额并确认入账",
+    "route": "sales-edit",
+    "state": null,
+    "source": "reference/screenshots/27.png",
+    "implementation": "implementation/pages/sales-edit-375.png"
+  },
+  {
+    "frame": 28,
+    "caption": "28 · 费用与工资查看费用与工资汇总及记录",
+    "route": "expenses",
+    "state": null,
+    "source": "reference/screenshots/28.png",
+    "implementation": "implementation/pages/expenses-375.png"
+  },
+  {
+    "frame": 29,
+    "caption": "29 · 费用登记金额优先，分类与选填内容紧凑分组",
+    "route": "expense-edit",
+    "state": null,
+    "source": "reference/screenshots/29.png",
+    "implementation": "implementation/expense-375.png"
+  },
+  {
+    "frame": 30,
+    "caption": "30 · 员工资料员工信息及工资业务所需资料",
+    "route": "employees",
+    "state": null,
+    "source": "reference/screenshots/30.png",
+    "implementation": "implementation/pages/employees-375.png"
+  },
+  {
+    "frame": 31,
+    "caption": "31 · 账户与收付款账户余额、实际资金流水和账户维护",
+    "route": "funds",
+    "state": null,
+    "source": "reference/screenshots/31.png",
+    "implementation": "implementation/pages/funds-375.png"
+  },
+  {
+    "frame": 32,
+    "caption": "32 · 收付款与超市结算核对结算、登记收款及查询结算记录",
+    "route": "finance",
+    "state": null,
+    "source": "reference/screenshots/32.png",
+    "implementation": "implementation/pages/finance-375.png"
+  },
+  {
+    "frame": 33,
+    "caption": "33 · 结算登记结算期间、扣点及其他扣费核对",
+    "route": "settlement-edit",
+    "state": null,
+    "source": "reference/screenshots/33.png",
+    "implementation": "implementation/pages/settlement-edit-375.png"
+  },
+  {
+    "frame": 34,
+    "caption": "34 · 结账核对查看完整度，处理待办并执行日结/月结",
+    "route": "closing",
+    "state": null,
+    "source": "reference/screenshots/34.png",
+    "implementation": "implementation/pages/closing-375.png"
+  },
+  {
+    "frame": 35,
+    "caption": "35 · 账目更正更正原单并保留冲销、替换和原因",
+    "route": "correction",
+    "state": null,
+    "source": "reference/screenshots/35.png",
+    "implementation": "implementation/pages/correction-375.png"
+  },
+  {
+    "frame": 36,
+    "caption": "36 · 经营概览利润、营业额、成本、费用与待核对状态",
+    "route": "reports",
+    "state": null,
+    "source": "reference/screenshots/36.png",
+    "implementation": "implementation/reports-375.png"
+  },
+  {
+    "frame": 37,
+    "caption": "37 · 报表明细从汇总查看对应业务记录和来源",
+    "route": "report-entries",
+    "state": null,
+    "source": "reference/screenshots/37.png",
+    "implementation": "implementation/pages/report-entries-375.png"
+  },
+  {
+    "frame": 38,
+    "caption": "38 · 导出账目配置授权导出范围，查看生成任务",
+    "route": "exports",
+    "state": null,
+    "source": "reference/screenshots/38.png",
+    "implementation": "implementation/pages/exports-375.png"
+  },
+  {
+    "frame": 39,
+    "caption": "39 · 账目来源原单、关联记录和受保护票据",
+    "route": "trace",
+    "state": null,
+    "source": "reference/screenshots/39.png",
+    "implementation": "implementation/pages/trace-375.png"
+  },
+  {
+    "frame": 40,
+    "caption": "40 · 门店操作记录查询成员操作与业务变化",
+    "route": "activity",
+    "state": null,
+    "source": "reference/screenshots/40.png",
+    "implementation": "implementation/pages/activity-375.png"
+  },
+  {
+    "frame": 41,
+    "caption": "45 · 分类选择弹层同一任务内完成搜索、选择和返回",
+    "route": "expense-edit",
+    "state": "category-sheet",
+    "source": "reference/screenshots/41.png",
+    "implementation": "implementation/states/41-category-375.png",
+    "implementationPixels": [
+      375,
+      772
+    ],
+    "note": "实际状态证据；除分类弹层外尺寸与原稿不同，不用于逐像素对照"
+  },
+  {
+    "frame": 42,
+    "caption": "46 · 已填写的采购示例数量、金额、供应商与提交前信息",
+    "route": "document-edit",
+    "state": "purchase-filled",
+    "source": "reference/screenshots/42.png",
+    "implementation": "implementation/states/42-purchase-entry-mobile.png",
+    "implementationPixels": [
+      390,
+      972
+    ],
+    "note": "实际状态证据；除分类弹层外尺寸与原稿不同，不用于逐像素对照"
+  },
+  {
+    "frame": 43,
+    "caption": "47 · 单据审核由授权复核人处理已提交单据",
+    "route": "document-edit",
+    "state": "purchase-review",
+    "source": "reference/screenshots/43.png",
+    "implementation": "implementation/states/43-purchase-review-mobile.png",
+    "implementationPixels": [
+      390,
+      868
+    ],
+    "note": "实际状态证据；除分类弹层外尺寸与原稿不同，不用于逐像素对照"
+  },
+  {
+    "frame": 44,
+    "caption": "49 · 导出已完成生成完成后提供受权限保护的下载",
+    "route": "exports",
+    "state": "export-ready",
+    "source": "reference/screenshots/44.png",
+    "implementation": "implementation/states/44-02-ready-file.png",
+    "implementationPixels": [
+      390,
+      992
+    ],
+    "note": "实际状态证据；除分类弹层外尺寸与原稿不同，不用于逐像素对照"
+  },
+  {
+    "frame": 45,
+    "caption": "50 · 导出失败与重试保留原导出任务并提供重试",
+    "route": "exports",
+    "state": "export-failed",
+    "source": "reference/screenshots/45.png",
+    "implementation": "implementation/states/45-11-generation-failure.png",
+    "implementationPixels": [
+      390,
+      868
+    ],
+    "note": "实际状态证据；除分类弹层外尺寸与原稿不同，不用于逐像素对照"
+  },
+  {
+    "frame": 46,
+    "caption": "44 · 停用门店停止原门店业务操作，提供恢复路径",
+    "route": "store-home",
+    "state": "disabled-store",
+    "source": "reference/screenshots/46.png",
+    "implementation": "implementation/states/46-navigation-disabled.png",
+    "implementationPixels": [
+      390,
+      844
+    ],
+    "note": "实际状态证据；除分类弹层外尺寸与原稿不同，不用于逐像素对照"
+  }
+]

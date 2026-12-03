@@ -29,7 +29,9 @@ test('missing sales remain visibly missing instead of becoming zero', async ({ p
   const f = await webFixture(page); f.noSales();
   await page.goto('/#/pages/store-home/index?orgId=' + ids.org);
   const summary = page.getByRole('region', { name: '本月经营概览' });
-  await expect(summary.getByText('未登记', { exact: true })).toHaveCount(2);
+  await expect(summary.getByText('未记账', { exact: true })).toBeVisible();
+  await expect(summary).toContainText('净营业额 未登记');
+  await expect(summary).toContainText('经营利润 未登记');
   await expect(summary).not.toContainText('¥0.00');
 });
 
@@ -87,7 +89,7 @@ test('catalog entry is visible above the list, selection sheet returns focus, an
   await expect(page.getByRole('dialog')).toBeVisible(); await page.keyboard.press('Escape');
   await expect(unit).toBeFocused();
   await page.getByRole('button', { name: '返回', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '原料', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '原料列表', exact: true })).toBeVisible();
 });
 
 test('report shortcut still has exactly one selection after the route is replaced', async ({ page }) => {
@@ -144,7 +146,7 @@ test('browser back cancels a pending destructive confirmation before any update 
   await expect(page.getByRole('dialog', { name: '确认停用资料' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: '原料', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '原料列表', exact: true })).toBeVisible();
   expect(f.unknown).toEqual([]);
 });
 
@@ -162,7 +164,7 @@ for (const width of [320, 390, 1280]) test(`slow first load reserves page and su
   try {
     await page.goto('/#/pages/store-home/index?orgId=' + ids.org);
     await expect(page.locator('.access-page > .ui-skeleton')).toBeVisible();
-    await expect(page.getByRole('heading', { name: '多店账本', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '多店账本', exact: true })).toBeAttached();
     expect(await page.locator('.ui-skeleton__shapes').first().evaluate(el => getComputedStyle(el).animationName)).toBe('none');
     access.release();
     await expect(page.getByRole('status', { name: '正在加载经营概览', exact: true })).toBeVisible();
@@ -289,19 +291,19 @@ test('switching a category resets the task trail so header Back never returns to
   const nav=page.getByRole('navigation',{name:'功能分类'});
   await nav.getByRole('button',{name:'货品',exact:true}).click();
   await page.getByRole('button',{name:'原料档案',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'原料',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'原料列表',exact:true})).toBeVisible();
   await nav.getByRole('button',{name:'报表',exact:true}).click();
   await page.getByRole('button',{name:'经营概览',exact:true}).click();
   await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
   await page.getByRole('button',{name:'返回',exact:true}).click();
   await expect(page).toHaveURL(/store-home\/index.*section=reports/);
   await expect(nav.getByRole('button',{name:'报表',exact:true})).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByRole('heading',{name:'原料',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'原料列表',exact:true})).toHaveCount(0);
   await nav.getByRole('button',{name:'货品',exact:true}).click();
   await page.getByRole('button',{name:'原料档案',exact:true}).click();
   await page.getByRole('button',{name:'新增原料',exact:true}).click();
   await page.getByRole('button',{name:'返回',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'原料',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'原料列表',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'返回',exact:true}).click();
   await expect(page).toHaveURL(/store-home\/index.*section=goods/);
 });

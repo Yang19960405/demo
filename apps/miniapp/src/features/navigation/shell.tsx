@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { Home, BookOpen, Package, BarChart3, Settings, UserRound } from 'lucide-react';
+import WarmIcon from '../../components/warm/icon';
+import type {WarmIconName} from '../../components/warm/icon';
 import Browser, { routeSnapshot, subscribeRoute } from '../../platform/browser';
 import { navigationSnapshot, subscribeNavigation, clearNavigation } from '../../platform/navigation-state';
 import { isWorkspaceRoute, routeInfo, sectionForRoute, sections } from '../../platform/navigation-policy';
@@ -42,8 +43,8 @@ export default function WorkspaceShell({ children }: { children: ReactNode }) {
   const owner = scope?.role === 'OWNER', canRecord = scope?.store.actions.includes('record');
   const active: Section = path === '/pages/store-home/index' ? sectionForRoute(route) : history.state?.ledgerRoute === route ? history.state.ledgerTab : sectionForRoute(route);
   const labels = { home: '首页', ledger: canRecord ? '记账' : '账目', goods: '货品', reports: '报表', manage: owner ? '管理' : '我的' };
-  const icons = { home: Home, ledger: BookOpen, goods: Package, reports: BarChart3, manage: owner ? Settings : UserRound };
+  const icons: Record<Section,WarmIconName> = { home:'home',ledger:'ledger',goods:'goods',reports:'report',manage:'manage' };
   return <div className={visible ? 'app-workspace' : 'app-public'}>{children}{visible && scope && <nav className='workspace-tabs' aria-label='功能分类'>
-    {sections.map(section => { const Icon = icons[section]; return <Button key={section} className={'workspace-tabs__item' + (active === section ? ' workspace-tabs__item--selected' : '')} accessibleName={labels[section]} selected={active === section} disabled={navigation.busy > 0} onClick={() => void Browser.switchTab(section, scope.orgId)}><Icon aria-hidden='true' /><span>{labels[section]}</span></Button>; })}
+    {sections.map(section => { const icon = icons[section]; return <Button key={section} className={'workspace-tabs__item' + (active === section ? ' workspace-tabs__item--selected' : '')} accessibleName={labels[section]} selected={active === section} disabled={navigation.busy > 0} onClick={() => void Browser.switchTab(section, scope.orgId)}><WarmIcon name={icon} /><span>{labels[section]}</span></Button>; })}
   </nav>}</div>;
 }

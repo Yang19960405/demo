@@ -1,0 +1,594 @@
+[
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot@3x.png",
+    "sha256": "38996dc5e02381cceb20fab13fbc465229834a3e08e0f32fc6576c805139e026"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot@2x.png",
+    "sha256": "12c0fcd7c693da1603708a8a5249d7ec26ee72b37982346a03e29048c4dcdc62"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/shop-scene.png",
+    "sha256": "b5e411034c9c5b054298fe7a9d1f0be505f71f4a6819d737820649ffca16b06b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-L@2x.png",
+    "sha256": "12e382234f9c1a381237a038f115d9be2bb59b2a28971bacd7e2ea78c6161140"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-L@3x.png",
+    "sha256": "ed0c503b045c400ddb52baec47d7fc2ec5bc766330bd4729941dab42f7c3a0b6"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-S@2x.png",
+    "sha256": "b3270197c08086b1fe45eede39082203938fc722d4d3735757e0798f4950e6fe"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-S@3x.png",
+    "sha256": "3b996c1223f51114d3377438d6dfac892d3747c78ac4e46d22d13f09aa89dfe1"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/shop-banner.png",
+    "sha256": "102c4840da5a0124dce2b63e60e571f55aefd2936da1345896c0867cfd699da2"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-small@2x.png",
+    "sha256": "24e208d08545634097312540602de76a9428ab7798d0472eb62afa75a75d304d"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot.png",
+    "sha256": "a2e36957e575c633c7bacd05a75d920844c4e58c81d95aaa0053490e6b884dd7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-M@2x.png",
+    "sha256": "a8aa0c49a296807cb11f3420e487911ef74f1c1ab2d96e41d3b727d3f3c87b9e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/mascot-M@3x.png",
+    "sha256": "7b9dee3b839731cfd5f0b318fd32c2e7e4db407e8f95bd1e3d7c58ef74e83960"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-tag.svg",
+    "sha256": "9eed9f3f87be6c137f6cdd857d9af8e6b7929d080929694a9c2b22696c68a680"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-swap.svg",
+    "sha256": "1e1ff153fa8110d57b4f2edba8d736ec9eb8cfde195ab5dd2f1c363b0a4ed188"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-coin.svg",
+    "sha256": "c2e04dddd7ea563f8ef83eee0a2cc0a74a6c84ec7e38b3b9b6ccf1ee260da08e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-people.svg",
+    "sha256": "3f5efbee82d71fdd0eb9a27e4e907142a11dc73254bbd54cc132cc2604b65c35"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-doc.svg",
+    "sha256": "a597b348a483591a6f48cdfea4e8ca2ab48e1b8867e4c8e445ceb3dff380fd4f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/tab-home.svg",
+    "sha256": "e288cb96470cd22990fd982a189e6df9fa6a779dea1fecda292bd9de82fe99a3"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/tab-goods.svg",
+    "sha256": "44b1fd5159e8f7d8592fb9cdfe79aff56a71f1bec95c8cfe57d72dd8e9008739"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-cart.svg",
+    "sha256": "482a95462aefc933125fb60c357ac54cabc7b6e59c50b9dce237697582791e2d"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/ic-store.svg",
+    "sha256": "803c60d834f126f28d870509cc9de9951cd2dbeac970f827a56967570e4c7baa"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/tab-manage.svg",
+    "sha256": "63044371ba978b350aa185c4e2968c03b617d7ffb985465b4c53b717b03aa217"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/tab-ledger.svg",
+    "sha256": "25fe4d01c1d05ebb3408661c82ab7d17aacf592bef3d2ba1fe0a3927eeb39f41"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/svg/tab-report.svg",
+    "sha256": "b41000e372375b057e041ff1081ffb071f106ea1aa840e7d9d97ab9f676ba12b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-tab-default@3x.png",
+    "sha256": "7c3c083ff1e3f85b94713799d30763cdf5c2c7eb978f3fbdbc4d57bb189ba4cc"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-list@3x.png",
+    "sha256": "21a2fb5c7e376a970a68ead946ab8f29f404077ee08f5c532d50d6515f37771d"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-tab-active@2x.png",
+    "sha256": "33a84ae1e55a105b07c1d429f53b08faf24f717e44561b7289c27693b8f1277e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-list@2x.png",
+    "sha256": "a6fa5dac084a7bae34a6673d65bea365649263288c795e05faecec390dcd4def"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-tab-default@2x.png",
+    "sha256": "4ec77a8598b2d1d314208eb7534bb7c0a2b1ff0b9d74a6ebc428f9fd9b40f8d3"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-tab-default@3x.png",
+    "sha256": "766f942adc0efa81f22b1b61f49e302ed3fda35e0008b63c6be0b53ed80440d4"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-tab-default@3x.png",
+    "sha256": "24b891a1008c88218a770dff60f9e3a93682f8580399fb1f93b2f566108f8eb7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-tab-default@3x.png",
+    "sha256": "bc2eeea637c5686e986aaacfdaee32c2da411fbd17e111589cff334bbf62de6b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-tab-active@2x.png",
+    "sha256": "3a29267cf053ff24bc58b9c860bd96ca39697434917b46072d1facc53de35ac4"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-tab-default@1x.png",
+    "sha256": "9c72e804fef37abd545441a93ab40400d575c3457763e6c23766b829375cf9c1"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-list@1x.png",
+    "sha256": "ecf39da0d5bb97a8850835da7599e8b8c4ebca5cbd65fdebb44cb0cddac7fcaf"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-tab-default@2x.png",
+    "sha256": "4842d859c5e962d21e3da61253fb311425e604716f9597c07cb0538b9423059d"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-tab-default@3x.png",
+    "sha256": "38ef5d2257712cf28612b9e13c3148e4a79f7ff6af453539c7814229b02aa85a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-list@1x.png",
+    "sha256": "88676eb13a920565e65575979dd474bc5f8e229b5d2f642724cb89466925caed"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-tab-active@1x.png",
+    "sha256": "04873be5e379cf27253f7fcaaaee230ca2aab9c1a763eaa008921856c57be91f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-tab-active@3x.png",
+    "sha256": "ecee61bbace7001e46da775b6b2821a608bc72253bba7c05658af5078d556714"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-tab-default@2x.png",
+    "sha256": "904e5d1646512e4574f4117f9b951e12479f52aeeb193824a774142b4e8cd3c1"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-tab-default@2x.png",
+    "sha256": "192f8ee8b172673a891a6137c2a94b5e18d8f682a5a9b43517817839811a1d65"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-tab-default@3x.png",
+    "sha256": "0e3bb49b31565aa45248094fbac101ea3f66b51bc32b19ccb53c7a2dea472d8f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-tab-default@2x.png",
+    "sha256": "d4147ce6e00c4e5fe602ee677b8243608ecb2d2551c2a8a32346c6de30c4bc9a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-tab-active@3x.png",
+    "sha256": "dad363e4bd770a4302105c0e82f7a8234c2770aa79331cf2a94c38d466067599"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-list@3x.png",
+    "sha256": "cc9bf743d9f3fe95e5ad7ce5768f9cc51d1772a63e020671bc79924c914fd503"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-tab-active@1x.png",
+    "sha256": "0458036038aba5e28e27a184a719b26520f3ad771b8f6142e560b558496f27e0"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-list@2x.png",
+    "sha256": "ea3ef4cb951435897a72b1aa694518f8448c905d07102449c2823d8816add1f6"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-tab-default@2x.png",
+    "sha256": "9772a532bbe4b3203680068a7bf56eebb48bce514038f62be0ddd0fa3a9634db"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-tab-active@1x.png",
+    "sha256": "563b417e87e6413a1dc4a8640762b04a309e6eeb3338c7fd65eb8acf2f406868"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-tab-active@2x.png",
+    "sha256": "ea08de9c7f7b61fa333b83bfe4461afab916ef930fa5db30db400a82e8b214c9"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-list@3x.png",
+    "sha256": "d3a4a590ca45c7d1dffa159d825ee6d7c71b4b7f854705f549c59206fc6cadb3"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-tab-active@2x.png",
+    "sha256": "d0951ba658acb3d62086a1b2d781028747896deb7da566d8f43a278c551a6ed1"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-tab-default@2x.png",
+    "sha256": "c7af4612ac21ec86c89ec1be8faaa0fa521e9ac6cf7c62c3e6dd28dc4642d1ae"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-list@1x.png",
+    "sha256": "f7ae9620c873a51655a6fd1f27f2de59fb765b11cb2cdbb2e5111ca4c673f53a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-tab-active@2x.png",
+    "sha256": "9b7ef6d98478f7797f02c0bdc954f1c637ed1a0ebe4d501d3f8be60ff59afabf"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-list@1x.png",
+    "sha256": "ada2ff7dbc4cfc4db663f40feaf6cb5ee7c62c38cd3b9a0af15f640a219daade"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-tab-active@2x.png",
+    "sha256": "2d5c6eee5b8e0215ee4ffe8b9a51bebf785a341a7200454c35e279c0eddbd821"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-list@2x.png",
+    "sha256": "01b691e234df457a0165ee4f16733452a5ea0fc021ea898d8ff36c848ae1be7e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-list@3x.png",
+    "sha256": "96f887b1c29844419a6a3c987350e5fc72c6a521db08408668d48088d4eec402"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-tab-default@3x.png",
+    "sha256": "310ff87b9307b211da55a4545fe7dfc9b3ce7a50ae90f8cf153c33cad8d94092"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-tab-default@1x.png",
+    "sha256": "5180be536bf9c67b11e7eed7c131d472ecad1042b99ac2b2a7f7139083f64f6a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-tab-active@1x.png",
+    "sha256": "75f59ffed706f4f2f58a6725057c8411943eaf59df743fcbcf0b3b8d79ec2e36"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-list@2x.png",
+    "sha256": "6c93a69fab044aacb77c53b89b89689e4d42fe94dc0c50f80b9279b7d48bd9d7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-tab-active@3x.png",
+    "sha256": "dc19991c281a464237e3ac1e9f89f5ffbcccd94da69e623c4ee1b3b06d038ce7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-list@1x.png",
+    "sha256": "4ccb034951237b1f2e02d8d72e2992a7b7776d8958aa0b91cbedcc6d474bbc53"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-list@1x.png",
+    "sha256": "71365532145be1cda2027b6b118a506ef6a9d0308c81d3a27db4e188c95a2d7e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-tab-active@1x.png",
+    "sha256": "924b7ab5e469c8d4248bcdb6b068b98880984bdf0ca637970bce3d2e387255b7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-tab-active@2x.png",
+    "sha256": "6dee5b469eb9a6289f36d4af8c93516d730d7e2214aec3b14a44e94d9178229c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-list@3x.png",
+    "sha256": "d1612c4c14dd9e59f6cbc5166df2934bdbf180b62e5acdd062f60b2cb522f8be"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-list@2x.png",
+    "sha256": "190df9e2c4032de5056e575e0a8c63fe2513679199f29ee7db632006ce4a4ca5"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-tab-default@2x.png",
+    "sha256": "f206ac8f3f138d2b091cf53f5bba60c35556cfce6a4445278295d00debf8d893"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-tab-default@1x.png",
+    "sha256": "47b85fadaf43a6e3c66276ac969b8aca712c21deff8984ad88f423cce8b5c2c8"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-list@3x.png",
+    "sha256": "7bcc9fa2f89a384e25b137561859bafabf15b2ef71e45b4c4c479c1095ecf467"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-tab-active@3x.png",
+    "sha256": "da8e01a94c7994a47c7a9cc2d3b31104d45f65a534137436078952d83f690c67"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-tab-active@3x.png",
+    "sha256": "716bbafa7e20c20e5ec6d90697188c8197744d29eb2bd39dbdf62bce4573aa8c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-tab-default@1x.png",
+    "sha256": "2b194c7980f23acd1baf8dd82f0e1e3b5a3178fe8df03df9a98239e66dfd6a2e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-tab-default@3x.png",
+    "sha256": "61dfc2071ac7c219dc8c97eb84355b7153ae41312db4676da421c44471f786e9"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-tab-active@3x.png",
+    "sha256": "1fb1b8f35868925cb2c6db7f2a154305d42b8311bbbeb9bbac52137b6dd8cacc"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-tab-active@3x.png",
+    "sha256": "b7fc4597f37efbe231a4d90fee3dc65a8e012755e65648f9cffcbad6f4c27abb"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-list@2x.png",
+    "sha256": "ba5e19990223af746f89bd3caf170769412dc5be6fa940306ab87669d03763e7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-tab-default@3x.png",
+    "sha256": "6f66df4f879b302adba9cdee4a40d5888747f59a198bc06c8f66786d06b5f654"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-tab-default@1x.png",
+    "sha256": "b19acaf4df56a0d94c23fe8b5e7e04b5667646d6c8244d632a26fb5f51a62a9b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-list@1x.png",
+    "sha256": "25b56cac3cb86b3052331f688e52b6c01e5aec89546a9ec76c6ac19b4786451a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-tab-default@2x.png",
+    "sha256": "f6a252018fe04353491d26754e645dd944ac18d5ba8d5feb7ed919d86959f31c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-list@3x.png",
+    "sha256": "027baf99c4e06456b283c74ab8fa2054a2b0622740f072603d5863ba0921a7b2"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-list@3x.png",
+    "sha256": "7879bf70813d922f7e67d050a65ea55fdfad604f62b31c1fe495079342ef7574"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-tab-default@2x.png",
+    "sha256": "bed2c05d1aab7f11137ce2c8f91872499b8e2d4a837fe7b66fa2bce1ef525390"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-list@1x.png",
+    "sha256": "0322687a001de3ebcd51e4e5585899b84036e40a28fb5e0da91cfab093caf85f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-list@2x.png",
+    "sha256": "f3c923f70828f1a1195beb7be1b4df1e27991ebde97e6b0e6bbb0761e899714c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-tab-active@2x.png",
+    "sha256": "a064cf3ddc9b7376a3ae38584d9df8dad152f5a434966d996503fec6e932a962"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-list@3x.png",
+    "sha256": "d06c72ca947b8f2803baf3ba61209542804819e49db8fa68868640287ff4fd02"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-tab-active@1x.png",
+    "sha256": "7e289cb0d3544bc51f382cf6f21796bfbb52dcc97cbd7aa9d01e4caf22c86938"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-tab-active@3x.png",
+    "sha256": "28b42f016406b44812b91ef4ae7e6cc59207ac2b8df31ab0c63bcc4ccd2f727e"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-tab-active@2x.png",
+    "sha256": "bd557eb074a950f6e50fec0be06082089a60d04edf7018584293db8bd6176f91"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-list@1x.png",
+    "sha256": "33911e8fc4e377074cb209cbd4a76a5c11a34af7964abee317b1b6f129ccb29b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-list@2x.png",
+    "sha256": "6326ae01ba09eca47ab38abfbb97841cbefc90b61a56fe7afbee9b5230557274"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-tab-active@3x.png",
+    "sha256": "26267df1d3f0e41d300e47492b5e0ac24f372340a965745fbee3873f4035baee"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-list@3x.png",
+    "sha256": "0be3311c00b52c5088495fd4ddca55776a65c8f8bfbab4c135c0083d14dde53f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-tab-active@1x.png",
+    "sha256": "232924bad1beebb72e995bdc25499e737f0f22c7ea300bf1819e202d06979ab5"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-tab-active@1x.png",
+    "sha256": "fc98c2ba1b6ed88ca215118442a2280b7045332e0b2de9db801ea083e361beef"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-tab-default@1x.png",
+    "sha256": "ab74093998fa24499fb8abbc26cf6a8434faecd7173037c742b63a178a1d1a44"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-tab-default@3x.png",
+    "sha256": "a8551628cd979c1148181a2847cb1504925da89a00f5fb258666f18cb114a448"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-tab-active@1x.png",
+    "sha256": "97b6d2a5b2ac7c7cdbc81f321c3d4158fe20db796d790102d2cebff0f72b0378"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-list@2x.png",
+    "sha256": "8d00792045391dd6d752db5ef6dad250d65ef1b29a617f4037cd74a317508ce8"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-list@2x.png",
+    "sha256": "9adc09d591568f0bac1d6028146093d624a0d4476e03b8c3c3fe4d85e2e83871"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-tab-active@1x.png",
+    "sha256": "65ed4250f6ac8ff5ff1727f98662abb07eb5c5393b1dd3565d306d961e71fd36"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-manage-list@1x.png",
+    "sha256": "cdf241cb84264be15cd9412bd3fd0393d68392492624a1a2f822399d085c87a3"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-coin-tab-default@3x.png",
+    "sha256": "599b164ba263e447fdfbfdf92b54f768e09a626ef20b7e9c80a9aed8943c58b4"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-tag-tab-default@2x.png",
+    "sha256": "4fcd73475fe94c0fde871a8b3ba3db8d6716de8110784a78341ac0d2026b2f54"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-tab-default@1x.png",
+    "sha256": "0def1e5fef9e9ac56294ce7a8b1a6939484b7e27f7d3e6feaa2cc3dfec4bf1da"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-ledger-tab-default@1x.png",
+    "sha256": "25887877b526c4e72466d9ede36eedabf012fa0c2a2698c930a61e9bf9dacd33"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-list@1x.png",
+    "sha256": "b13da3ee0c24d347815dd5bcb6dd8efa14e28bf981d6572c3e484a2a8e81c5e0"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-tab-active@2x.png",
+    "sha256": "99a13fcac76449995df274b3d114b30e55c3ee7e23066d8bfc0d8d18a201677b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-store-tab-default@1x.png",
+    "sha256": "8acdb96661a2842ad0ac741530d1e26f9ad54c9f948593681febfc4e2cc5e52a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-tab-active@2x.png",
+    "sha256": "1fdfd47e782c84e73cc72b0f86a376ed208ddf27e1aae89fccf0ba4f3431a22c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-tab-active@2x.png",
+    "sha256": "29328957a25dac421c94023995c51ad67cc5782116237c5ac7ee7e7e1201b069"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-list@2x.png",
+    "sha256": "18c847e38890e80637229027d81969ff7dd9917f77761455ea7ef108c18477bf"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-list@3x.png",
+    "sha256": "8de0a5f72086a2e30ade13a9160819f5362032270aea720a68dbe1cedc63a118"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-tab-default@3x.png",
+    "sha256": "70be598b43d413c934eb3a9209835bac38cf2448b0c9d7e232946e7eb487336b"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-tab-default@1x.png",
+    "sha256": "0568d9ca1fa901022954228f0e865dfa0a915c2ed7fa74d9583b3eb8f4510ff6"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-tab-active@1x.png",
+    "sha256": "cd0ee46754332d6aef758af0932e1d866780b0ad1f0b0ae4f3c6ecdb5be5b0d8"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-tab-default@2x.png",
+    "sha256": "a969184c99d956bcf4f1a89d0d9defee50bc957a5c8d49b723f2fb48b308c542"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-cart-list@2x.png",
+    "sha256": "b2d90466f51af2258190b57dcb4ca30cf36644b3d16e570e4769bf39ecc88fbb"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-tab-active@3x.png",
+    "sha256": "ea3254f009f152cbc831eede3c1a4e6338dac3079ab97cf5ab61d2deeb7002a2"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-people-list@3x.png",
+    "sha256": "afd6927f278848ff9675cbd0f334ccf4ea537ac108e0f644134c9cfb258e138a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-report-tab-default@1x.png",
+    "sha256": "adb2fba87d90638f07b375dcabbcb15d9832991b67bf7282141deab81944ab26"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-swap-tab-active@3x.png",
+    "sha256": "cf50d79a581a1c35a995edb6fd3fb09479b3bbce8f143271105525eefd2846ce"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-goods-tab-active@3x.png",
+    "sha256": "bb15c4702aa230608034361a754a0ed1d43837f140abbe13377bae9907d10693"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-list@1x.png",
+    "sha256": "8d2181ce94ad1b3e1575976ab2da5bf2d19253371b93aa3c1776b23238da58e3"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/tab-home-tab-active@1x.png",
+    "sha256": "258678b1096349a885e3eda2e546d173df92c744acfacd1bca2772d99d538294"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/icons/png/ic-doc-tab-default@1x.png",
+    "sha256": "390563eb6d07a66f1d48955a60ee6ed8e55baa1441ba33b706aec80cf39490db"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/svg/deco-square.svg",
+    "sha256": "a66144c76ad21a8cc900318952c83582172f8278a5ddf5e368b7c4838d9a38c5"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/svg/deco-dots.svg",
+    "sha256": "d9645d6dfe06e7065fc33a985236456252c84b3375a651355e5c219a8f577da3"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/svg/deco-ring.svg",
+    "sha256": "e45929e84a16495f4de5854387e48a16b5eb70081df7c2915bd745c80408b07f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/svg/deco-scallop.svg",
+    "sha256": "e66046f1e348c425c5d68f6aa209f7fa5feb0c1350ccd33ac77399b82228400c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-square@3x.png",
+    "sha256": "7d32f5ff46eda34ec502ff69948551b7a6251f48b3e5991ce729ec068a54596f"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-scallop@1x.png",
+    "sha256": "ce60af2567426639de4922437e5ed265abca7818c4d0bfbe279daba6ee5b792c"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-square@2x.png",
+    "sha256": "3f462735177d33890589501697bc3c444e5d53ed927cb7d963350aa1912cc2a0"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-dots@1x.png",
+    "sha256": "8103be6e316202dc9f394a29d9bc8488a04bf8b4e549a278fae6d06ce2a79563"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-ring@1x.png",
+    "sha256": "79c151459496f762d65e0d727baabefb65dcd56391c4d1f56884bbc418c32892"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-ring@2x.png",
+    "sha256": "134abd681e0c828fffe997c4c6541236384a683156a937631011796ecb4ccd7a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-dots@2x.png",
+    "sha256": "dc2f0573c09d1d3989f0cdeda8d95b430509ac722637f928c4f0e4ade5a2aa9a"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-dots@3x.png",
+    "sha256": "af02f4acd5c57550e7672fb7c6a5fae6b4c233df517e8a0fbcae21e46c82d5c6"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-ring@3x.png",
+    "sha256": "fc6b6504832d23f611002aa5546af9ba994fd248432340fd768a8f08d1575142"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-square@1x.png",
+    "sha256": "5c055ac37c3a92328562894f0c77989ab2b9a7e9612c46b2317efa158b57a8a7"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-scallop@3x.png",
+    "sha256": "1b9dd1b1d5241154c97ef5a2727caa1a130416ce75ccb1e6414a6ca8eca8aa86"
+  },
+  {
+    "path": "apps/miniapp/public/warm/assets/decor/png/deco-scallop@2x.png",
+    "sha256": "a39258ca8f0890b939107f39e66209dd616a520158f31e233122d382f672dda5"
+  }
+]

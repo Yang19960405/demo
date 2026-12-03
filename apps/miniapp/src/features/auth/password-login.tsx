@@ -1,5 +1,6 @@
+import WarmArtwork from '../../components/warm/artwork';
 import { useEffect, useRef, useState } from 'react';
-import { Image, Text, View } from '../../platform/elements';
+import { Text, View } from '../../platform/elements';
 import Browser from '../../platform/browser';
 import type { AuthConfiguration } from '@store-ledger/contracts';
 import { passwordLoginSchema } from '@store-ledger/contracts';
@@ -7,7 +8,6 @@ import Button from '../../components/platform-button';
 import TextField from '../../components/fields/text-field';
 import PasswordField from '../../components/fields/password-field';
 import { authApi, credentials, errorMessage } from '../../services/api';
-import receipt from '../../assets/receipt.generated.svg';
 export default function PasswordLogin() {
   const [configuration, setConfiguration] = useState<AuthConfiguration | null>(null);
   const [username, setUsername] = useState(''), [password, setPassword] = useState('');
@@ -27,8 +27,7 @@ export default function PasswordLogin() {
   }
   return <View className='auth-page login-page'>
     <Text className='auth-page__title'>登录账本</Text>
-    <View className='auth-page__hero'><Image className='auth-page__symbol' src={receipt} mode='aspectFit' /><Text className='auth-page__hero-title'>每一笔，都记清楚</Text></View>
-    <Text className='auth-page__hint'>使用负责人分配的账号</Text>
+    <View className='auth-page__hero'><WarmArtwork name='shopBanner' className='warm-scene'/><WarmArtwork name='mascotHero' className='warm-mascot-float'/><Text className='auth-page__hero-title'>每一笔，都记清楚</Text><Text className='auth-page__hint'>使用负责人分配的账号</Text></View>
     <TextField autoComplete='username' label='账号' value={username} placeholder='填写登录账号' max={32} disabled={busy} onChange={setUsername} />
     <PasswordField autoComplete='current-password' label='密码' value={password} placeholder='填写登录密码' disabled={busy} onChange={setPassword} onConfirm={() => void submit()} />
     {error && <Text className='auth-page__error' aria-live='polite'>{error}</Text>}

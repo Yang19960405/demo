@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03T15:36:25.840255+08:00",
+  "published": false,
+  "productionRelease": "ledger-48",
+  "referenceFrames": 46,
+  "businessRoutes": 36,
+  "allRouteChecks": 38,
+  "viewports": [
+    320,
+    375,
+    390,
+    430,
+    1280
+  ],
+  "comparisonViewport": {
+    "width": 375,
+    "height": 772,
+    "deviceScaleFactor": 1
+  },
+  "assets": {
+    "count": 148,
+    "sha256Verified": true
+  },
+  "typecheck": "passed",
+  "webBuild": "passed",
+  "browserTests": {
+    "passed": 48,
+    "failed": 0
+  },
+  "mysqlBrowserTests": {
+    "passed": 57,
+    "failed": 0
+  },
+  "postCatalogReadAdaptationTests": {
+    "passed": 3,
+    "failed": 0,
+    "note": "After the final read-only inventory enrichment and lossless removal of insignificant decimal zeros: all 38 routes and role guards rechecked. These 3 tests are a subset of the 57, not additional unique business coverage."
+  },
+  "mobileResilience": [
+    {
+      "mode": "landscape",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "saveAboveNavigation": true,
+      "sheetCancelInViewport": true
+    },
+    {
+      "mode": "text-200",
+      "width": 320,
+      "height": 844,
+      "overflow": false,
+      "saveAboveNavigation": true,
+      "sheetCancelInViewport": true
+    }
+  ],
+  "runtimeDetectorFindings": [],
+  "repositoryDetectorFindings": {
+    "count": 57,
+    "scope": "55 docs and 2 historical output findings; source palette/static gallery advisories, no runtime source hits"
+  },
+  "phoneHardwareVerified": false,
+  "backendSourceOrMigrationChanges": false,
+  "notes": [
+    "Business fields and supported permissions retained; source sample values are not hardcoded.",
+    "No claim that all 46 states are pixel-identical.",
+    "Full 57 business tests passed; final catalog read-only enrichment additionally covered by route/permission tests and 48 browser tests."
+  ],
+  "webBuildArtifact": "dist-h5/assets/index-DvLWFpjL.js"
+}

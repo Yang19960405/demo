@@ -18,3 +18,6 @@ export function businessNavigate(page:string,org:string,id?:string,extra:Record<
 
 export const unitLabel = (name: string) => ({kg:'公斤',g:'克',L:'升',ml:'毫升'} as Record<string,string>)[name] ?? name;
 export const recordLabel = (type: string) => ({PURCHASE:'采购登记',CONSUMPTION:'原料领用',PURCHASE_RETURN:'退货',STOCK_OPENING:'登记期初库存',SALE:'营业额',SALE_REFUND:'销售退款',EXPENSE:'日常费用',PAYROLL:'员工工资'} as Record<string,string>)[type] ?? '查看记录';
+
+/** Display only: remove insignificant zeros, retaining every significant digit and at least two decimal places. */
+export function compactDecimal(value:string){const parts=value.split('.');return parts.length===2?parts[0]+'.'+parts[1]!.replace(/0+$/,'').padEnd(2,'0'):value;}

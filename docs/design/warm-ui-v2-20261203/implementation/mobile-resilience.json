@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "landscape",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "saveAboveNavigation": true,
+    "sheetCancelInViewport": true
+  },
+  {
+    "mode": "text-200",
+    "width": 320,
+    "height": 844,
+    "overflow": false,
+    "saveAboveNavigation": true,
+    "sheetCancelInViewport": true
+  }
+]

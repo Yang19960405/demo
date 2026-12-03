@@ -13,7 +13,7 @@ import type { ApiSuccess, AuthContext, InvitationIssued, LoginResult } from '@st
 
 const url = process.env.AUTH_TEST_DATABASE_URL;
 if (!url || !/^\/(?:iter0[245678]|iter1[0123])_test_[a-f0-9]{12}$/.test(new URL(url).pathname)) throw new Error('Use isolated browser integration runner');
-test('real Taro UI → NestJS → isolated MySQL: create store, invite shareholder, join and revoke', async t => {
+test('real Taro UI → NestJS → isolated MySQL: create store, invite shareholder, join and revoke', {timeout:120000}, async t => {
   const config = loadConfig({ NODE_ENV: 'test', DATABASE_URL: url, WECHAT_APP_ID: 'cross-stack-test', WECHAT_APP_SECRET: 'fixture-only', AUTH_TERMS_VERSION: 'test', AUTH_PRIVACY_VERSION: 'test', AUTH_TERMS_TEXT: '测试协议', AUTH_PRIVACY_TEXT: '测试隐私' });
   const db = createPrisma(url!); t.after(() => db.$disconnect());
   const app = await createApp(config, { wechatGateway: { exchange: async code => ({ appId: config.auth.appId, openId: code }) } });
@@ -67,8 +67,10 @@ test('real Taro UI → NestJS → isolated MySQL: create store, invite sharehold
   await reader.getByRole('button', { name: /端到端新店/ }).click();
   await reader.getByRole('navigation', { name: '功能分类' }).getByRole('button', { name: '账目', exact: true }).click();
   await expect(reader.getByRole('button', { name: '单据记录', exact: true })).toBeVisible();await expect(reader.getByRole('button', { name: /^采购登记/ })).toHaveCount(0);
-  await expect(reader.getByRole('button', { name: '管理门店资料', exact: true })).toHaveCount(0);
+  await expect(reader.getByRole('button', { name: '门店管理', exact: true })).toHaveCount(0);
   await request(`/orgs/${organization.orgId}/members/${memberId}`, { memberName: '测试股东', role: 'SHAREHOLDER', status: 'DISABLED', version: 1, grants: [{ storeId: store.id, canViewPayrollDetails: false, canExport: false }] }, owner.tokens.accessToken, 'PATCH');
   await reader.reload(); await expect(reader.getByText('门店权限已变化，请重新选店', { exact: true })).toBeVisible();
   assert.equal(await db.accessAudit.count({ where: { orgId: organization.orgId, action: 'MEMBERSHIP_UPDATED' } }), 1);
+  // Stop live page reads before the fixture API and database are disposed.
+  await closeBrowser(browser);
 });

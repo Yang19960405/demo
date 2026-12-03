@@ -1,0 +1,3 @@
+import type {ReactNode} from 'react';
+import WarmArtwork from './artwork';
+export default function WarmHero({label,value,detail,badge,mascot=false}:{label:string;value:ReactNode;detail?:ReactNode;badge?:string;mascot?:boolean}){return <section className='warm-hero warm-summary'><div className='warm-summary__heading'><span>{label}</span>{badge&&<span className='warm-badge'>{badge}</span>}</div><strong className='warm-summary__value'>{value}</strong>{detail&&<p className='warm-summary__detail'>{detail}</p>}<i className='warm-hero__dots' aria-hidden='true'/>{mascot&&<WarmArtwork name='mascotHero' className='warm-hero__mascot'/>}<div className='warm-hero__scallop' aria-hidden='true'/></section>;}

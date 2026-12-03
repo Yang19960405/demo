@@ -69,26 +69,26 @@ test('all configured routes render synthetic records at phone and desktop widths
   await expect(page.locator('.access-page > .ui-skeleton')).toHaveCount(0);await page.waitForLoadState('networkidle');
   await expect(page.locator('.ui-feedback--error')).toHaveCount(0);
   await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur();window.scrollTo(0,0);});
-  for(const width of [320,390,1280]){
-   await page.setViewportSize({width,height:844});
+  for(const width of [320,375,390,430,1280]){
+   const viewportHeight=width===375?772:844;await page.setViewportSize({width,height:viewportHeight});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,route+' at '+width);
    const actions=page.locator('.ledger-complete .auth-page__action');
    if(await actions.count()){
-    const box=await actions.last().boundingBox();assert.ok(box&&box.height>=48&&box.y>=0&&box.y+box.height<=844,route+' final action at '+width);
+    const box=await actions.last().boundingBox();assert.ok(box&&box.height>=48&&box.y>=0&&box.y+box.height<=viewportHeight,route+' final action at '+width);
    }
-   if(width===390){
+   if(width===390||width===375){
     await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur();document.querySelectorAll('*').forEach(e=>{if(e instanceof HTMLElement&&e.scrollTop)e.scrollTop=0;});window.scrollTo(0,0);});
-    await page.screenshot({path:evidence+'/'+route+'.png',fullPage:false});
+    await page.screenshot({path:evidence+'/'+route+(width===375?'-375':'')+'.png',fullPage:false});
    }
   }
   await page.setViewportSize({width:390,height:844});
-  results.push({route,widths:[320,390,1280],screenshot:route+'.png'});
+  results.push({route,widths:[320,375,390,430,1280],screenshot:route+'.png'});
  }
  await f.go(page,'expense-edit',{id:expense.id});
  const more=page.getByRole('button',{name:'更多操作',exact:true});await expect(more).toHaveAttribute('aria-expanded','false');
  await expect(page.getByRole('button',{name:'取消草稿',exact:true})).toHaveCount(0);
  await more.click();await expect(more).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('button',{name:'取消草稿',exact:true})).toBeVisible();
- await f.go(page,'store-home');await page.getByRole('button',{name:'管理',exact:true}).click();await page.getByRole('button',{name:'售卖渠道与扣点',exact:true}).click();await expect(page.getByRole('button',{name:'添加售卖渠道',exact:true})).toBeVisible();
+ await f.go(page,'store-home');await page.getByRole('button',{name:'管理',exact:true}).click();await page.getByRole('button',{name:'扣点规则',exact:true}).click();await expect(page.getByRole('button',{name:'添加售卖渠道',exact:true})).toBeVisible();
  await mkdir(evidence,{recursive:true});await writeFile(evidence+'/coverage.json',JSON.stringify({synthetic:true,routes:results},null,2));
 });
 
@@ -144,7 +144,7 @@ test('workspace navigation follows server roles, independent grants, revocation 
   for(const name of ['收付款与超市结算','供应商账目','收付款账户','结账核对','工资登记'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
   await nav.getByRole('button',{name:'报表',exact:true}).click();await expect(page.getByRole('button',{name:'导出账目',exact:true})).toHaveCount(0);
   await nav.getByRole('button',{name:'我的',exact:true}).click();
-  for(const name of ['成员与邀请','售卖渠道与扣点','管理门店资料','复核设置','基础资料与扣费'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
+  for(const name of ['成员管理','成员权限','门店管理','扣点规则','审核设置','基础资料'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
   await page.screenshot({path:evidence+'/navigation-'+role.toLowerCase()+'.png',animations:'disabled'});
   if(role==='MANAGER'){
    const path='/orgs/'+f.org.orgId+'/members/'+user.memberId;

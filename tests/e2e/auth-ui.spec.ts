@@ -6,7 +6,7 @@ test('Web login is independent of WeChat and never sends a WeChat login request'
   page.on('request', request => { if (request.url().includes('/auth/wechat/login')) wechatRequests++; });
   await page.route('**/auth/config', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ data: { passwordLoginEnabled: true, wechatConfigured: false, legalReady: false, terms: null, privacy: null }, meta: { requestId: 'ui-only' } }) }));
   await page.goto('/');
-  await expect(page.locator('.login-page .auth-page__title')).toBeVisible();
+  await expect(page.locator('.login-page .auth-page__hero-title')).toBeVisible();
   await expect(page.getByRole('button', { name: '登录账本', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: '登录账本', exact: true }).click();
   await expect(page.getByText('请填写账号和密码', { exact: true })).toBeVisible();

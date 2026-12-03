@@ -67,11 +67,11 @@ export function useOperation(report: (failure: unknown) => void, revision?: () =
   }
   return { busy, run };
 }
-export function Page({ title, children, error, loading, refreshing = false, blockWhileRefreshing = true, footer, reload, showBack = true }: { title: string; children?: ReactNode; error?: string; loading?: boolean; refreshing?: boolean; blockWhileRefreshing?: boolean; footer?: ReactNode; reload?: () => void; showBack?: boolean }) {
+export function Page({ title, children, error, loading, refreshing = false, blockWhileRefreshing = true, footer, headerAction, reload, showBack = true }: { title: string; children?: ReactNode; error?: string; loading?: boolean; refreshing?: boolean; blockWhileRefreshing?: boolean; footer?: ReactNode; headerAction?: ReactNode; reload?: () => void; showBack?: boolean }) {
   const path = routeSnapshot().split('?')[0]!;
   const navigation = useSyncExternalStore(subscribeNavigation, navigationSnapshot);
-  return <View className='auth-page access-page'>
-    <header className='access-page__top'>{showBack && <Button className='access-page__back' accessibleName='返回' disabled={navigation.busy > 0} onClick={() => void Browser.navigateBack().catch(() => Browser.redirectTo({ url: '/pages/account/index' }))}><ChevronLeft aria-hidden='true' /><span>返回</span></Button>}<h1 className='auth-page__title'>{title}</h1></header>
+  return <View className='auth-page access-page' data-page={path.split('/')[2]}>
+    <header className='access-page__top'>{showBack && <Button className='access-page__back' accessibleName='返回' disabled={navigation.busy > 0} onClick={() => void Browser.navigateBack().catch(() => Browser.redirectTo({ url: '/pages/account/index' }))}><ChevronLeft aria-hidden='true' /><span>返回</span></Button>}<h1 className='auth-page__title'>{title}</h1>{headerAction&&<div className='access-page__tools'>{headerAction}</div>}</header>
     {loading && <LoadingSkeleton variant={path.includes('-edit/') ? 'form' : path.includes('/reports/') ? 'report' : 'list'} />}
     {refreshing && <div className='page-refresh' role='status' aria-label='正在更新' />}
     {error && <Feedback kind='error' title={error} {...(reload ? { action: '重新载入', onAction: reload } : {})} />}
@@ -83,7 +83,7 @@ export function Field({ label, value, placeholder, max = 100, onChange, disabled
   return <TextField label={label} value={value} placeholder={placeholder} max={max} disabled={disabled} onChange={onChange} />;
 }
 export function RoleChoices({ value, onChange, disabled = false }: { value: 'MANAGER' | 'STAFF' | 'SHAREHOLDER'; onChange: (role: 'MANAGER' | 'STAFF' | 'SHAREHOLDER') => void; disabled?: boolean }) {
-  return <View className='access-page__group'><Text className='auth-page__heading'>选择身份</Text>{(['MANAGER', 'STAFF', 'SHAREHOLDER'] as const).map(role => <Button key={role} className={`access-page__card${role === value ? ' access-page__card--selected' : ''}`} disabled={disabled} onClick={() => onChange(role)}><Text className='auth-page__heading'>{roleLabels[role]}{role === value ? ' · 已选' : ''}</Text><Text className='auth-page__hint'>{role === 'SHAREHOLDER' ? '仅查看账目' : role === 'STAFF' ? '查看与录入' : '查看、录入与审核'}</Text></Button>)}</View>;
+  return <View className='access-page__group warm-role-group'><Text className='warm-section-label'>选择身份</Text><div className='warm-role-chips'>{(['MANAGER','STAFF','SHAREHOLDER'] as const).map(role=><Button key={role} className={'access-page__choice'+(role===value?' access-page__card--selected':'')} selected={role===value} disabled={disabled} onClick={()=>onChange(role)}>{roleLabels[role]}</Button>)}</div><Text className='auth-page__hint'>{value==='SHAREHOLDER'?'仅查看账目':value==='STAFF'?'查看与录入':'查看、录入与审核'}</Text></View>;
 }
 export function GrantChoices({ stores, value, onChange, disabled = false }: { stores: StoreProfile[]; value: StoreGrant[]; onChange: (value: StoreGrant[]) => void; disabled?: boolean }) {
   function edit(storeId: string, changes: Partial<StoreGrant>) { if (!disabled) onChange(value.map(g => g.storeId === storeId ? { ...g, ...changes } : g)); }

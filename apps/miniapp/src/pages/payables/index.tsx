@@ -1,3 +1,5 @@
+import WarmContext from '../../components/warm/context';
+import WarmIcon from '../../components/warm/icon';
 import { useEffect, useState } from 'react';
 import { Text, View } from '../../platform/elements';
 import { useRouter } from '../../platform/browser';
@@ -22,9 +24,9 @@ export default function PayablesPage(){
   async function showHistory(id:string){if(!scope)return;const result=await operation.run(()=>inventoryApi.payments(scope.orgId,scope.store.id,id));if(result)setHistory({key:scopeKey,payableId:id,rows:result});}
   async function more(){if(!scope||!state?.data.value.payables.nextCursor)return;const result=await operation.run(()=>inventoryApi.payables(scope.orgId,scope.store.id,state.data.value.payables.nextCursor!));if(result)page.updateData({...state.data,value:{...state.data.value,payables:{items:[...state.data.value.payables.items,...result.items],nextCursor:result.nextCursor}}});}
   return <Page title='供应商账目' loading={page.loading} error={page.error} reload={page.reload}>{scope&&state&&<>
-    <Text className='auth-page__heading'>{scope.store.name}</Text><Text className='auth-page__hint'>实际付过钱后再登记。</Text>
+    <WarmContext name={scope.store.name} action='切换门店' onClick={()=>businessNavigate('stores',scope.orgId)}/><Text className='auth-page__hint'>实际付过钱后再登记。</Text>
     {!state.data.value.payables.items.length&&<Feedback kind='empty' title='还没有供应商往来' detail='实际采购收货入账后，会自动记录已付或待付金额。'/>}
-    {state.data.value.payables.items.map(p=><View className='auth-page__card ledger-detail' key={p.id}><Text className='auth-page__heading'>{p.supplierName}</Text><Text className='auth-page__hint'>采购 ¥{p.originalAmount} · 已付 ¥{p.paid} · 退货/冲销 ¥{p.credited}</Text><Text className='ledger-amount'>还需付 ¥{p.amountDue}</Text>{p.refundReceivable!=='0.00'&&<Text className='ledger-amount'>待供应商退款 ¥{p.refundReceivable}</Text>}
+    {state.data.value.payables.items.map(p=><View className='auth-page__card ledger-detail' key={p.id}><div className='warm-row'><WarmIcon name='store' className='warm-row__icon'/><span className='warm-row__body'><span className='warm-row__title'>{p.supplierName}</span><span className='warm-row__description'>采购 ¥{p.originalAmount} · 已付 ¥{p.paid} · 退货/冲销 ¥{p.credited}</span></span><span className='warm-row__value'>还需付 ¥{p.amountDue}</span></div>{p.refundReceivable!=='0.00'&&<Text className='ledger-amount'>待供应商退款 ¥{p.refundReceivable}</Text>}
       <Button className='auth-page__link' onClick={()=>businessNavigate('document-edit',scope.orgId,p.documentId)}>查看原采购单</Button><Button className='auth-page__link' disabled={operation.busy} onClick={()=>void showHistory(p.id)}>查看付款记录</Button>
       {scope.store.actions.includes('settle')&&p.amountDue!=='0.00'&&<Button className='access-page__card' disabled={operation.busy} onClick={()=>setPending({scopeKey,payableId:p.id,requestId:operationId(),version:p.version,amount:'',accountId:state.data.value.accounts.filter(a=>a.status==='ACTIVE').length===1?state.data.value.accounts.find(a=>a.status==='ACTIVE')!.id:'',businessDate:new Date(Date.now()+28800000).toISOString().slice(0,10),note:''})}>登记付款</Button>}
       {history?.key===scopeKey&&history.payableId===p.id&&<View className='ledger-detail'>{history.rows.length?history.rows.map(payment=><Text key={payment.id}>{payment.reversed?'原付款已冲销 · ':''}{payment.businessDate} · {payment.accountName} · ¥{payment.amount}{payment.note?' · '+payment.note:''}</Text>):<Text>还没有实际付款记录</Text>}</View>}

@@ -1,7 +1,9 @@
+import WarmRow from '../../components/warm/row';
+import WarmContext from '../../components/warm/context';
 import Details from '../../components/details';
 import { useEffect, useState } from 'react';
 import { Text, View } from '../../platform/elements';
-import { useRouter } from '../../platform/browser';
+import Browser, { useRouter } from '../../platform/browser';
 import type { FeePreviewResult, FeeRecord, PageResult, StoreAccess } from '@store-ledger/contracts';
 import { feeInputSchema, feeReplaceSchema, feePreviewSchema } from '@store-ledger/contracts';
 import { Page, Button, Consent, useAccessPage, useOperation } from '../../features/stores/shared';
@@ -51,7 +53,7 @@ export default function FeeRulesPage() {
   async function more() { if (!state?.data.records.nextCursor) return; const result = await operation.run(() => catalogApi.fees(state.data.scope.orgId, state.data.scope.store.id, state.data.records.nextCursor!)); if (result) page.updateData({ ...state.data, records: { items: [...state.data.records.items, ...result.items], nextCursor: result.nextCursor } }); }
   function reload() { if (scope) workspace.clearDraft(scope, 'fee-rule'); setForm(null); setTrial(null); void page.reload(); }
   return <Page title={form && form.storeId === scope?.storeId ? form.replaceId ? '调整后续扣费' : '添加售卖渠道' : '售卖渠道与扣点'} loading={page.loading} error={page.error} reload={reload}>{state && <>
-    <Text className='auth-page__heading'>{state.data.scope.store.name}</Text>
+    <WarmContext name={state.data.scope.store.name} action='切换门店' onClick={()=>void Browser.navigateTo({url:'/pages/stores/index?orgId='+state.data.scope.orgId})}/>
     {form && form.userId === scope?.userId && form.storeId === scope?.storeId ? <>
       {form.replaceId && <Text className='ui-field__hint'>原费率保留到新规则开始前；新日期须为未来日期，已记账的旧单据保持原快照。</Text>}
       <TextField label='适用渠道' value={form.channel} onChange={channel => change({ channel })} placeholder='例如：超市前台、线上' max={60} disabled={operation.busy || Boolean(form.replaceId)} />
@@ -70,7 +72,7 @@ export default function FeeRulesPage() {
       <Button className='auth-page__action' disabled={operation.busy} loading={operation.busy} onClick={() => void save()}>保存新规则</Button>
       <Button className='auth-page__link' disabled={operation.busy} onClick={() => { if (scope) workspace.clearDraft(scope, 'fee-rule'); setForm(null); setTrial(null); }}>取消编辑</Button>
     </> : <>
-      {state.data.records.items.map(rule => <Card key={rule.id} title={rule.channel} description={`${baseLabels[rule.base]} × ${rule.percentage}%`}><Text>{rule.startsOn}起{rule.endsBefore ? '，至' + rule.endsBefore + '前' : '，长期有效'}</Text><Text>{periodLabels[rule.period]}</Text>{state.data.scope.store.actions.includes('configure') && <Button className='auth-page__link' onClick={() => open(rule)}>从新日期调整</Button>}</Card>)}
+      <div className='warm-list'>{state.data.records.items.map(rule=><WarmRow key={rule.id} icon='cart' title={rule.channel} description={baseLabels[rule.base]+' × '+rule.percentage+'% · '+periodLabels[rule.period]}><span className='warm-row__description'>{rule.startsOn}起{rule.endsBefore?'，至'+rule.endsBefore+'前':'，长期有效'}</span>{state.data.scope.store.actions.includes('configure')&&<Button className='warm-inline-link' onClick={()=>open(rule)}>从新日期调整</Button>}</WarmRow>)}</div>
       {!state.data.records.items.length && <Text>还没有售卖渠道，请先添加。</Text>}
       {state.data.records.nextCursor && <Button className='auth-page__link' disabled={operation.busy} onClick={() => void more()}>查看更多规则</Button>}
       {state.data.scope.store.actions.includes('configure') && <Button className='auth-page__action' onClick={() => open()}>添加售卖渠道</Button>}

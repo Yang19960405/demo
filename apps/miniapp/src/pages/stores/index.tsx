@@ -1,3 +1,4 @@
+import WarmRow from '../../components/warm/row';
 import { Text, View } from '../../platform/elements';
 import Browser, { useRouter } from '../../platform/browser';
 import type { PageResult, StoreProfile } from '@store-ledger/contracts';
@@ -21,13 +22,11 @@ export default function StoresPage() {
   const selected = state ? workspace.selection(state.context.user.id) : null;
   return <Page title='选择门店' error={page.error} loading={page.loading} reload={page.reload}>{state && <>
     {state.context.memberships.length > 1 && <View className='access-page__group'><Text className='auth-page__heading'>经营组织</Text>{state.context.memberships.map(org => <Button key={org.id} className={`access-page__card${state.org?.id === org.id ? ' access-page__card--selected' : ''}`} onClick={() => void Browser.redirectTo({ url: `/pages/stores/index?orgId=${org.orgId}` })}>{org.organizationName}{org.id === state.org?.id ? ' · 当前' : ''}</Button>)}</View>}
-    {state.org && <Text className='auth-page__heading'>{state.org.organizationName} · {roleLabels[state.org.role]}</Text>}
-    {state.data.items.map(store => <Button key={store.id} className={`access-page__card${selected?.storeId === store.id && selected.orgId === store.orgId ? ' access-page__card--selected' : ''}`} disabled={operation.busy} onClick={() => void select(store.id)}>
-      <Text className='auth-page__heading'>{store.name}{selected?.storeId === store.id ? ' · 当前' : ''}</Text><Text>{store.status === 'DISABLED' ? '已停用 · 历史只读' : store.actions.includes('record') ? '可记账' : '只读查看'}</Text>{store.location && <Text className='auth-page__hint'>{store.location}</Text>}
-    </Button>)}
+    {state.org && <Text className='warm-section-label'>{state.org.organizationName} · {roleLabels[state.org.role]}</Text>}
+    <div className='warm-list'>{state.data.items.map(store => <WarmRow key={store.id} icon='store' title={store.name} badge={selected?.storeId===store.id&&selected.orgId===store.orgId?'当前':undefined} description={(store.status==='DISABLED'?'已停用 · 历史只读':store.actions.includes('record')?'可记账':'只读查看')+(store.location?' · '+store.location:'')} disabled={operation.busy} onClick={()=>void select(store.id)}/>)}</div>
     {!state.data.items.length && <View className='auth-page__card'><Text>暂时没有获准的门店</Text><Text className='auth-page__hint'>请联系负责人分配门店，或在“我的”填写邀请码。</Text></View>}
     {state.data.nextCursor && <Button className='auth-page__link' disabled={operation.busy} onClick={() => void more()}>查看更多门店</Button>}
-    {state.org?.canManage && <><Button className='auth-page__link' onClick={() => navigate('store-manage', state.org!.orgId)}>管理门店</Button><Button className='auth-page__link' onClick={() => navigate('members', state.org!.orgId)}>成员与邀请</Button></>}
-    <Button className='auth-page__link' onClick={() => navigate('account')}>我的账号</Button>
+    {state.org?.canManage && <><h2 className='warm-section-label'>管理门店</h2><div className='warm-list'><WarmRow icon='store' title='管理门店' onClick={()=>navigate('store-manage',state.org!.orgId)}/></div><h2 className='warm-section-label'>成员与邀请</h2><div className='warm-list'><WarmRow icon='people' title='成员与邀请' onClick={()=>navigate('members',state.org!.orgId)}/></div></>}
+    <h2 className='warm-section-label'>我的账号</h2><div className='warm-list'><WarmRow icon='people' title={state.context.user.displayName||'我的账号'} accessibleName='我的账号' onClick={()=>navigate('account')}/></div>
   </>}</Page>;
 }
