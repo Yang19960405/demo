@@ -139,6 +139,11 @@
     "scope": "same signed release only; no agent/service/config modifications",
     "apiSmallAssetsMatched": true,
     "transportTests": 8,
-    "releaseProtocolTestsPassed": true
+    "releaseProtocolTestsPassed": true,
+    "helperSourceSha": "11b22ecf448e75b7f020e8d45a7cdd1ea5d2ab00",
+    "helperSha256": "7a1bad97fb495d837d900326e125ed3ff7b13e51df59e0b7d2f2830b425290e1",
+    "commandProvidedToUser": true,
+    "targetServerExecutionConfirmed": false,
+    "protocolTests": 21
   }
 }
