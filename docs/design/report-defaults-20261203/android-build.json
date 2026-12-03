@@ -39,5 +39,13 @@
     "nativeBridgeBrowserTests": 3,
     "gradle": "testDebugUnitTest lintDebug assembleDebug passed; no app Java unit tests present",
     "lintErrors": 0
+  },
+  "distribution": {
+    "url": "https://files.catbox.moe/id48rc.apk",
+    "provider": "Catbox",
+    "anonymousDownloadVerified": true,
+    "bytes": 13369326,
+    "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+    "checkedAt": "2026-12-03T12:37:32.341377+00:00"
   }
 }

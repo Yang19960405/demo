@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-03T12:37:32.341377+00:00",
+  "downloadUrl": "https://files.catbox.moe/id48rc.apk",
+  "bytes": 13369326,
+  "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+  "anonymousDownload": true,
+  "hostingProvider": "Catbox",
+  "appVersion": "0.1.1-internal",
+  "status": 200,
+  "userAuthorizedAudience": "有链接即可下载",
+  "appRuntimeChanged": false,
+  "apkRebuilt": false,
+  "failedAlternatives": {
+    "githubReleaseAssetUpload": "401 from uploads.github.com; asset not created",
+    "sitesPublicDownload": {
+      "projectId": "appgprj_6b115f4145b48191a37bcaa5aef839e3",
+      "url": "https://store-ledger-android-20261203.dapperglade.chatgpt.site",
+      "declaredAccess": "public",
+      "anonymousBrowserStatus": 401,
+      "notUsedForFinalDownload": true
+    }
+  },
+  "sitesSourceCommit": "581a752c8d364df423200d3cf0ec563761aa5b33"
+}

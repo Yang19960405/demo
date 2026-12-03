@@ -30,3 +30,7 @@
 - 测试包仍连接现有真实HTTP后台；正式HTTPS/持久发行签名未配置。没有上架商店、静默更新或热更新。旧包已在本地缓存保留，新包和JSON交付文件位于output/android，二进制及密钥不入Git。
 
 APK完整证据见[android-build.json](android-build.json)。此后的记录提交仅文档，不再次生产发布。
+
+## 后续网络下载入口
+
+用户明确“有链接即可下载”，同一APK已提供经匿名下载/摘要核验的公开直链 https://files.catbox.moe/id48rc.apk ，不需要ChatGPT登录；[分发记录](apk-download.json)。没有重新打包或再次部署服务器。第三方文件托管不作为永久可用保证。

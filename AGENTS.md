@@ -4,7 +4,7 @@
 
 用户要求缺失金额按0参考、概览默认当前选店，后续“发布。顺便打包一个新的安卓包”已完成：ledger-59-a183de288c59/Deployment8255234653于北京时间2026-12-03T20:04:30+08:00 healthy，源码a183de288c59c8f755b9d9ca0b41c96dd213c5fe，Web/API同SHA，release:all返回0。CI47099632647（52Web/146真实库业务/59真实库UI、类型构建、升级/发布协议/实包与加密恢复）及47101143167签名复用成品成功；公网健康/资源/匿名390×844、线上UI合成筛选核验通过，未作生产财务写入。无迁移/历史账重写，不因文档补记重发。
 
-仅费用1726且未登记营业额时利润-1726；hasSales=false、缺失天数、待核对/结账/私人工资资金门禁保持，旧V1/V2导出不重算。Web默认首笔显式当前门店，多店主动选择；刷新/月份保留显式范围，换录入门店后默认随之更新；空选不扩大。Android0.1.1-internal/code96298599、13,369,326字节已生成，原证书一致且版本递增；Gradle/Lint、7策略与3桥模拟通过，243内置Web资源匹配，未作手机覆盖/相机/键盘/Keystore实测。下载output/android/store-ledger-0.1.1-internal-20261203.apk；仍为现有HTTP真实后台的测试包。完整记录docs/design/report-defaults-20261203/。服务器隔离发布未带Android根依赖/锁文件/工作流；APK在原工作区含未提交的原生适配，localChanges=true，未提交其平台实现。
+仅费用1726且未登记营业额时利润-1726；hasSales=false、缺失天数、待核对/结账/私人工资资金门禁保持，旧V1/V2导出不重算。Web默认首笔显式当前门店，多店主动选择；刷新/月份保留显式范围，换录入门店后默认随之更新；空选不扩大。Android0.1.1-internal/code96298599、13,369,326字节已生成，原证书一致且版本递增；Gradle/Lint、7策略与3桥模拟通过，243内置Web资源匹配，未作手机覆盖/相机/键盘/Keystore实测。用户随后索要网络链接并确认“有链接即可下载”：公开直链https://files.catbox.moe/id48rc.apk，已匿名下载核对13,369,326字节/原SHA；见docs/deployment/android-download.md。GitHub附件上传401，Sites虽public但匿名401，不能把该Site当作免登录入口，不重复创建。下载output/android/store-ledger-0.1.1-internal-20261203.apk；仍为现有HTTP真实后台的测试包。完整记录docs/design/report-defaults-20261203/。服务器隔离发布未带Android根依赖/锁文件/工作流；APK在原工作区含未提交的原生适配，localChanges=true，未提交其平台实现。
 
 ## 2026-12-03 最新：只按月汇总，人工不折算每天（覆盖下方日度报表规则）
 
