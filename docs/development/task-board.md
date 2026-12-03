@@ -360,6 +360,6 @@ ITER-04先提供扣费规则；ITER-05先提供复核/幂等/草稿/票据/审�
 - [x] REPORT-MONTH.TECH — 一个月份、月度全额费用/工资、月内事实截至今日/历史月末、原日期/门店分摊/历史快照与旧导出保留。
 - [x] REPORT-MONTH.CODE — 四分类/月选择、首页/来源/导出同口径、服务端同月规范和未来月拒绝、退休费用日分摊；新XLSX/CSV月汇总。
 - [x] REPORT-MONTH.VERIFY — 类型/构建、55浏览器、145真实库业务、58真实库UI、3月份/快照专项通过；见 design/monthly-reports-20261203/。
-- [ ] REPORT-MONTH.PRODUCTION — 用户已授权，正在执行隔离的前后端联合发布；待精确回执与公网核验，无迁移，不混入安卓改造。旧APK未重打。
+- [ ] REPORT-MONTH.PRODUCTION — ledger-54-4818f685cbe0/Deployment8252450764成品及签名成功；download后生产结果待确认，CLI等待超时1，旧Web/API健康。继续同任务精确回执及公网核验，不重发。
 
 本轮不改ITER计数；此前费用未计入的日均口径已按用户新决定替换，不能据此声称核对过用户生产某张单据。

@@ -1,0 +1,144 @@
+{
+  "checkedAt": "2026-12-03T10:30:27.527390+00:00",
+  "codeSha": "4818f685cbe0584c4bd6e611e926dc8ef2541831",
+  "releaseId": "ledger-54-4818f685cbe0",
+  "deploymentId": 8252450764,
+  "target": "all",
+  "ciRun": 47079266511,
+  "releaseRun": 47081048595,
+  "releaseCommandExit": 1,
+  "productionVerified": false,
+  "financialProductionWrites": false,
+  "deploymentStatuses": [
+    {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764/statuses/23823801859",
+      "id": 23823801859,
+      "node_id": "DES_kwDOCdVg588AAAAFjAJeAw",
+      "state": "in_progress",
+      "creator": {
+        "login": "Yang19960405",
+        "id": 27818471,
+        "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Yang19960405",
+        "html_url": "https://github.com/Yang19960405",
+        "followers_url": "https://api.github.com/users/Yang19960405/followers",
+        "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+        "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+        "repos_url": "https://api.github.com/users/Yang19960405/repos",
+        "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-54-4818f685cbe0;sha:858f73d37c6ae365f15468f4a47029a1de0bc438;step:download",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T10:00:43Z",
+      "updated_at": "2026-12-03T10:00:43Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "http://123.56.156.229",
+      "log_url": "",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764/statuses/23823549088",
+      "id": 23823549088,
+      "node_id": "DES_kwDOCdVg588AAAAFi_6CoA",
+      "state": "queued",
+      "creator": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-54-4818f685cbe0;awaiting-server",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T09:57:18Z",
+      "updated_at": "2026-12-03T09:57:18Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "",
+      "log_url": "",
+      "performed_via_github_app": null
+    }
+  ],
+  "public": {
+    "frontend": {
+      "status": 200,
+      "body": {
+        "sha": "858f73d37c6ae365f15468f4a47029a1de0bc438"
+      }
+    },
+    "backend": {
+      "status": 200,
+      "body": {
+        "data": {
+          "sha": "8d02e29277256a6eeaa70d9f47cda570aba32642"
+        },
+        "meta": {
+          "requestId": "5ee6b2fe-2693-4bb2-b74c-95f5474c6d6b"
+        }
+      }
+    },
+    "live": {
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        },
+        "meta": {
+          "requestId": "7597cb9c-246d-41ae-a010-9ad7f441266c"
+        }
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ready"
+        },
+        "meta": {
+          "requestId": "4db2b7bf-620f-4e2e-b3b6-8fae3b2f6d76"
+        }
+      }
+    }
+  },
+  "sshDiagnostic": "TCP 22 ConnectionRefusedError; no SSH login",
+  "serverLogProvidedByUser": {
+    "source": "user console screenshot, not SSH read",
+    "downloadTimeoutAt": "2026-12-03T18:15:39+08:00",
+    "timeoutSeconds": 900,
+    "retryNetworkFailureAt": "2026-12-03T18:22:40+08:00",
+    "message": "附件下载网络暂不可用"
+  },
+  "recovery": {
+    "path": "../../../deploy/bootstrap/retry-release.py",
+    "scope": "same signed release only; no agent/service/config modifications",
+    "apiSmallAssetsMatched": true,
+    "transportTests": 8,
+    "releaseProtocolTestsPassed": true
+  }
+}

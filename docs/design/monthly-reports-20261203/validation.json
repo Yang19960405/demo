@@ -50,5 +50,15 @@
     "browserPassed": 52,
     "webAndApiTypecheck": "passed",
     "webBuild": "passed"
+  },
+  "publicationAttempt": {
+    "codeSha": "4818f685cbe0584c4bd6e611e926dc8ef2541831",
+    "releaseId": "ledger-54-4818f685cbe0",
+    "deploymentId": 8252450764,
+    "ciRun": 47079266511,
+    "releaseRun": 47081048595,
+    "releaseCommandExit": 1,
+    "state": "awaiting-server",
+    "evidence": "production-status.json"
   }
 }
