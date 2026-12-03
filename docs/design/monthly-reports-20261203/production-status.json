@@ -11,6 +11,43 @@
   "financialProductionWrites": false,
   "deploymentStatuses": [
     {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764/statuses/23826492797",
+      "id": 23826492797,
+      "node_id": "DES_kwDOCdVg588AAAAFjCttfQ",
+      "state": "in_progress",
+      "creator": {
+        "login": "Yang19960405",
+        "id": 27818471,
+        "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Yang19960405",
+        "html_url": "https://github.com/Yang19960405",
+        "followers_url": "https://api.github.com/users/Yang19960405/followers",
+        "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+        "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+        "repos_url": "https://api.github.com/users/Yang19960405/repos",
+        "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-54-4818f685cbe0;sha:858f73d37c6ae365f15468f4a47029a1de0bc438;step:download",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T10:36:31Z",
+      "updated_at": "2026-12-03T10:36:32Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "http://123.56.156.229",
+      "log_url": "",
+      "performed_via_github_app": null
+    },
+    {
       "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8252450764/statuses/23823801859",
       "id": 23823801859,
       "node_id": "DES_kwDOCdVg588AAAAFjAJeAw",
@@ -143,7 +180,11 @@
     "helperSourceSha": "11b22ecf448e75b7f020e8d45a7cdd1ea5d2ab00",
     "helperSha256": "7a1bad97fb495d837d900326e125ed3ff7b13e51df59e0b7d2f2830b425290e1",
     "commandProvidedToUser": true,
-    "targetServerExecutionConfirmed": false,
-    "protocolTests": 21
+    "targetServerExecutionConfirmed": true,
+    "protocolTests": 21,
+    "executionEvidence": "User console screenshot: script SHA256 OK and waiting for existing agent lock",
+    "fullHelperCiRun": 47086824419,
+    "fullHelperCiConclusion": "cancelled by subsequent documentation push; not a passed CI run",
+    "latestObservedStatusAt": "2026-12-03T10:38:59.510803+00:00"
   }
 }
