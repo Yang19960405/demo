@@ -1,0 +1,14 @@
+{
+  "url": "http://127.0.0.1:5177/downloads/index.html",
+  "status": 200,
+  "anonymous": true,
+  "widths": [
+    320,
+    390
+  ],
+  "iconLoaded": true,
+  "downloadName": "store-ledger-0.1.2-internal-20261203.apk",
+  "bytes": 14478735,
+  "sha256": "a66ff9ee9cb1bc1394b92c7f30e4860d79eef1138e6838eb33c426304fe76eb2",
+  "realPhoneTested": false
+}

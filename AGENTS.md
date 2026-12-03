@@ -1,5 +1,9 @@
 # Agent 工作约定
 
+## 2026-12-03 最新：Android图标与0.1.2（发布中）
+
+用户要求安装包/App图标。沿用原稿橘猫和暖橙，五档PNG/8+自适应/13+单色层/启动图标，Web及下载页同步。实际0.1.2-internal/code96304006、14,478,735字节、SHA a66ff9ee…已编译/Lint/7策略校验，同原包名/证书且版本递增；APK源码500d1d3+既有未提交原生改造，localChanges=true。本轮通过原frontend流程仅发布静态图标和新旧安装包，后端仍a183de2，不包含原生依赖/锁文件/工作流。生产待核验；交接docs/deployment/android-icon-20261203/。
+
 ## 2026-12-03 最新：APK已改由用户服务器同站托管
 
 用户明确国外链接国内打不开，要求自己服务器托管。已完成仅frontend上线：ledger-63-70179a09c5ca/Deployment8256591522，源码70179a09c5ca4eaafd186cf0cc7b58fe8278611c，CI47109832283/签名发布47110606233成功，精确healthy与公网版本核验。后端保持a183de288c59c8f755b9d9ca0b41c96dd213c5fe，无API重启/迁移/财务写入。正式下载入口http://123.56.156.229/downloads/store-ledger-0.1.1-internal-20261203.apk，页面http://123.56.156.229/downloads/index.html；匿名完整GET、Range206及320/390浏览器点击下载核对13,369,326字节/原SHA6c7d4793…通过。APK仍0.1.1-internal，未重打/改签名。见docs/deployment/android-download.md与server-apk-20261203/；本次已完成，不因文档补记重发。

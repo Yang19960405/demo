@@ -1,0 +1,24 @@
+{
+  "apk": {
+    "appId": "com.storeledger.app.debug",
+    "name": "多店账本·测试",
+    "versionCode": 96304006,
+    "versionName": "0.1.2-internal",
+    "variant": "debug",
+    "apiOrigin": "http://123.56.156.229",
+    "sourceSha": "500d1d31440a1090e346671b67d3b5ece1fa3618",
+    "localChanges": true,
+    "builtAt": "2026-12-03T13:20:12.455Z",
+    "bytes": 14478735,
+    "sha256": "a66ff9ee9cb1bc1394b92c7f30e4860d79eef1138e6838eb33c426304fe76eb2",
+    "certificateSha256": "49974984f0cc02deefea9aeed05805fe4dcace5d702573c56a514f845cd69b3a"
+  },
+  "legacyIconDensities": 5,
+  "adaptiveIcons": true,
+  "themedIconsApi33": true,
+  "embeddedWebIconMatches": true,
+  "sameSigningCertificate": true,
+  "versionCodeIncreased": true,
+  "recursiveApk": false,
+  "physicalPhoneTested": false
+}

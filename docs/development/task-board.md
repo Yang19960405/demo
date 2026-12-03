@@ -377,3 +377,10 @@ ITER-04先提供扣费规则；ITER-05先提供复核/幂等/草稿/票据/审�
 - [x] APK-HOST.CODE — 构建时纳入APK、下载页及latest.json，主仓库不提交二进制、不重打APK、不改API/迁移。
 - [x] APK-HOST.VERIFY-LOCAL — 4项清单/来源/回退/损坏阻断专项，真实Web生产构建及本地匿名手机下载/原SHA核验通过。
 - [x] APK-HOST.PRODUCTION — ledger-63-70179a09c5ca/Deployment8256591522精确healthy；后端仍a183de2，匿名完整下载13,369,326字节/原SHA、Range206及320/390浏览器点击下载核验通过。见deployment/server-apk-20261203/，不重复发布。
+
+### 2026-12-03 · Android与安装包图标
+
+- [x] ANDROID-ICON.TECH — 复用原稿橘猫，旧版安装器PNG/8+自适应/13+单色与启动图标统一，不引入新业务栈。
+- [x] ANDROID-ICON.CODE — 资源生成脚本、原生图标引用、网页与下载页图标；0.1.2同签名递增构建，旧0.1.1下载保留。
+- [x] ANDROID-ICON.VERIFY-LOCAL — 7策略、Gradle编译/Lint、实际APK五密度/签名/包名/版本/内置资源核验及5下载专项通过；真机边界保留。
+- [ ] ANDROID-ICON.PRODUCTION — 仅frontend发布后核验精确healthy、Web/API、匿名完整新旧APK摘要、图标与手机尺寸下载。

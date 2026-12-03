@@ -1,11 +1,11 @@
 {
-  "versionName": "0.1.1-internal",
-  "versionCode": 96298599,
-  "fileName": "store-ledger-0.1.1-internal-20261203.apk",
-  "bytes": 13369326,
-  "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+  "versionName": "0.1.2-internal",
+  "versionCode": 96304006,
+  "bytes": 14478735,
+  "sha256": "a66ff9ee9cb1bc1394b92c7f30e4860d79eef1138e6838eb33c426304fe76eb2",
+  "fileName": "store-ledger-0.1.2-internal-20261203.apk",
   "sources": [
-    "http://123.56.156.229/downloads/store-ledger-0.1.1-internal-20261203.apk",
-    "https://files.catbox.moe/id48rc.apk"
+    "http://123.56.156.229/downloads/store-ledger-0.1.2-internal-20261203.apk",
+    "https://files.catbox.moe/p7gtqk.apk"
   ]
 }

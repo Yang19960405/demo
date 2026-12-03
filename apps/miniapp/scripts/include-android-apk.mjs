@@ -59,7 +59,7 @@ export async function includeApk({release, outputDirectory, localFile, fetcher =
   finally { await rm(temporary, {force: true}); }
   const publicRelease = {versionName: release.versionName, versionCode: release.versionCode, bytes: release.bytes, sha256: release.sha256, url: '/downloads/' + release.fileName};
   await writeFile(resolve(directory, 'latest.json'), JSON.stringify(publicRelease, null, 2) + '\n', {mode: 0o644});
-  const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多店账本 · 安卓下载</title><style>*{box-sizing:border-box}body{margin:0;background:#fdfbf7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:1rem;line-height:1.6}main{max-width:30rem;margin:10vh auto;padding:1.5rem}h1{font-size:1.8rem;line-height:1.3;margin:0 0 .5rem}p{color:#746c65}a{display:block;margin:2rem 0 1.5rem;padding:1rem;text-align:center;background:#c84309;border-radius:1rem;color:white;text-decoration:none;font-weight:600}small{font-size:.875rem;color:#746c65}</style></head><body><main><h1>多店账本</h1><p>安卓测试版 ${release.versionName.replace('-internal','')} · 约 ${(release.bytes/1024/1024).toFixed(1)} MB</p><a href="./${release.fileName}" download>下载安装包</a><p>安装后使用原账号登录，可覆盖旧测试版。</p><small>微信中下载受限时，请使用右上角菜单在手机浏览器中打开。</small></main></body></html>`;
+  const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/brand/favicon-32.png"><title>多店账本 · 安卓下载</title><style>*{box-sizing:border-box}body{margin:0;background:#fdfbf7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:1rem;line-height:1.6}main{max-width:30rem;margin:10vh auto;padding:1.5rem}img{display:block;width:5.5rem;height:5.5rem;border-radius:1.4rem;margin:0 0 1.2rem}h1{font-size:1.8rem;line-height:1.3;margin:0 0 .5rem}p{color:#746c65}a{display:block;margin:2rem 0 1.5rem;padding:1rem;text-align:center;background:#c84309;border-radius:1rem;color:white;text-decoration:none;font-weight:600}small{font-size:.875rem;color:#746c65}</style></head><body><main><img src="/brand/app-icon.png" width="88" height="88" alt="多店账本图标"><h1>多店账本</h1><p>安卓测试版 ${release.versionName.replace('-internal','')} · 约 ${(release.bytes/1024/1024).toFixed(1)} MB</p><a href="./${release.fileName}" download>下载安装包</a><p>安装后使用原账号登录，可覆盖旧测试版。</p><small>微信中下载受限时，请使用右上角菜单在手机浏览器中打开。</small></main></body></html>`;
   await writeFile(resolve(directory, 'index.html'), html, {mode: 0o644});
   return publicRelease;
 }
@@ -67,6 +67,8 @@ export async function includeApk({release, outputDirectory, localFile, fetcher =
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const release = JSON.parse(await readFile(resolve(app, 'android-release.json'), 'utf8'));
+    const previous = JSON.parse(await readFile(resolve(app, 'android-release.previous.json'), 'utf8'));
+    await includeApk({release: previous, outputDirectory: resolve(app, 'dist-h5')});
     const result = await includeApk({release, outputDirectory: resolve(app, 'dist-h5'), localFile: process.env.ANDROID_APK_FILE});
     console.log(`已纳入同站安卓下载：${result.url}（${result.bytes}字节，SHA256已核对）`);
   } catch (error) { console.error(error.message); process.exitCode = 1; }

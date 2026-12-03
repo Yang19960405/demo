@@ -24,3 +24,16 @@ test('corrupt or oversized downloads fail without producing an installable file 
  const folder=await directory(t);let calls=0;await assert.rejects(includeApk({release,outputDirectory:folder,delay:async()=>{},fetcher:async()=>{calls++;return new Response(calls%2?Buffer.alloc(bytes.length):Buffer.alloc(bytes.length+1));}}));
  assert.deepEqual(await readdir(folder),[]);
 });
+test('new release preserves the previous version link while updating the icon page and latest metadata',async t=>{
+ const folder=await directory(t);
+ const previous={...release,fileName:'store-ledger-previous.apk'};
+ await includeApk({release:previous,outputDirectory:folder,fetcher:async()=>new Response(bytes)});
+ const next={...release,versionName:'0.1.2-internal',versionCode:3,fileName:'store-ledger-current.apk'};
+ await includeApk({release:next,outputDirectory:folder,fetcher:async()=>new Response(bytes)});
+ assert.deepEqual(await readFile(join(folder,'downloads',previous.fileName)),bytes);
+ assert.deepEqual(await readFile(join(folder,'downloads',next.fileName)),bytes);
+ const latest=JSON.parse(await readFile(join(folder,'downloads/latest.json'),'utf8'));
+ assert.equal(latest.versionName,'0.1.2-internal');assert.equal(latest.url,'/downloads/'+next.fileName);
+ const page=await readFile(join(folder,'downloads/index.html'),'utf8');
+ assert.match(page,/<img src="\/brand\/app-icon.png"/);assert.ok(page.includes(next.fileName));assert.ok(!page.includes(previous.fileName));
+});
