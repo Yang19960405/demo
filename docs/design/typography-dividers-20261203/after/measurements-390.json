@@ -1,0 +1,18 @@
+{
+  "type": {
+    "body": "16px",
+    "secondary": "14px",
+    "title": "20px",
+    "amount": "36px",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "lineHeight": "24.8px"
+  },
+  "divider": {
+    "border": "0px",
+    "background": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(229, 229, 234) 50%, rgba(0, 0, 0, 0))"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  }
+}

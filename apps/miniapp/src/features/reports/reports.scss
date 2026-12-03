@@ -1,3 +1,4 @@
+@use '../../styles/dividers';
 .reports-page{display:flex;flex-direction:column;gap:var(--space-large);min-width:0;}
 .reports-page .reports-section{display:flex;flex-direction:column;gap:var(--space-medium);min-width:0;}
 .reports-page .reports-section-title{font-size:var(--font-body);font-weight:600;color:var(--color-text);}
@@ -14,12 +15,12 @@
 .reports-page .reports-summary{display:flex;flex-direction:column;gap:var(--space-small);padding:var(--space-regular);border:1px solid var(--color-border);border-radius:var(--card-radius);background:var(--color-glass);backdrop-filter:blur(var(--card-blur));}
 .reports-page .reports-summary__heading>.reports-label{color:var(--color-text);font-weight:600;}
 .reports-page .reports-status{padding:0 var(--space-small);border-radius:var(--radius-input);background:var(--color-expense);color:var(--color-text);font-size:var(--font-secondary);}
-.reports-page .reports-profit-value{display:block;font-size:calc(var(--font-hero) * 1.4);line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--color-text);}
+.reports-page .reports-profit-value{display:block;font-size:var(--web-amount-size);line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--color-text);}
 .reports-page .reports-profit-value--missing{font-size:var(--font-hero);}
 .reports-page .reports-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-regular);padding-block:var(--space-regular);}
 .reports-page .reports-metric{display:flex;flex-direction:column;gap:calc(var(--space-small) / 2);min-width:0;}
 .reports-page .reports-metric__value,.reports-page .reports-store-profit{font-size:var(--font-title);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--color-text);}
-.reports-page .reports-disclosure{display:flex;align-items:center;justify-content:space-between;gap:var(--space-small);width:100%;min-height:var(--touch-target);padding:var(--space-small) 0;border-block-start:1px solid var(--color-border);background:transparent;color:var(--color-text);font-size:var(--font-secondary);text-align:left;}
+.reports-page .reports-disclosure{display:flex;align-items:center;justify-content:space-between;gap:var(--space-small);width:100%;min-height:var(--touch-target);padding:var(--space-small) 0;background:transparent;color:var(--color-text);font-size:var(--font-secondary);text-align:left;@include dividers.fade(top);}
 .reports-page .reports-toggle-label{font-size:var(--font-secondary);color:var(--color-secondary);flex-shrink:0;}
 .reports-page .reports-notice{border-radius:var(--card-radius);background:var(--color-purchase);}
 .reports-page .reports-notice__top{display:flex;align-items:center;gap:var(--space-small);padding-inline-end:var(--space-regular);}
@@ -28,22 +29,21 @@
 .reports-page .reports-notice__heading{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-small);min-width:0;}
 .reports-page .reports-notice__details{display:flex;flex-direction:column;gap:var(--space-medium);padding:0 var(--space-regular) var(--space-regular);}
 .reports-page .reports-number{font-variant-numeric:tabular-nums;text-align:end;overflow-wrap:anywhere;min-width:0;}
-.reports-page .reports-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;border-block-end:1px solid var(--color-border);}
+.reports-page .reports-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;@include dividers.fade;}
 .reports-page .reports-tab{margin:0;min-height:var(--touch-target);padding:var(--space-small) calc(var(--space-small) / 2);border-radius:0;background:transparent;color:var(--color-secondary);font-size:var(--font-body);border-block-end:2px solid transparent;}
 .reports-page .reports-tab--selected{color:var(--color-text);font-weight:600;border-block-end-color:var(--color-action);}
 .reports-page .reports-expanded{padding-block-start:var(--space-medium);}
 .reports-page .reports-calculation{display:flex;flex-direction:column;gap:var(--space-medium);font-size:var(--font-secondary);}
-.reports-page .reports-calculation__total{padding-block-start:var(--space-small);border-block-start:1px solid var(--color-border);font-weight:600;font-size:var(--font-body);}
+.reports-page .reports-calculation__total{padding-block-start:var(--space-small);font-weight:600;font-size:var(--font-body);@include dividers.fade(top);}
 .reports-page .reports-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: var(--web-divider); border-radius: var(--card-radius); overflow: hidden; }
 .reports-links .access-page__card { flex-direction: row; align-items: center; gap: var(--space-small); min-height: 3.5rem; padding: var(--space-medium); border: 0; border-radius: 0; }
-.reports-links .access-page__card:nth-child(even) { border-inline-start: var(--web-divider); }
-.reports-links .access-page__card:nth-child(n+3) { border-block-start: var(--web-divider); }
+.reports-links .access-page__card:nth-child(n+3) { @include dividers.fade(top); }
 .reports-links svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--color-secondary); }
 .reports-links .access-page__card:focus-visible { outline-offset: -.1875rem; }
 .reports-page .reports-more { border: var(--web-divider); border-radius: var(--card-radius); overflow: hidden; }
-.reports-more > div + div { border-block-start: var(--web-divider); }
+.reports-more > div + div { @include dividers.fade(top); }
 .reports-more .reports-disclosure { padding: var(--space-medium) var(--space-regular); border: 0; font-size: var(--font-body); }
-.reports-more .reports-expanded { padding: var(--space-regular); border-block-start: var(--web-divider); }
+.reports-more .reports-expanded { padding: var(--space-regular); @include dividers.fade(top); }
 .reports-fold-icon { width: 1rem; height: 1rem; flex: none; color: var(--color-secondary); transition: transform 160ms ease; }
 .reports-fold-icon--open { transform: rotate(180deg); }
 .reports-page .reports-export { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--space-small); border: 0; border-radius: var(--control-radius); padding: var(--space-medium) var(--space-regular); background: var(--color-muted); }

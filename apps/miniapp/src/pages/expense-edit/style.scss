@@ -33,8 +33,9 @@
   left: 3.75rem;
   right: var(--space-regular);
   bottom: 0;
-  height: .0625rem;
-  background: var(--color-border);
+  height: var(--web-divider-size);
+  pointer-events: none;
+  background: var(--web-divider-gradient);
 }
 .expense-option__icon {
   flex: none;

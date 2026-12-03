@@ -1,3 +1,4 @@
+@use '../../styles/dividers';
 .ledger-section{display:flex;flex-direction:column;gap:var(--space-regular);min-width:0;}
 .ledger-row{display:flex;gap:var(--space-small);flex-wrap:wrap;align-items:center;}
 .ledger-row>*{flex:1;min-width:0;}
@@ -5,7 +6,7 @@
 .ledger-amount{font-size:var(--font-title);font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-text);}
 .ledger-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 .ledger-note{white-space:pre-wrap;overflow-wrap:anywhere;}
-.ledger-line{display:flex;flex-direction:column;gap:var(--space-regular);border-bottom:1px solid var(--color-border);padding-bottom:var(--space-large);}
+.ledger-line{display:flex;flex-direction:column;gap:var(--space-regular);@include dividers.fade;padding-bottom:var(--space-large);}
 .ledger-home-title,.ledger-context{display:flex;gap:var(--space-small);align-items:center;justify-content:space-between;min-width:0;flex-wrap:wrap;}
 .ledger-home-title>div{display:flex;flex-direction:column;gap:var(--space-small);}
 .ledger-home-tasks,.ledger-home-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-regular);}
@@ -19,8 +20,8 @@
 .ledger-entry-card{display:flex;flex-direction:column;gap:var(--space-small);padding:var(--space-regular);border:1px solid var(--color-border);border-radius:var(--radius-card);}
 .ledger-entry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-regular);}
 .ledger-entry-fields>.ui-field:only-child{grid-column:1/-1;}
-.ledger-disclosure{display:flex;align-items:center;justify-content:space-between;min-height:var(--touch-target);width:100%;padding:var(--space-small) 0;background:transparent;color:var(--color-text);font-size:var(--font-body);text-align:left;white-space:normal;border-bottom:1px solid var(--color-border);}
-.ledger-complete{position:fixed;bottom:0;left:0;right:0;z-index:20;max-width:var(--content-max-width);margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-small);padding:var(--space-regular) var(--space-large) calc(var(--space-regular) + env(safe-area-inset-bottom));background:var(--color-page);border-top:1px solid var(--color-border);}
+.ledger-disclosure{display:flex;align-items:center;justify-content:space-between;min-height:var(--touch-target);width:100%;padding:var(--space-small) 0;background:transparent;color:var(--color-text);font-size:var(--font-body);text-align:left;white-space:normal;@include dividers.fade;}
+.ledger-complete{position:fixed;bottom:0;left:0;right:0;z-index:20;max-width:var(--content-max-width);margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-small);padding:var(--space-regular) var(--space-large) calc(var(--space-regular) + env(safe-area-inset-bottom));background:var(--color-page);@include dividers.fade(top);}
 
 .ledger-editor .ui-field{scroll-margin-bottom:calc(var(--button-height) * 4 + var(--space-section));}
 
@@ -47,12 +48,15 @@
 
 .ledger-home-tasks .ledger-task { grid-column: auto; min-height: calc(var(--button-height) * 1.5); padding: var(--space-regular); }
 .ledger-home-tasks .ledger-task__title { font-size: var(--font-body); }
-.ledger-nav-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-border); }
-.ledger-nav-list .access-page__card { border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; padding: var(--space-regular) 0; }
+.ledger-nav-list { display: flex; flex-direction: column; }
+.ledger-nav-list .access-page__card { border: 0; border-radius: 0; padding: var(--space-regular) 0; @include dividers.fade; }
 .ledger-context { font-size: var(--font-secondary); }
 .ledger-context .auth-page__heading { font-size: var(--font-body); }
 .ledger-editor .ledger-complete, .finance-editor .ledger-complete { gap: var(--space-small); }
 .ledger-meta { font-size: var(--font-secondary); color: var(--color-secondary); }
 .ledger-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-regular); }
 .ledger-metrics > div { display: flex; flex-direction: column; gap: var(--space-small); }
-.ledger-timeline { display: flex; flex-direction: column; gap: var(--space-small); padding: var(--space-regular) 0; border-bottom: 1px solid var(--color-border); }
+.ledger-timeline { display: flex; flex-direction: column; gap: var(--space-small); padding: var(--space-regular) 0; @include dividers.fade; }
+
+.ledger-nav-list .access-page__card:last-child, .ledger-timeline:last-child { background-image: none; }
+.ledger-home-links > .access-page__card { border: 0; background-image: none; }

@@ -1,0 +1,8 @@
+// Decorative separators fade at both ends. Control outlines stay solid.
+@mixin fade($edge: bottom) {
+  border-#{$edge}: 0;
+  background-image: var(--web-divider-gradient);
+  background-position: center $edge;
+  background-size: 100% var(--web-divider-size);
+  background-repeat: no-repeat;
+}

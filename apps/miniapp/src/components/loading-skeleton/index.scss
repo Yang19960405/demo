@@ -6,7 +6,7 @@
 .ui-skeleton__input { width: 100%; height: var(--button-height); }
 .ui-skeleton__name { width: 55%; }
 .ui-skeleton__detail { width: 75%; height: .75rem; }
-.ui-skeleton__row { display: flex; align-items: center; gap: var(--space-medium); min-height: 4.25rem; padding-block: var(--space-medium); border-bottom: var(--web-divider); }
+.ui-skeleton__row { display: flex; align-items: center; gap: var(--space-medium); min-height: 4.25rem; padding-block: var(--space-medium); }
 .ui-skeleton__icon { width: 2.5rem; height: 2.5rem; flex: none; }
 .ui-skeleton__metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-large); padding-block: var(--space-regular); }
 .ui-skeleton__amount { width: 80%; height: var(--font-hero); }

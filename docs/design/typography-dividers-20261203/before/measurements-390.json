@@ -1,0 +1,18 @@
+{
+  "type": {
+    "body": "15px",
+    "secondary": "13px",
+    "title": "19px",
+    "amount": "42px",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "lineHeight": "22.5px"
+  },
+  "divider": {
+    "border": "1px",
+    "background": "none"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  }
+}
