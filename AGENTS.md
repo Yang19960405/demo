@@ -1,8 +1,10 @@
 # Agent 工作约定
 
-## 2026-12-03 最新：APK改由用户服务器同站托管
+## 2026-12-03 最新：APK已改由用户服务器同站托管
 
-用户明确“你这个网址中国打不来。你放到我服务器中不行么”，已授权通过现有流程仅发布前端静态下载文件。正在为既有0.1.1-internal、13369326字节、SHA6c7d4793…安装包增加/downloads/和版本直链；仅改apps/miniapp构建时包含APK，原包不重打，API/数据库/权限不改。主仓库不提交APK二进制：可信清单固定SHA/大小，构建优先从原服务器取已托管副本，首次回退到构建可达的文件源；访客运行时仅访问用户服务器，失败或摘要不符阻断打包。Android原生构建直接使用Vite，不递归内嵌APK。独立发布需确认backend/delivery输入摘要不变，等精确healthy及公网匿名完整下载核验后再称链接上线；此前Catbox/Sites不再作为中国用户推荐入口，不重复创建Site。
+用户明确国外链接国内打不开，要求自己服务器托管。已完成仅frontend上线：ledger-63-70179a09c5ca/Deployment8256591522，源码70179a09c5ca4eaafd186cf0cc7b58fe8278611c，CI47109832283/签名发布47110606233成功，精确healthy与公网版本核验。后端保持a183de288c59c8f755b9d9ca0b41c96dd213c5fe，无API重启/迁移/财务写入。正式下载入口http://123.56.156.229/downloads/store-ledger-0.1.1-internal-20261203.apk，页面http://123.56.156.229/downloads/index.html；匿名完整GET、Range206及320/390浏览器点击下载核对13,369,326字节/原SHA6c7d4793…通过。APK仍0.1.1-internal，未重打/改签名。见docs/deployment/android-download.md与server-apk-20261203/；本次已完成，不因文档补记重发。
+
+主仓库不提交APK：apps/miniapp/android-release.json固定SHA/大小，build:h5优先从用户服务器取得副本，首次回退构建机可达原文件源，失败阻断打包；访客只访问自有服务器。原生Android构建不走Web下载注入，避免包内递归APK。下文Catbox/Sites为历史，不再推荐给中国店员，不再创建Site。实体手机/中国网络实测与正式HTTPS签名不因云端下载核验而标为完成。
 
 ## 2026-12-03 最新：经营参考按0计算，概览默认当前门店
 

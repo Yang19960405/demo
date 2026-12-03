@@ -1,0 +1,21 @@
+{
+  "url": "http://123.56.156.229/downloads/index.html",
+  "anonymous": true,
+  "status": 200,
+  "widths": [
+    {
+      "width": 320,
+      "viewport": 320,
+      "content": 320
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "content": 390
+    }
+  ],
+  "downloadName": "store-ledger-0.1.1-internal-20261203.apk",
+  "bytes": 13369326,
+  "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+  "realPhoneInstallTested": false
+}

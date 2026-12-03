@@ -41,11 +41,12 @@
     "lintErrors": 0
   },
   "distribution": {
-    "url": "https://files.catbox.moe/id48rc.apk",
-    "provider": "Catbox",
+    "url": "http://123.56.156.229/downloads/store-ledger-0.1.1-internal-20261203.apk",
+    "pageUrl": "http://123.56.156.229/downloads/index.html",
+    "provider": "用户自有服务器",
     "anonymousDownloadVerified": true,
     "bytes": 13369326,
     "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
-    "checkedAt": "2026-12-03T12:37:32.341377+00:00"
+    "checkedAt": "2026-12-03T13:09:38.669538+00:00"
   }
 }

@@ -1,6 +1,6 @@
 # 项目文档导航
 
-APK下载当前迁移：[自有服务器同站托管](deployment/android-download.md)。正在仅frontend发布，完成后以服务器匿名完整下载校验为准。
+APK已可从[自有服务器下载](deployment/android-download.md)，仅frontend上线ledger-63，匿名完整下载与手机尺寸核验通过。
 
 最新调整：[概览零值参考、默认当前门店](design/report-defaults-20261203/README.md)。已上线ledger-59-a183de288c59，Android0.1.1-internal已构建并核验；下载与边界见该交接。
 

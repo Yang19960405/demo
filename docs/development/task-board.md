@@ -376,4 +376,4 @@ ITER-04先提供扣费规则；ITER-05先提供复核/幂等/草稿/票据/审�
 - [x] APK-HOST.TECH — 沿用静态前端发布，固定APK摘要/大小和同站下载路径；后续Web构建复用服务器副本，访客不依赖国外文件站。
 - [x] APK-HOST.CODE — 构建时纳入APK、下载页及latest.json，主仓库不提交二进制、不重打APK、不改API/迁移。
 - [x] APK-HOST.VERIFY-LOCAL — 4项清单/来源/回退/损坏阻断专项，真实Web生产构建及本地匿名手机下载/原SHA核验通过。
-- [ ] APK-HOST.PRODUCTION — 执行仅frontend发布后，核对后端版本保持a183de2、精确healthy及服务器匿名完整APK摘要，不将本地文件当上线。
+- [x] APK-HOST.PRODUCTION — ledger-63-70179a09c5ca/Deployment8256591522精确healthy；后端仍a183de2，匿名完整下载13,369,326字节/原SHA、Range206及320/390浏览器点击下载核验通过。见deployment/server-apk-20261203/，不重复发布。

@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-03T12:37:32.341377+00:00",
-  "downloadUrl": "https://files.catbox.moe/id48rc.apk",
+  "checkedAt": "2026-12-03T13:09:38.669538+00:00",
+  "downloadUrl": "http://123.56.156.229/downloads/store-ledger-0.1.1-internal-20261203.apk",
   "bytes": 13369326,
   "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
   "anonymousDownload": true,
-  "hostingProvider": "Catbox",
+  "hostingProvider": "用户自有服务器",
   "appVersion": "0.1.1-internal",
   "status": 200,
   "userAuthorizedAudience": "有链接即可下载",
@@ -20,5 +20,14 @@
       "notUsedForFinalDownload": true
     }
   },
-  "sitesSourceCommit": "581a752c8d364df423200d3cf0ec563761aa5b33"
+  "sitesSourceCommit": "581a752c8d364df423200d3cf0ec563761aa5b33",
+  "previousDistribution": {
+    "checkedAt": "2026-12-03T12:37:32.341377+00:00",
+    "downloadUrl": "https://files.catbox.moe/id48rc.apk",
+    "hostingProvider": "Catbox",
+    "status": 200
+  },
+  "frontendRelease": "ledger-63-70179a09c5ca",
+  "backendUnchanged": true,
+  "anonymousBrowserDownloadVerified": true
 }
