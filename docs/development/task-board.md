@@ -369,4 +369,4 @@ ITER-04先提供扣费规则；ITER-05先提供复核/幂等/草稿/票据/审�
 - [x] REPORT-DEFAULT.TECH — 查询按0参考仍区分缺失与核定；前端首笔显式当前店，多店主动选择，不改录入选店。[方案与边界](../design/report-defaults-20261203/README.md)。
 - [x] REPORT-DEFAULT.CODE — API零基数利润、首页/概览提示和按路由/当前店隔离的筛选草稿；无新迁移或假0凭证。
 - [x] REPORT-DEFAULT.VERIFY — 17真实MySQL报表、17真实MySQL导出、9真实API浏览器、29Web浏览器、4月份/冻结快照专项及前后端类型/构建通过；窄屏/权限与历史快照保持。[证据](../design/report-defaults-20261203/validation.json)。
-- [ ] REPORT-DEFAULT.PRODUCTION — 用户已授权，正在执行前后端联合与独立Android测试包构建；此前ledger-54已上线，此项不可混称已部署。
+- [x] REPORT-DEFAULT.PRODUCTION — ledger-59-a183de288c59/Deployment8255234653于2026-12-03T20:04:30+08:00 healthy，Web/API a183de288c59c8f755b9d9ca0b41c96dd213c5fe一致，CLI0；公网/匿名手机尺寸/合成筛选通过。独立Android0.1.1-internal/code96298599同原证书、版本递增及内置资源/Gradle/Lint检查通过，真机覆盖安装仍单列；不重复发布。

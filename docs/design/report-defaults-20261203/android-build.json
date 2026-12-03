@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-03T11:51:36.548018+00:00",
+  "apk": {
+    "appId": "com.storeledger.app.debug",
+    "name": "多店账本·测试",
+    "versionCode": 96298599,
+    "versionName": "0.1.1-internal",
+    "variant": "debug",
+    "apiOrigin": "http://123.56.156.229",
+    "sourceSha": "a183de288c59c8f755b9d9ca0b41c96dd213c5fe",
+    "localChanges": true,
+    "builtAt": "2026-12-03T11:50:07.386Z",
+    "bytes": 13369326,
+    "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+    "certificateSha256": "49974984f0cc02deefea9aeed05805fe4dcace5d702573c56a514f845cd69b3a"
+  },
+  "deliveredPath": "/workspace/store-ledger-web/output/android/store-ledger-0.1.1-internal-20261203.apk",
+  "checks": {
+    "sameSigningCertificateAsPrevious": true,
+    "increasingVersionCode": true,
+    "signatureAndPackageVerifiedByBuild": true,
+    "noRemoteWebViewPage": true,
+    "embeddedBuildManifestMatches": true,
+    "matchedWebAssets": 243,
+    "updatedReportsUIContained": true,
+    "originalArtworkMatches": true,
+    "privateConfigOrSigningFilesBundled": false,
+    "backupDisabled": true,
+    "androidLintErrors": 0
+  },
+  "notVerified": [
+    "physical Android coverage upgrade, camera, keyboard, private share and Keystore lifecycle",
+    "formal HTTPS and production signing"
+  ],
+  "sourceHasUncommittedNativeAdaptation": true,
+  "releaseSourceSha": "a183de288c59c8f755b9d9ca0b41c96dd213c5fe",
+  "automated": {
+    "androidPolicyAndCredentialTests": 7,
+    "nativeBridgeBrowserTests": 3,
+    "gradle": "testDebugUnitTest lintDebug assembleDebug passed; no app Java unit tests present",
+    "lintErrors": 0
+  }
+}

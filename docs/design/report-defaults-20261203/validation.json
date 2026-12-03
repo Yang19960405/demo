@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-03T11:45:18.349750+00:00",
-  "published": false,
+  "published": true,
   "requiredReleaseTarget": "all",
   "previousProduction": {
     "releaseId": "ledger-54-4818f685cbe0",
@@ -71,5 +71,22 @@
   "productionFinancialWrites": false,
   "databaseMigrationAdded": false,
   "preexistingNativeChangesPreserved": true,
-  "androidApkRebuilt": false
+  "androidApkRebuilt": true,
+  "publication": {
+    "codeSha": "a183de288c59c8f755b9d9ca0b41c96dd213c5fe",
+    "releaseId": "ledger-59-a183de288c59",
+    "deploymentId": 8255234653,
+    "healthyAt": "2026-12-03T20:04:30+08:00",
+    "ciRun": 47099632647,
+    "publishRun": 47101143167,
+    "releaseCommandExit": 0,
+    "evidence": "production-status.json"
+  },
+  "androidArtifact": {
+    "versionName": "0.1.1-internal",
+    "versionCode": 96298599,
+    "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+    "sameCertificateAsPrevious": true,
+    "evidence": "android-build.json"
+  }
 }

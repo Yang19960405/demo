@@ -1,6 +1,6 @@
 # 项目文档导航
 
-最新调整：[概览零值参考、默认当前门店](design/report-defaults-20261203/README.md)。已实现并获授权，正在前后端联合发布与独立安卓测试包构建。
+最新调整：[概览零值参考、默认当前门店](design/report-defaults-20261203/README.md)。已上线ledger-59-a183de288c59，Android0.1.1-internal已构建并核验；下载与边界见该交接。
 
 最新：[只按月汇总，人工与费用不折算每天](design/monthly-reports-20261203/README.md)。已联合上线ledger-54-4818f685cbe0，生产核验见同目录release.md。
 
