@@ -1,0 +1,292 @@
+{
+  "checkedAt": "2026-12-03T13:34:31.769404+00:00",
+  "codeSha": "01d510614378e974e76605c127aff0801eb2b31c",
+  "backendSha": "a183de288c59c8f755b9d9ca0b41c96dd213c5fe",
+  "releaseId": "ledger-66-01d510614378",
+  "deploymentId": 8257361760,
+  "target": "frontend",
+  "deployment": {
+    "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760",
+    "id": 8257361760,
+    "node_id": "DE_kwDOCdVg588AAAAB7C1XYA",
+    "task": "deploy",
+    "original_environment": "production",
+    "environment": "production",
+    "description": null,
+    "created_at": "2026-12-03T13:28:47Z",
+    "updated_at": "2026-12-03T13:34:13Z",
+    "statuses_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760/statuses",
+    "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+    "creator": {
+      "login": "github-actions[bot]",
+      "id": 41898282,
+      "node_id": "MDM6Qm90NDE4OTgyODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+      "html_url": "https://github.com/apps/github-actions",
+      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "sha": "01d510614378e974e76605c127aff0801eb2b31c",
+    "ref": "01d510614378e974e76605c127aff0801eb2b31c",
+    "payload": {
+      "requestId": "f65c7398-6f10-46b2-bb10-d9795975ba44",
+      "sha": "01d510614378e974e76605c127aff0801eb2b31c",
+      "releaseId": "ledger-66-01d510614378",
+      "runUrl": "https://github.com/Yang19960405/demo/actions/runs/47116014555",
+      "target": "frontend",
+      "versions": {
+        "frontend": "01d510614378e974e76605c127aff0801eb2b31c",
+        "backend": "a183de288c59c8f755b9d9ca0b41c96dd213c5fe"
+      },
+      "inputHashes": {
+        "backend": "adb476d89afdba5b4985ef62be2d14000d98c8474672a4948640d79c96200872",
+        "delivery": "92a657f3ff48b6cc7fed0a63d01d4e3c07221203e1ce2e3231425899ce5fb02e",
+        "frontend": "4fb6c403d222b6d393b827e99e21d8588d9c044b49291d65055cf9a4079f8573"
+      },
+      "splitRelease": 1
+    },
+    "transient_environment": false,
+    "production_environment": true,
+    "performed_via_github_app": null
+  },
+  "statuses": [
+    {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760/statuses/23840790119",
+      "id": 23840790119,
+      "node_id": "DES_kwDOCdVg588AAAAFjQWWZw",
+      "state": "success",
+      "creator": {
+        "login": "Yang19960405",
+        "id": 27818471,
+        "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Yang19960405",
+        "html_url": "https://github.com/Yang19960405",
+        "followers_url": "https://api.github.com/users/Yang19960405/followers",
+        "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+        "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+        "repos_url": "https://api.github.com/users/Yang19960405/repos",
+        "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-66-01d510614378;sha:01d510614378e974e76605c127aff0801eb2b31c;step:healthy",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T13:34:13Z",
+      "updated_at": "2026-12-03T13:34:13Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "http://123.56.156.229",
+      "log_url": "",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760/statuses/23840782262",
+      "id": 23840782262,
+      "node_id": "DES_kwDOCdVg588AAAAFjQV3tg",
+      "state": "in_progress",
+      "creator": {
+        "login": "Yang19960405",
+        "id": 27818471,
+        "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Yang19960405",
+        "html_url": "https://github.com/Yang19960405",
+        "followers_url": "https://api.github.com/users/Yang19960405/followers",
+        "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+        "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+        "repos_url": "https://api.github.com/users/Yang19960405/repos",
+        "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-66-01d510614378;sha:70179a09c5ca4eaafd186cf0cc7b58fe8278611c;step:preflight",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T13:34:12Z",
+      "updated_at": "2026-12-03T13:34:12Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "http://123.56.156.229",
+      "log_url": "",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760/statuses/23840638722",
+      "id": 23840638722,
+      "node_id": "DES_kwDOCdVg588AAAAFjQNHAg",
+      "state": "in_progress",
+      "creator": {
+        "login": "Yang19960405",
+        "id": 27818471,
+        "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Yang19960405",
+        "html_url": "https://github.com/Yang19960405",
+        "followers_url": "https://api.github.com/users/Yang19960405/followers",
+        "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+        "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+        "repos_url": "https://api.github.com/users/Yang19960405/repos",
+        "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-66-01d510614378;sha:70179a09c5ca4eaafd186cf0cc7b58fe8278611c;step:download",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T13:33:44Z",
+      "updated_at": "2026-12-03T13:33:44Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "http://123.56.156.229",
+      "log_url": "",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760/statuses/23839328242",
+      "id": 23839328242,
+      "node_id": "DES_kwDOCdVg588AAAAFjO9H8g",
+      "state": "queued",
+      "creator": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "description": "ledger:ledger-66-01d510614378;awaiting-server",
+      "environment": "production",
+      "target_url": "",
+      "created_at": "2026-12-03T13:28:50Z",
+      "updated_at": "2026-12-03T13:28:50Z",
+      "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8257361760",
+      "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+      "environment_url": "",
+      "log_url": "",
+      "performed_via_github_app": null
+    }
+  ],
+  "public": {
+    "frontend": {
+      "status": 200,
+      "body": {
+        "sha": "01d510614378e974e76605c127aff0801eb2b31c"
+      }
+    },
+    "backend": {
+      "status": 200,
+      "body": {
+        "data": {
+          "sha": "a183de288c59c8f755b9d9ca0b41c96dd213c5fe"
+        },
+        "meta": {
+          "requestId": "027137a0-845a-448b-bd9c-ebc1059cbbe2"
+        }
+      }
+    },
+    "live": {
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        },
+        "meta": {
+          "requestId": "e81bacc8-5770-47ce-b09a-a010a2aaeef4"
+        }
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ready"
+        },
+        "meta": {
+          "requestId": "466422b5-a4e1-4ec3-8fe4-08bbdc69390a"
+        }
+      }
+    }
+  },
+  "productionFinancialWrites": false,
+  "apkRebuilt": true,
+  "productionVerified": true,
+  "apk": {
+    "url": "http://123.56.156.229/downloads/store-ledger-0.1.2-internal-20261203.apk",
+    "status": 200,
+    "bytes": 14478735,
+    "sha256": "a66ff9ee9cb1bc1394b92c7f30e4860d79eef1138e6838eb33c426304fe76eb2",
+    "contentType": null,
+    "anonymousDownload": true
+  },
+  "latest": {
+    "versionName": "0.1.2-internal",
+    "versionCode": 96304006,
+    "bytes": 14478735,
+    "sha256": "a66ff9ee9cb1bc1394b92c7f30e4860d79eef1138e6838eb33c426304fe76eb2",
+    "url": "/downloads/store-ledger-0.1.2-internal-20261203.apk"
+  },
+  "downloadPage": {
+    "url": "http://123.56.156.229/downloads/index.html",
+    "status": 200
+  },
+  "rangeDownload": {
+    "status": 206,
+    "zipHeaderMatches": true
+  },
+  "previousDownloadRetained": {
+    "status": 200,
+    "sha256": "6c7d4793b485dac6fe8ebb558049874d600a9ad92c9d84a4639a1276940e349d",
+    "bytes": 13369326
+  },
+  "publicIconsMatchSource": true,
+  "releaseCliExitCode": 0,
+  "ciRunId": 47115120676,
+  "publishRunId": 47116014555,
+  "releaseSignatureVerified": true,
+  "apkSourceHasLocalNativeAdaptation": true
+}

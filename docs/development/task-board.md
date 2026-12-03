@@ -383,4 +383,4 @@ ITER-04先提供扣费规则；ITER-05先提供复核/幂等/草稿/票据/审�
 - [x] ANDROID-ICON.TECH — 复用原稿橘猫，旧版安装器PNG/8+自适应/13+单色与启动图标统一，不引入新业务栈。
 - [x] ANDROID-ICON.CODE — 资源生成脚本、原生图标引用、网页与下载页图标；0.1.2同签名递增构建，旧0.1.1下载保留。
 - [x] ANDROID-ICON.VERIFY-LOCAL — 7策略、Gradle编译/Lint、实际APK五密度/签名/包名/版本/内置资源核验及5下载专项通过；真机边界保留。
-- [ ] ANDROID-ICON.PRODUCTION — 仅frontend发布后核验精确healthy、Web/API、匿名完整新旧APK摘要、图标与手机尺寸下载。
+- [x] ANDROID-ICON.PRODUCTION — ledger-66-01d510614378/Deployment8257361760精确healthy，CLI0；API仍a183de2，新旧APK匿名完整摘要、图标与320/390下载核验通过，不重发。

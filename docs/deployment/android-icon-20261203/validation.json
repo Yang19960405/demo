@@ -20,5 +20,12 @@
   "sameSigningCertificate": true,
   "versionCodeIncreased": true,
   "recursiveApk": false,
-  "physicalPhoneTested": false
+  "physicalPhoneTested": false,
+  "adaptiveArtSafeBounds108dp": [
+    29.5,
+    25.0,
+    78.25,
+    83.0
+  ],
+  "roundBitmapHasTransparentCorners": true
 }
