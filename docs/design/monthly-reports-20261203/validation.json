@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-03T09:37:32.028421+00:00",
-  "published": false,
+  "published": true,
   "scope": [
     "frontend",
     "backend",
@@ -51,14 +51,14 @@
     "webAndApiTypecheck": "passed",
     "webBuild": "passed"
   },
-  "publicationAttempt": {
+  "publication": {
     "codeSha": "4818f685cbe0584c4bd6e611e926dc8ef2541831",
     "releaseId": "ledger-54-4818f685cbe0",
     "deploymentId": 8252450764,
+    "healthyAt": "2026-12-03T18:39:53+08:00",
     "ciRun": 47079266511,
     "releaseRun": 47081048595,
     "releaseCommandExit": 1,
-    "state": "awaiting-server",
     "evidence": "production-status.json"
   }
 }

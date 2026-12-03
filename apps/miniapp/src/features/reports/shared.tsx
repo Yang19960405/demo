@@ -3,10 +3,10 @@ import type { ReportFilter,ReportMetrics,ReportEntry } from '@store-ledger/contr
 import { reportMonthRange, reportMonthSchema } from '@store-ledger/contracts';
 import { businessNavigate } from '../ledger/shared';
 export const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
-export function monthlyReportFilter(params:Record<string,string|undefined>):ReportFilter {
+export function monthlyReportFilter(params:Record<string,string|undefined>, currentStoreId?:string):ReportFilter {
  const candidate=params.month??params.end?.slice(0,7)??params.start?.slice(0,7)??today().slice(0,7);
  const month=reportMonthSchema.safeParse(candidate).success?candidate:today().slice(0,7);
- return {...reportMonthRange(month),...(params.storeIds?{storeIds:params.storeIds.split(',')}:{})};
+ return {...reportMonthRange(month),...(params.storeIds?{storeIds:params.storeIds.split(',')}:currentStoreId?{storeIds:[currentStoreId]}:{})};
 }
 export function reportParams(f:ReportFilter){return{start:f.start,end:f.end,...(f.storeIds?{storeIds:f.storeIds.join(',')}:{})};}
 export const amount=(v:string|null)=>v===null?'尚未记录':'¥'+v;

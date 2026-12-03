@@ -6,7 +6,24 @@ import { reportsFixture } from './support/reports-fixture.js';
 import { sum } from '../src/modules/reports/math.js';
 
 test('reference ledger: 620 gross profit, 386 operating profit, 846 settlement and 280 cutoff inventory without purchase/payment double cost',async t=>{const f=await reportsFixture(t);await f.sample();const r=await f.report();assert.equal(r.metrics.netSales,'900.00');assert.equal(r.metrics.consumption,'280.00');assert.equal(r.metrics.grossProfit,'620.00');assert.equal(r.metrics.expenses,'180.00');assert.equal(r.metrics.profit,'386.00');assert.equal(r.metrics.expectedSettlement,'846.00');assert.equal(r.metrics.stockValue,'280.00');assert.equal(r.stocks[0]!.quantity,'25');assert.equal(r.quality.verified,false);assert.deepEqual(r.daily,[]);assert.equal(r.basis,'ACCRUAL_MONTHLY_V2');assert.equal((await f.entries('SALES')).data!.items.length,2);});
-test('missing sales remains unknown and explicit zero is a known zero; no-data expenses and quantity flags remain distinct',async t=>{const f=await reportsFixture(t);const empty=await f.report();assert.equal(empty.metrics.netSales,null);assert.equal(empty.metrics.profit,null);assert.equal(empty.metrics.hasExpenses,false);await f.rule();await f.posted('0',{businessDate:f.end});const r=await f.report();assert.equal(r.metrics.netSales,'0.00');assert.equal(r.metrics.profit,'0.00');assert.equal(r.metrics.hasSales,true);assert.ok(r.quality.missingSalesDays>0);});
+test('missing sales calculate as zero without declaring sales complete; recorded zero retains a separate fact flag',async t=>{
+ const f=await reportsFixture(t),empty=await f.report();
+ assert.equal(empty.metrics.netSales,'0.00');assert.equal(empty.metrics.profit,'0.00');assert.equal(empty.metrics.hasSales,false);assert.equal(empty.metrics.hasExpenses,false);
+ assert.equal(empty.quality.verified,false);assert.ok(empty.quality.missingSalesDays>0);assert.equal(await f.db.salesPosting.count({where:{storeId:f.org.storeId}}),0);
+ await f.rule();await f.posted('0',{businessDate:f.end});const r=await f.report();assert.equal(r.metrics.netSales,'0.00');assert.equal(r.metrics.profit,'0.00');assert.equal(r.metrics.hasSales,true);assert.ok(r.quality.missingSalesDays>0);
+});
+test('cost-only stores show negative profit and aggregate exactly with a store that has sales',async t=>{
+ const f=await reportsFixture(t);await f.expense('1726','EXPENSE',{serviceMonth:f.end.slice(0,7)},f.end);
+ const single=await f.report({storeIds:[f.org.storeId]});assert.equal(single.metrics.netSales,'0.00');assert.equal(single.metrics.profit,'-1726.00');assert.equal(single.metrics.hasSales,false);assert.equal(single.quality.verified,false);
+ assert.equal(single.stores[0]!.metrics.profit,'-1726.00');assert.equal(single.categories[0]!.amount,'1726.00');assert.equal(sum((await f.entries('EXPENSE')).data!.items.map(e=>e.amount)).toFixed(2),'1726.00');
+ const second=(await f.request<StoreProfile>('/orgs/'+f.org.orgId+'/stores',{requestId:randomUUID(),name:'另一个费用店',location:'',managerName:'',businessDayStart:'00:00'},f.token)).data!;
+ // Share an expense with a second store; no store has sales yet.
+ await f.expense('100','EXPENSE',{serviceMonth:f.end.slice(0,7),allocations:[{storeId:f.org.storeId,weight:'1'},{storeId:second.id,weight:'1'}]},f.end);
+ const all=await f.report();assert.equal(all.metrics.profit,'-1826.00');assert.equal(all.metrics.hasSales,false);assert.equal(sum(all.stores.map(s=>s.metrics.profit!)).toFixed(2),all.metrics.profit);
+ await f.rule({percentage:'0'});await f.posted('2000',{businessDate:f.end});const mixed=await f.report();assert.equal(mixed.metrics.profit,'174.00');assert.equal(mixed.stores.find(s=>s.id===second.id)!.metrics.profit,'-50.00');
+ assert.equal(sum(mixed.stores.map(s=>s.metrics.profit!)).toFixed(2),mixed.metrics.profit);assert.equal(mixed.quality.verified,false);
+});
+
 test('legacy day ranges normalize to the whole month and costs are never prorated',async t=>{
  const f=await reportsFixture(t);await f.expense('100','EXPENSE',{serviceMonth:f.start.slice(0,7)},f.end);
  const month=await f.report(),last=await f.report({start:f.end,end:f.end});

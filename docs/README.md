@@ -1,6 +1,8 @@
 # 项目文档导航
 
-最新：[只按月汇总，人工与费用不折算每天](design/monthly-reports-20261203/README.md)。已执行联合发布ledger-54-4818f685cbe0，服务器结果待确认；接续同一Deployment，见同目录release.md。
+最新调整：[概览零值参考、默认当前门店](design/report-defaults-20261203/README.md)。已实现并获授权，正在前后端联合发布与独立安卓测试包构建。
+
+最新：[只按月汇总，人工与费用不折算每天](design/monthly-reports-20261203/README.md)。已联合上线ledger-54-4818f685cbe0，生产核验见同目录release.md。
 
 最新前端方向：[2026-12-02 Web 改版与源码对照](design/web-ezbookkeeping-20261202/README.md)。用户已暂停小程序，当前 React + Vite；原双端时点与真实微信验收记录保留，不能覆盖最新决定。
 

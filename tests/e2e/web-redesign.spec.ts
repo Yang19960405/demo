@@ -25,14 +25,22 @@ for (const width of [320, 390, 1280]) test(`home uses live response values and a
   expect(errors).toEqual([]); expect(f.unknown).toEqual([]);
 });
 
-test('missing sales remain visibly missing instead of becoming zero', async ({ page }) => {
+test('missing sales count as zero while recorded expenses remain visible as a loss', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
   const f = await webFixture(page); f.noSales();
   await page.goto('/#/pages/store-home/index?orgId=' + ids.org);
   const summary = page.getByRole('region', { name: '本月经营概览' });
-  await expect(summary.getByText('未记账', { exact: true })).toBeVisible();
-  await expect(summary).toContainText('净营业额 未登记');
-  await expect(summary).toContainText('经营利润 未登记');
-  await expect(summary).not.toContainText('¥0.00');
+  await expect(summary.getByText('¥-1726.00', { exact: true })).toBeVisible();
+  await expect(summary).toContainText('净营业额 ¥0.00（暂按0计）');
+  await expect(summary).toContainText('费用工资 ¥1726.00');
+  await expect(summary).toContainText('待核对');
+  await page.goto('/#/pages/reports/index?orgId=' + ids.org);
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥-1726.00');
+  await expect(page.locator('.reports-metric').filter({hasText:'净营业额'})).toContainText('¥0.00');
+  await expect(page.locator('.reports-summary')).toContainText('营业额未登记，暂按0计');
+  await expect(page.locator('.reports-summary')).toContainText('待核对');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.screenshot({path:`${evidence}/cost-only-loss-390.png`,fullPage:true});
 });
 
 for (const role of ['SHAREHOLDER', 'STAFF'] as const) test(`${role} sees only authorized recording, goods, payroll and export actions`, async ({ page }) => {

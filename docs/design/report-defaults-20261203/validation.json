@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-03T11:45:18.349750+00:00",
+  "published": false,
+  "requiredReleaseTarget": "all",
+  "previousProduction": {
+    "releaseId": "ledger-54-4818f685cbe0",
+    "codeSha": "4818f685cbe0584c4bd6e611e926dc8ef2541831",
+    "healthyAt": "2026-12-03T18:39:53+08:00",
+    "publicVerified": true
+  },
+  "checks": {
+    "reportDatabase": {
+      "passed": 17,
+      "command": "node scripts/test-auth-database.mjs --reports --reports-only"
+    },
+    "exportDatabase": {
+      "passed": 17,
+      "command": "node scripts/test-auth-database.mjs --exports --exports-only"
+    },
+    "realApiBrowser": {
+      "passed": 9,
+      "command": "node scripts/test-auth-database.mjs --reports --reports-ui"
+    },
+    "webBrowser": {
+      "passed": 29,
+      "command": "pnpm exec playwright test tests/e2e/web-redesign.spec.ts"
+    },
+    "monthAndFrozenExportUnits": {
+      "passed": 4,
+      "command": "node --import tsx --test test/monthly-report.test.ts"
+    },
+    "apiTypecheck": true,
+    "webTypecheck": true,
+    "webProductionBuild": true,
+    "diffCheck": true
+  },
+  "regressions": {
+    "missingIncomeZeroReference": true,
+    "expenseOnlyProfit": "-1726.00",
+    "hasSalesRemainsFalse": true,
+    "noFabricatedZeroSale": true,
+    "stillUnverified": true,
+    "storeSumEqualsTotalWithAndWithoutSales": true,
+    "defaultFirstRequestCurrentStore": true,
+    "explicitMultiStoreRequiresSelection": true,
+    "selectionDoesNotSwitchWorkspace": true,
+    "implicitScopeFollowsWorkspaceChanges": true,
+    "emptySelectionIsNotAllStores": true,
+    "legacySnapshotsKeepOriginalNulls": true,
+    "payrollAndCashPermissionsPreserved": true
+  },
+  "screenWidths": [
+    320,
+    390,
+    430,
+    1280
+  ],
+  "screenshot": {
+    "file": "cost-only-loss-390.png",
+    "viewport": "390x844",
+    "source": "synthetic UI fixture; monetary calculation independently verified in a real isolated MySQL database",
+    "realPhoneVerified": false
+  },
+  "firstUiAttempt": {
+    "passed": 8,
+    "failed": 1,
+    "cause": "Request assertion executed when route header had updated but the new report request had not yet started",
+    "resolution": "Await actual new storeIds request and loaded content; scope and money assertions retained",
+    "finalPassed": 9
+  },
+  "productionFinancialWrites": false,
+  "databaseMigrationAdded": false,
+  "preexistingNativeChangesPreserved": true,
+  "androidApkRebuilt": false
+}

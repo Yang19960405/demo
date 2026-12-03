@@ -32,3 +32,9 @@ test('frozen V1 export retries keep captured daily amounts rather than reinterpr
   const daily=result.find(s=>s.name==='每天的账')!;
   assert.equal(daily.rows[1]![5],'10.00');assert.equal(daily.rows[1]![6],'5.00');assert.equal(daily.rows[1]![8],'9990.00');
 });
+test('frozen monthly exports keep their captured missing values after the live zero-reference rule changes',()=>{
+  const frozen=report();frozen.metrics={...metrics,gross:null,netSales:null,grossProfit:null,profit:null,expectedSettlement:null,hasSales:false};
+  const monthly=sheets({report:frozen,entries:[],redacted:false}).find(s=>s.name==='月度汇总')!;
+  assert.equal(monthly.rows[1]![2],'尚未记录或需授权');assert.equal(monthly.rows[1]![9],'尚未记录或需授权');
+  assert.equal(frozen.metrics.netSales,null);assert.equal(frozen.metrics.profit,null);
+});

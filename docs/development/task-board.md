@@ -360,6 +360,13 @@ ITER-04先提供扣费规则；ITER-05先提供复核/幂等/草稿/票据/审�
 - [x] REPORT-MONTH.TECH — 一个月份、月度全额费用/工资、月内事实截至今日/历史月末、原日期/门店分摊/历史快照与旧导出保留。
 - [x] REPORT-MONTH.CODE — 四分类/月选择、首页/来源/导出同口径、服务端同月规范和未来月拒绝、退休费用日分摊；新XLSX/CSV月汇总。
 - [x] REPORT-MONTH.VERIFY — 类型/构建、55浏览器、145真实库业务、58真实库UI、3月份/快照专项通过；见 design/monthly-reports-20261203/。
-- [ ] REPORT-MONTH.PRODUCTION — ledger-54-4818f685cbe0/Deployment8252450764成品及签名成功；download后生产结果待确认，CLI等待超时1，旧Web/API健康。继续同任务精确回执及公网核验，不重发。
+- [x] REPORT-MONTH.PRODUCTION — ledger-54-4818f685cbe0于2026-12-03T18:39:53+08:00 healthy，前后端4818f685cbe0584c4bd6e611e926dc8ef2541831一致，CLI等待超时1后同任务healthy；公网健康、实际月报/费用资源与匿名移动页核验通过，无新迁移，不含安卓改造。
 
 本轮不改ITER计数；此前费用未计入的日均口径已按用户新决定替换，不能据此声称核对过用户生产某张单据。
+
+### 2026-12-03 · 概览零值参考与默认当前门店
+
+- [x] REPORT-DEFAULT.TECH — 查询按0参考仍区分缺失与核定；前端首笔显式当前店，多店主动选择，不改录入选店。[方案与边界](../design/report-defaults-20261203/README.md)。
+- [x] REPORT-DEFAULT.CODE — API零基数利润、首页/概览提示和按路由/当前店隔离的筛选草稿；无新迁移或假0凭证。
+- [x] REPORT-DEFAULT.VERIFY — 17真实MySQL报表、17真实MySQL导出、9真实API浏览器、29Web浏览器、4月份/冻结快照专项及前后端类型/构建通过；窄屏/权限与历史快照保持。[证据](../design/report-defaults-20261203/validation.json)。
+- [ ] REPORT-DEFAULT.PRODUCTION — 用户已授权，正在执行前后端联合与独立Android测试包构建；此前ledger-54已上线，此项不可混称已部署。

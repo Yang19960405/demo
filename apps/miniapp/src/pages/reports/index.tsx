@@ -48,16 +48,20 @@ const views: { id: ReportView; label: string; name: string }[] = [
 
 export default function ReportsPage() {
   const p = useRouter().params, businessToday = today();
-  const filter: ReportFilter = monthlyReportFilter(p), month = filter.start.slice(0,7);
-  const filterKey = JSON.stringify(filter);
-  const page = useStorePage(p.orgId, async s => ({ filterKey, report: await reportsApi.get(s.orgId, filter) }), undefined, { keepContentOnRefresh: true });
+  const requestedFilter = monthlyReportFilter(p), month = requestedFilter.start.slice(0,7);
+  const filterKey = JSON.stringify(requestedFilter);
+  const page = useStorePage(p.orgId, async s => ({ filterKey, report: await reportsApi.get(s.orgId, monthlyReportFilter(p, s.store.id)) }), undefined, { keepContentOnRefresh: true });
   const scope = page.state?.data.scope, loaded = page.state?.data.value, data = loaded?.report;
+  const filter: ReportFilter = monthlyReportFilter(p, scope?.store.id);
   const waiting = page.refreshing || loaded?.filterKey !== filterKey;
   const selectedStores = data?.availableStores.filter(store => !filter.storeIds || filter.storeIds.includes(store.id)) ?? [];
   const [versions, setVersions] = useState(false), [custom, setCustom] = useState(false), [calculation, setCalculation] = useState(false), [cash, setCash] = useState(false);
-  const [ids, setIds] = useState<string[] | undefined>(filter.storeIds);
+  const selectionKey = filterKey + ':' + (scope?.store.id ?? '');
+  const [selection, setSelection] = useState<{ key:string; ids:string[] } | null>(null);
+  const ids = selection?.key === selectionKey ? selection.ids : filter.storeIds ?? [];
+  const setIds = (value:string[]) => setSelection({key:selectionKey, ids:value});
   const [validation, setValidation] = useState(''), [view, setView] = useState<ReportView>('overview');
-  useEffect(() => { setIds(filter.storeIds); setValidation(''); }, [filterKey]);
+  useEffect(() => { setValidation(''); }, [selectionKey]);
   function apply(f: ReportFilter) {
     const parsed = reportFilterSchema.safeParse(f);
     if (!scope || !parsed.success || f.start.slice(0,7) > today().slice(0,7)) { setValidation('请选择本月或以前的月份、至少一家门店'); return; }
@@ -66,7 +70,7 @@ export default function ReportsPage() {
   }
   function changeMonth(value: string) {
     if (!reportMonthSchema.safeParse(value).success || value > businessToday.slice(0,7)) { setValidation('请选择本月或以前的月份'); return; }
-    apply({ ...reportMonthRange(value), ...(ids ? { storeIds: ids } : {}) });
+    apply({ ...reportMonthRange(value), storeIds: ids });
   }
   function entries(kind: ReportKind) { if (scope && data) businessNavigate('report-entries', scope.orgId, undefined, { ...reportParams(data.filter), kind, token: data.token }); }
   function review() { if (scope && data) businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: data.stores.find(s => !s.quality.verified)?.id ?? scope.store.id }); }
@@ -75,9 +79,9 @@ export default function ReportsPage() {
       <View className='reports-filter__top'><View className='reports-filter__identity'><Text className='reports-section-title'>{selectedStores.length === 1 ? selectedStores[0]!.name : '所选 ' + selectedStores.length + ' 家店'}</Text><Text className='reports-caption'>数据截至 {filter.end < businessToday ? filter.end : businessToday}</Text></View><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店'}</Button></View>
       <MonthField label='统计月份' value={month} max={businessToday.slice(0,7)} onChange={changeMonth} />
       {custom && <View className='ledger-section reports-filter__fields'>
-        <Consent checked={!ids} onChange={checked => setIds(checked ? undefined : data.filter.storeIds)}>全部已授权门店</Consent>
-        {data.availableStores.map(s => <Consent key={s.id} checked={!ids || ids.includes(s.id)} onChange={checked => { const current = ids ?? data.availableStores.map(v => v.id); setIds(checked ? [...current, s.id] : current.filter(v => v !== s.id)); }}>{s.name}</Consent>)}
-        <Button className='auth-page__action' onClick={() => apply({ ...filter, storeIds: ids ?? data.availableStores.map(store => store.id) })}>查看门店汇总</Button>
+        <Consent checked={data.availableStores.length > 0 && data.availableStores.every(store => ids.includes(store.id))} onChange={checked => setIds(checked ? data.availableStores.map(store => store.id) : [])}>全部已授权门店</Consent>
+        {data.availableStores.map(s => <Consent key={s.id} checked={ids.includes(s.id)} onChange={checked => setIds(checked ? [...new Set([...ids, s.id])] : ids.filter(id => id !== s.id))}>{s.name}</Consent>)}
+        <Button className='auth-page__action' onClick={() => apply({ ...filter, storeIds: ids })}>查看门店汇总</Button>
       </View>}
       {validation && <Feedback kind='error' title={validation} />}
     </View>
@@ -87,7 +91,7 @@ export default function ReportsPage() {
     {waiting ? !page.error && <LoadingSkeleton variant='report' label='正在更新报表' /> : <>{view === 'overview' && <><View className='reports-summary warm-hero'>
       <View className='reports-summary__heading'><Text className='reports-label'>经营利润</Text><Text className='reports-status'>{data.quality.verified ? '已核定' : '待核对'}</Text></View>
       <Text className={'reports-profit-value' + (data.metrics.profit === null ? ' reports-profit-value--missing' : '')}>{data.metrics.profit === null ? '暂未算出' : amount(data.metrics.profit)}</Text>
-      {!data.quality.verified && <Text className='reports-caption'>{data.metrics.profit === null ? '补齐营业额后显示' : '仅供参考，尚未核定'}</Text>}
+      {!data.quality.verified && <Text className='reports-caption'>{!data.metrics.hasSales ? '营业额未登记，暂按0计' : '仅供参考，尚未核定'}</Text>}
       <span className='warm-hero__dots' aria-hidden='true'/><WarmArtwork name='mascotHero' className='warm-hero__mascot'/><span className='warm-hero__scallop' aria-hidden='true'/>
     </View>
       <View className='reports-metrics'>

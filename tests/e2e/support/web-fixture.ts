@@ -30,7 +30,7 @@ export async function webFixture(page: Page, role: MembershipRole = 'OWNER') {
     if (path.endsWith('/context')) return ok(scope);
     if (path.endsWith('/auth/config')) return ok({ passwordLoginEnabled: true, wechatConfigured: false, legalReady: false, terms: null, privacy: null });
     if (path.endsWith('/stores')) return ok({ items: [store], nextCursor: null });
-    if (path.endsWith('/reports')) return ok({ ...report, filter: { ...report.filter, start: url.searchParams.get('start') ?? report.filter.start, end: url.searchParams.get('end') ?? report.filter.end }, ...(missingSales ? { metrics: { ...metrics, netSales: null, profit: null, gross: null } } : {}) });
+    if (path.endsWith('/reports')) return ok({ ...report, filter: { ...report.filter, start: url.searchParams.get('start') ?? report.filter.start, end: url.searchParams.get('end') ?? report.filter.end }, ...(missingSales ? { metrics: { ...metrics, netSales: '0.00', profit: '-1726.00', gross: '0.00', refunds: '0.00', grossProfit: '0.00', consumption: '0.00', contractFees: '0.00', expenses: '1726.00', expectedSettlement: '0.00', hasSales: false, hasConsumption: false } } : {}) });
     if (path.endsWith('/inventory/accounts')) return ok([]);
     if (path.endsWith('/inventory/stocks')) return ok({ items: [{ itemId: ids.item, name: '鸡腿', quantity: '12.50', value: '187.50', averageCost: '15.00', baseUnitName: 'kg' }], nextCursor: null });
     if (path.endsWith('/workflow/policy')) return ok({ version: 1, allowOwnerSelfReview: true });

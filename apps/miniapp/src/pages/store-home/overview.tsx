@@ -32,7 +32,7 @@ export default function Overview({ scope, children, summaryOnly = false }: { sco
       <div className='workspace-summary__heading'><h2><button aria-label='查看报表' onClick={() => navigate('reports', scope.orgId)}>{summaryOnly?'经营利润':'本月概览'}</button></h2>{data&&<span className='warm-badge'>{data.report.quality.verified?'已核定':'待核对'}</span>}</div>
       {error ? <div className='workspace-summary__error' role='status'><span>{error}</span><button onClick={() => setRevision(value => value + 1)}>重试</button></div> : !data ? <LoadingSkeleton variant='summary' label='正在加载经营概览'/> : <>
         <strong className='workspace-summary__amount'>{data.report.metrics.profit===null?'未记账':'¥'+data.report.metrics.profit}</strong>
-        <p className='workspace-summary__detail'>{summaryOnly?(data.report.quality.verified?'本月 · 已核定':'本月 · 仅供参考'):<>净营业额 {data.report.metrics.netSales===null?'未登记':'¥'+data.report.metrics.netSales} · 费用工资 ¥{data.report.metrics.expenses} · 经营利润 {data.report.metrics.profit===null?'未登记':'¥'+data.report.metrics.profit}</>}</p>
+        <p className='workspace-summary__detail'>{summaryOnly?(!data.report.metrics.hasSales?'营业额未登记，暂按0计':data.report.quality.verified?'本月 · 已核定':'本月 · 仅供参考'):<>净营业额 {data.report.metrics.netSales===null?'未登记':'¥'+data.report.metrics.netSales}{!data.report.metrics.hasSales?'（暂按0计）':''} · 费用工资 ¥{data.report.metrics.expenses} · 经营利润 {data.report.metrics.profit===null?'未登记':'¥'+data.report.metrics.profit}</>}</p>
       </>}
       <span className='warm-hero__dots' aria-hidden='true'/><WarmArtwork name='mascotHero' className='warm-hero__mascot'/><span className='warm-hero__scallop' aria-hidden='true'/>
     </section>
