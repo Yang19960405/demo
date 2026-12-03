@@ -5,10 +5,11 @@ import LoadingSkeleton from '../../components/loading-skeleton';
 import Browser, { useRouter } from '../../platform/browser';
 import { Text, View } from '../../platform/elements';
 import type { ReportFilter, ReportKind, ReportQuality } from '@store-ledger/contracts';
-import { reportFilterSchema } from '@store-ledger/contracts';
-import { reportsApi, reportQuery } from '../../services/reports';
-import { businessNavigate, Button, Card, Consent, DateField, Feedback, Page, useStorePage } from '../../features/ledger/shared';
-import { amount, ProfitBreakdown, reportParams, today } from '../../features/reports/shared';
+import { reportFilterSchema, reportMonthSchema, reportMonthRange } from '@store-ledger/contracts';
+import { reportsApi } from '../../services/reports';
+import { businessNavigate, Button, Card, Consent, Feedback, Page, useStorePage } from '../../features/ledger/shared';
+import MonthField from '../../components/fields/month-field';
+import { amount, ProfitBreakdown, reportParams, today, monthlyReportFilter } from '../../features/reports/shared';
 import '../../features/reports/reports.scss';
 
 function Metric({ label, value }: { label: string; value: string | null }) {
@@ -38,60 +39,52 @@ function QualityNotice({ quality: q, onReview }: { quality: ReportQuality; onRev
   </View>;
 }
 
-const quickPeriods = ['today', 'week', 'month'] as const;
-type QuickPeriod = typeof quickPeriods[number];
-function periodRange(kind: QuickPeriod, end: string): Pick<ReportFilter, 'start' | 'end'> {
-  const date = new Date(end);
-  if (kind === 'week') date.setUTCDate(date.getUTCDate() - 6);
-  return { start: kind === 'month' ? end.slice(0, 7) + '-01' : kind === 'today' ? end : date.toISOString().slice(0, 10), end };
-}
-
-type ReportView = 'overview' | 'days' | 'products' | 'expenses' | 'stock';
+type ReportView = 'overview' | 'products' | 'expenses' | 'stock';
 const views: { id: ReportView; label: string; name: string }[] = [
-  { id: 'overview', label: '汇总', name: '经营汇总' }, { id: 'days', label: '每天', name: '每天的账' },
+  { id: 'overview', label: '汇总', name: '经营汇总' },
   { id: 'products', label: '商品', name: '商品销量' }, { id: 'expenses', label: '费用', name: '费用分类' },
   { id: 'stock', label: '库存', name: '截止库存' },
 ];
 
 export default function ReportsPage() {
   const p = useRouter().params, businessToday = today();
-  const filter: ReportFilter = { start: p.start ?? businessToday.slice(0, 7) + '-01', end: p.end ?? businessToday, ...(p.storeIds ? { storeIds: p.storeIds.split(',') } : {}) };
+  const filter: ReportFilter = monthlyReportFilter(p), month = filter.start.slice(0,7);
   const filterKey = JSON.stringify(filter);
   const page = useStorePage(p.orgId, async s => ({ filterKey, report: await reportsApi.get(s.orgId, filter) }), undefined, { keepContentOnRefresh: true });
   const scope = page.state?.data.scope, loaded = page.state?.data.value, data = loaded?.report;
   const waiting = page.refreshing || loaded?.filterKey !== filterKey;
   const selectedStores = data?.availableStores.filter(store => !filter.storeIds || filter.storeIds.includes(store.id)) ?? [];
   const [versions, setVersions] = useState(false), [custom, setCustom] = useState(false), [calculation, setCalculation] = useState(false), [cash, setCash] = useState(false);
-  const [start, setStart] = useState(filter.start), [end, setEnd] = useState(filter.end), [ids, setIds] = useState<string[] | undefined>(filter.storeIds);
+  const [ids, setIds] = useState<string[] | undefined>(filter.storeIds);
   const [validation, setValidation] = useState(''), [view, setView] = useState<ReportView>('overview');
-  useEffect(() => { setStart(filter.start); setEnd(filter.end); setIds(filter.storeIds); setValidation(''); }, [filterKey]);
-  const matches = quickPeriods.filter(kind => { const range = periodRange(kind, businessToday); return filter.start === range.start && filter.end === range.end; });
-  // Date ranges can coincide on the first or seventh day. Keep a single identity,
-  // preserve explicit choice in the page URL, and never forward it to the API.
-  const selectedPeriod = p.period === 'custom' ? null : matches.find(kind => kind === p.period) ?? (!p.start && !p.end && matches.includes('month') ? 'month' : matches[0] ?? null);
-  function apply(f: ReportFilter, period: QuickPeriod | 'custom' = selectedPeriod ?? 'custom') {
+  useEffect(() => { setIds(filter.storeIds); setValidation(''); }, [filterKey]);
+  function apply(f: ReportFilter) {
     const parsed = reportFilterSchema.safeParse(f);
-    if (!scope || !parsed.success || f.end > today()) { setValidation('请选择正确日期、至少一家门店，最多366天'); return; }
+    if (!scope || !parsed.success || f.start.slice(0,7) > today().slice(0,7)) { setValidation('请选择本月或以前的月份、至少一家门店'); return; }
     setCustom(false); setValidation('');
-    void Browser.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&' + reportQuery(parsed.data) + '&period=' + period });
+    void Browser.redirectTo({ url: '/pages/reports/index?orgId=' + scope.orgId + '&month=' + f.start.slice(0,7) + (f.storeIds ? '&storeIds=' + f.storeIds.join(',') : '') });
   }
-  function quick(kind: QuickPeriod) { apply({ ...filter, ...periodRange(kind, today()) }, kind); }
+  function changeMonth(value: string) {
+    if (!reportMonthSchema.safeParse(value).success || value > businessToday.slice(0,7)) { setValidation('请选择本月或以前的月份'); return; }
+    apply({ ...reportMonthRange(value), ...(ids ? { storeIds: ids } : {}) });
+  }
   function entries(kind: ReportKind) { if (scope && data) businessNavigate('report-entries', scope.orgId, undefined, { ...reportParams(data.filter), kind, token: data.token }); }
   function review() { if (scope && data) businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: data.stores.find(s => !s.quality.verified)?.id ?? scope.store.id }); }
   return <Page title='经营概览' loading={page.loading} refreshing={page.refreshing} blockWhileRefreshing={false} error={page.error} reload={page.reload}>{scope && data && <View className='reports-page'>
     <View className='reports-filter'>
-      <View className='reports-filter__top'><View className='reports-filter__identity'><Text className='reports-section-title'>{selectedStores.length === 1 ? selectedStores[0]!.name : '所选 ' + selectedStores.length + ' 家店'}</Text><Text className='reports-caption'>{filter.start} 至 {filter.end}</Text></View><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店与日期'}</Button></View>
-      <View className='reports-shortcuts'>{[...quickPeriods].reverse().map((v, i) => <Button key={v} className={'reports-period' + (v === selectedPeriod ? ' reports-period--selected' : '')} selected={v === selectedPeriod} onClick={() => quick(v)}>{{today:'今天',week:'近7天',month:'本月'}[v]}</Button>)}</View>
+      <View className='reports-filter__top'><View className='reports-filter__identity'><Text className='reports-section-title'>{selectedStores.length === 1 ? selectedStores[0]!.name : '所选 ' + selectedStores.length + ' 家店'}</Text><Text className='reports-caption'>数据截至 {filter.end < businessToday ? filter.end : businessToday}</Text></View><Button className='reports-filter__edit' expanded={custom} onClick={() => setCustom(!custom)}>{custom ? '收起筛选' : '筛选门店'}</Button></View>
+      <MonthField label='统计月份' value={month} max={businessToday.slice(0,7)} onChange={changeMonth} />
       {custom && <View className='ledger-section reports-filter__fields'>
-        <DateField label='从哪天开始看' value={start} onChange={setStart} max={today()} /><DateField label='截止日期' value={end} onChange={setEnd} max={today()} />
         <Consent checked={!ids} onChange={checked => setIds(checked ? undefined : data.filter.storeIds)}>全部已授权门店</Consent>
         {data.availableStores.map(s => <Consent key={s.id} checked={!ids || ids.includes(s.id)} onChange={checked => { const current = ids ?? data.availableStores.map(v => v.id); setIds(checked ? [...current, s.id] : current.filter(v => v !== s.id)); }}>{s.name}</Consent>)}
-        <Button className='auth-page__action' onClick={() => apply({ start, end, ...(ids ? { storeIds: ids } : {}) }, 'custom')}>查看这些账目</Button>{validation && <Feedback kind='error' title={validation} />}
+        <Button className='auth-page__action' onClick={() => apply({ ...filter, storeIds: ids ?? data.availableStores.map(store => store.id) })}>查看门店汇总</Button>
       </View>}
+      {validation && <Feedback kind='error' title={validation} />}
     </View>
 
-    <View className='reports-tabs'>{views.map(v => <Button key={v.id} accessibleName={v.name} selected={view === v.id} className={'reports-tab' + (view === v.id ? ' reports-tab--selected' : '')} onClick={() => setView(v.id)}>{v.label}</Button>)}</View>
-    {waiting ? !page.error && <LoadingSkeleton variant='report' label='正在更新报表' /> : <><View className='reports-summary warm-hero'>
+    <View className='reports-tabs' role='group' aria-label='报表分类'>{views.map(v => <Button key={v.id} accessibleName={v.name} selected={view === v.id} className={'reports-tab' + (view === v.id ? ' reports-tab--selected' : '')} onClick={() => setView(v.id)}>{v.label}</Button>)}</View>
+    <View className='reports-content' role='region' aria-label={views.find(item => item.id === view)!.name} aria-busy={waiting}>
+    {waiting ? !page.error && <LoadingSkeleton variant='report' label='正在更新报表' /> : <>{view === 'overview' && <><View className='reports-summary warm-hero'>
       <View className='reports-summary__heading'><Text className='reports-label'>经营利润</Text><Text className='reports-status'>{data.quality.verified ? '已核定' : '待核对'}</Text></View>
       <Text className={'reports-profit-value' + (data.metrics.profit === null ? ' reports-profit-value--missing' : '')}>{data.metrics.profit === null ? '暂未算出' : amount(data.metrics.profit)}</Text>
       {!data.quality.verified && <Text className='reports-caption'>{data.metrics.profit === null ? '补齐营业额后显示' : '仅供参考，尚未核定'}</Text>}
@@ -106,7 +99,8 @@ export default function ReportsPage() {
     </View>
 
     {!data.quality.verified && <QualityNotice quality={data.quality} onReview={review} />}</>}
-    {!waiting && <>{view === 'overview' && <>
+    {view !== 'overview' && <View className='reports-panel-heading'><Text className='reports-section-title'>{views.find(item => item.id === view)!.name}</Text><Text className='reports-caption'>{data.quality.verified ? '已核定' : '仅供参考，尚未核定'}</Text></View>}
+    {view === 'overview' && <>
       {data.stores.length > 1 && <View className='reports-section'><Text className='reports-section-title'>门店对比</Text>{data.stores.map(s => <Card key={s.id} variant='surface' title={s.name} onClick={() => apply({ ...data.filter, storeIds: [s.id] })}>
         <View className='reports-value-row'><Text className='reports-label'>经营利润</Text><Text className='reports-store-profit'>{s.metrics.profit === null ? '暂未算出' : amount(s.metrics.profit)}</Text></View>
         <View className='reports-value-row reports-caption'><Text>净营业额 {s.metrics.netSales === null ? '未登记' : amount(s.metrics.netSales)}</Text><Text>{s.quality.verified ? '已核定' : '待核对'} · 查看</Text></View>
@@ -117,12 +111,11 @@ export default function ReportsPage() {
       </View></View>
 
     </>}
-    {view === 'days' && <View className='reports-section'><Text className='reports-caption'>费用按月分到每天，库存余额不能累加。</Text>{data.daily.map(d => <Card key={d.date} title={d.date} onClick={() => apply({ ...data.filter, start: d.date, end: d.date })}><View className='ledger-detail'><Text>净营业额 {amount(d.metrics.netSales)} · 利润 {amount(d.metrics.profit)}</Text><Text className='reports-caption'>原料 ¥{d.metrics.consumption} · 费用 ¥{d.metrics.expenses} · 截止库存 {d.metrics.hasStock ? '¥' + d.metrics.stockValue : '尚未记录'}</Text></View></Card>)}</View>}
     {view === 'products' && <View className='reports-section'><Text className='reports-caption'>日汇总营业额不推算商品销量。</Text>{data.products.length === 0 && <Feedback kind='empty' title='还没有记录到具体商品' />}{data.products.map(s => <Card key={s.itemId + s.name + s.unitName} title={s.name}><Text>已记销售 ¥{s.gross} · 数量 {s.quantityComplete ? s.quantity + ' ' + s.unitName : '未完整记录'}</Text></Card>)}<Text className='reports-caption'>未分到商品的营业额 ¥{data.unassignedSales}</Text><Text className='reports-caption'>未分到商品的退款 ¥{data.unassignedRefunds}</Text></View>}
     {view === 'expenses' && <View className='reports-section'><Text className='reports-caption'>暂估和更正已计入，付款不重复计费。</Text>{data.categories.length === 0 && <Feedback kind='empty' title='这段日期还没有费用记录' />}{data.categories.map(c => <Card key={c.name} title={c.name}><Text className='reports-store-profit'>¥{c.amount}</Text></Card>)}<Button className='access-page__card' onClick={() => entries('EXPENSE')}>查看费用来源与票据</Button></View>}
-    {view === 'stock' && <View className='reports-section'><Text className='reports-caption'>截止 {data.filter.end} 的账面库存，非实际盘点。</Text>{data.stocks.length === 0 && <Feedback kind='empty' title='还没有库存记录' />}{data.stocks.map(s => <Card key={s.storeId + s.itemId} title={s.name}><View className='ledger-detail'><Text className='reports-caption'>{s.storeName}</Text><Text>{s.quantity} {s.unitName} · 价值 ¥{s.value}</Text></View></Card>)}</View>}
+    {view === 'stock' && <View className='reports-section'><Text className='reports-caption'>截至 {data.asOf ?? (data.filter.end < businessToday ? data.filter.end : businessToday)} 的账面库存，非实际盘点。</Text>{data.stocks.length === 0 && <Feedback kind='empty' title='还没有库存记录' />}{data.stocks.map(s => <Card key={s.storeId + s.itemId} title={s.name}><View className='ledger-detail'><Text className='reports-caption'>{s.storeName}</Text><Text>{s.quantity} {s.unitName} · 价值 ¥{s.value}</Text></View></Card>)}</View>}
 
-    <View className='reports-more'>
+    {view === 'overview' && <View className='reports-more'>
     {view === 'overview' && <>      <View><Button className='reports-disclosure' expanded={cash} onClick={() => setCash(!cash)}><Text>资金概况</Text><ChevronDown className={'reports-fold-icon' + (cash ? ' reports-fold-icon--open' : '')} aria-hidden='true' /></Button>{cash && <View className='reports-section reports-expanded'>
         <View className='reports-value-row'><Text>预计应结</Text><Text className='reports-number'>{amount(data.metrics.expectedSettlement)}</Text></View>
         <View className='reports-value-row'><Text>实际收款</Text><Text className='reports-number'>{data.metrics.cashRestricted ? '无查看权限' : amount(data.metrics.cashIn)}</Text></View>
@@ -131,10 +124,11 @@ export default function ReportsPage() {
       </View>}</View></>}
     <View><Button className='reports-disclosure' expanded={versions} onClick={() => setVersions(!versions)}><Text>结账记录</Text><ChevronDown className={'reports-fold-icon' + (versions ? ' reports-fold-icon--open' : '')} aria-hidden='true' /></Button>{versions && <View className='reports-section reports-expanded'>
       {data.stores.map(s => <View key={s.id} className='reports-section'><Text className='reports-section-title'>{s.name}</Text>{s.versions.length === 0 && <Text className='reports-caption'>所选日期还没有结账版本</Text>}{s.versions.map(v => <Button key={v.grain + v.key} className='access-page__card' onClick={() => businessNavigate('closing', scope.orgId, undefined, { sourceStoreId: s.id, grain: v.grain, key: v.key })}>{v.key} · {v.grain === 'MONTH' ? '月结' : '日结'} · 版本{v.version} · {v.current && v.recordId ? '当前有效' : '尚无有效核定'}</Button>)}</View>)}
-      <Text className='reports-caption'>月费用按天分摊；所选月份全部月结后才算已核定。期初和余额更正不计经营收付，采购和付款不重复计成本。</Text>
+      <Text className='reports-caption'>费用工资按确认月份完整计入；该月月结后才算已核定。期初和余额更正不计经营收付，采购和付款不重复计成本。</Text>
       <Text className='reports-caption'>个人工资和跨店来源按权限查看；筛选不会切换录入门店。数据变化后请刷新。</Text>
     </View>}</View>
-    </View>
+    </View>}
     {data.canExport && <Button className='access-page__card reports-export' onClick={() => businessNavigate('exports', scope.orgId, undefined, { ...reportParams(data.filter), token: data.token })}><Download aria-hidden='true' /><Text>导出账目</Text></Button>}</>}
+    </View>
   </View>}</Page>;
 }

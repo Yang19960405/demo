@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-03T09:37:32.028421+00:00",
+  "published": false,
+  "scope": [
+    "frontend",
+    "backend",
+    "shared-contracts"
+  ],
+  "productionUnchanged": "ledger-51-858f73d37c6a",
+  "requiresJointDeployment": true,
+  "databaseMigration": false,
+  "historicalAccountingRowsRewritten": false,
+  "apiTypecheck": "passed",
+  "webTypecheck": "passed",
+  "webBuild": "passed",
+  "browser": {
+    "passed": 55,
+    "failed": 0,
+    "includesPriorAndroidBridgeMocks": 3
+  },
+  "mysqlBusiness": {
+    "passed": 145,
+    "failed": 0
+  },
+  "mysqlBrowser": {
+    "passed": 58,
+    "failed": 0
+  },
+  "monthlyBoundaryAndSnapshotUnit": {
+    "passed": 3,
+    "failed": 0
+  },
+  "keyEvidence": {
+    "currentMonthWages": "3100.00",
+    "currentMonthOrdinaryExpense": "310.00",
+    "totalMonthlyExpense": "3410.00",
+    "sampleNetSales": "10000.00",
+    "sampleProfit": "6590.00",
+    "dailyMetrics": [],
+    "basis": "ACCRUAL_MONTHLY_V2",
+    "noDailyExportForV2": true,
+    "legacyV1FrozenExportPreserved": true
+  },
+  "nativeApkRebuilt": false,
+  "allDatabasesIsolatedAndCleaned": true,
+  "isolatedReleasePreparation": {
+    "base": "16f4b00605cf8ec70045e453d3bcb3421c69ca4e",
+    "androidExcluded": true,
+    "rootDependencyLockAndWorkflowUnchanged": true,
+    "browserPassed": 52,
+    "webAndApiTypecheck": "passed",
+    "webBuild": "passed"
+  }
+}

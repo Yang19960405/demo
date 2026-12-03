@@ -92,14 +92,14 @@ test('catalog entry is visible above the list, selection sheet returns focus, an
   await expect(page.getByRole('heading', { name: '原料列表', exact: true })).toBeVisible();
 });
 
-test('report shortcut still has exactly one selection after the route is replaced', async ({ page }) => {
+test('legacy day links use the full month and expose no daily report controls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await webFixture(page);
-  await page.goto('/#/pages/reports/index?orgId=' + ids.org);
-  await expect(page.locator('.reports-period[aria-pressed=true]')).toHaveCount(1);
-  await page.getByRole('button', { name: '今天', exact: true }).click();
-  await expect(page).toHaveURL(/period=today/);
-  await expect(page.locator('.reports-period[aria-pressed=true]')).toHaveCount(1);
-  await expect(page.getByRole('button', { name: '今天', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const day=new Date(Date.now()+28800000).toISOString().slice(0,10),month=day.slice(0,7);
+  const reads:URL[]=[];page.on('request',request=>{const url=new URL(request.url());if(url.pathname.endsWith('/reports'))reads.push(url);});
+  await page.goto('/#/pages/reports/index?orgId='+ids.org+'&start='+day+'&end='+day+'&period=today');
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');await expect(page.getByLabel('统计月份')).toHaveValue(month);
+  await expect(page.locator('.reports-period')).toHaveCount(0);await expect(page.getByRole('button',{name:'每天的账',exact:true})).toHaveCount(0);
+  expect(reads.at(-1)!.searchParams.get('start')).toBe(month+'-01');expect(reads.at(-1)!.searchParams.get('end')).toBe(new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5,7)),0)).toISOString().slice(0,10));
   await page.screenshot({ path: `${evidence}/reports-390.png`, fullPage: true });
 });
 
@@ -194,7 +194,7 @@ test('bottom categories retain the same shell and overview without duplicate rea
   await expect(page.locator('.ui-skeleton')).toHaveCount(0);
 });
 
-test('rapid report periods retain controls and selected view; late response never overwrites the latest filter', async ({ page }) => {
+test('rapid month changes retain controls and selected view; late response never overwrites the latest filter', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const f = await webFixture(page); await page.goto('/#/pages/reports/index?orgId=' + ids.org);
   await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
@@ -202,49 +202,52 @@ test('rapid report periods retain controls and selected view; late response neve
   const tabY = (await page.locator('.reports-tabs').boundingBox())!.y;
   await page.evaluate(() => { (window as any).reportHeader = document.querySelector('.access-page__top'); (window as any).reportTabs = document.querySelector('.reports-tabs'); });
   const week = deferred(), day = deferred(); let requests = 0;
+  const now=new Date(Date.now()+28800000);const earlier=(n:number)=>new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-n,1)).toISOString().slice(0,7);const firstMonth=earlier(1),lastMonth=earlier(2);
   await page.route('**/api/v1/**/reports?*', async route => {
     const url = new URL(route.request().url()), start = url.searchParams.get('start')!, end = url.searchParams.get('end')!;
-    const isDay = start === end; requests++;
-    const response = structuredClone(f.report); response.filter = { ...response.filter, start, end }; response.metrics.profit = isDay ? '100.00' : '999.00';
+    const isDay = start.slice(0,7) === lastMonth; requests++;
+    const response = structuredClone(f.report); response.filter = { ...response.filter, start, end }; response.metrics.profit = isDay ? '100.00' : '999.00'; response.categories = response.categories.map(category => ({ ...category, amount: isDay ? '100.00' : '999.00' }));
     await (isDay ? day.promise : week.promise);
     await route.fulfill({ json: { data: response, meta: { requestId: 'loading-test' } } });
   });
   try {
-    await page.getByRole('button', { name: '近7天', exact: true }).click();
+    await page.getByLabel('统计月份').fill(firstMonth);
     await expect.poll(() => requests).toBe(1);
     await expect(page.getByRole('status', { name: '正在更新报表', exact: true })).toBeVisible();
     await expect(page.locator('.reports-profit-value')).toHaveCount(0);
     await expect(page.getByRole('button', { name: '费用分类', exact: true })).toHaveAttribute('aria-pressed', 'true');
     expect((await page.locator('.reports-tabs').boundingBox())!.y).toBeCloseTo(tabY, 0);
-    await page.getByRole('button', { name: '今天', exact: true }).click();
+    await page.getByLabel('统计月份').fill(lastMonth);
     await expect.poll(() => requests).toBe(2);
     expect(await page.evaluate(() => (window as any).reportHeader === document.querySelector('.access-page__top') && (window as any).reportTabs === document.querySelector('.reports-tabs'))).toBe(true);
     await page.screenshot({ path: 'docs/design/loading-tabs-20261202/screenshots/report-updating.png', fullPage: true });
-    day.release(); await expect(page.locator('.reports-profit-value')).toHaveText('¥100.00');
+    day.release(); await expect(page.getByRole('region', { name: '费用分类', exact: true }).getByText('¥100.00', { exact: true })).toBeVisible();
     week.release(); await page.waitForLoadState('networkidle');
-    await expect(page.locator('.reports-profit-value')).toHaveText('¥100.00');
+    await expect(page.getByRole('region', { name: '费用分类', exact: true }).getByText('¥100.00', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: '费用分类', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('button', { name: '今天', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('统计月份')).toHaveValue(lastMonth);
     await expect(page.locator('.reports-page')).toContainText('水电费');
-    await page.getByRole('button', { name: '筛选门店与日期', exact: true }).click();
-    await page.getByRole('button', { name: '查看这些账目', exact: true }).click();
-    await expect(page.getByRole('button', { name: '筛选门店与日期', exact: true })).toHaveAttribute('aria-expanded', 'false');
+    await page.getByRole('button', { name: '筛选门店', exact: true }).click();
+    await page.getByRole('button', { name: '查看门店汇总', exact: true }).click();
+    await expect(page.getByRole('button', { name: '筛选门店', exact: true })).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByRole('region', { name: '费用分类', exact: true }).getByText('¥100.00', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '经营汇总', exact: true }).click();
     await expect(page.locator('.reports-profit-value')).toHaveText('¥100.00');
   } finally { week.release(); day.release(); }
 });
 
 test('failed report filter hides old amounts, stops skeleton and retries in the same frame', async ({ page }) => {
   await webFixture(page); await page.goto('/#/pages/reports/index?orgId=' + ids.org);
-  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80'); let failed = false;
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80'); let failed = false;const previous=new Date(Date.now()+28800000);previous.setUTCDate(1);previous.setUTCMonth(previous.getUTCMonth()-1);const month=previous.toISOString().slice(0,7);
   await page.route('**/api/v1/**/reports?*', async route => {
     if (!failed) { failed = true; await route.fulfill({ status: 503, json: { error: { code: 'DEPENDENCY_UNAVAILABLE', message: '报表暂不可用，请重试' }, meta: { requestId: 'loading-test' } } }); }
     else await route.fallback();
   });
-  await page.getByRole('button', { name: '今天', exact: true }).click();
+  await page.getByLabel('统计月份').fill(month);
   await expect(page.getByText('报表暂不可用，请重试', { exact: true })).toBeVisible();
   await expect(page.locator('.reports-profit-value')).toHaveCount(0);
   await expect(page.locator('.ui-skeleton')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: '今天', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('统计月份')).toHaveValue(month);
   await page.getByRole('button', { name: '重新载入', exact: true }).click();
   await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
 });
@@ -335,4 +338,55 @@ test('financial confirmation locks global navigation until the result and releas
     await expect(page.getByRole('navigation').getByRole('button',{name:'货品',exact:true})).toBeEnabled();
     await expect(page.getByLabel('费用金额（元）')).toHaveValue('80');
   }finally{gate.release();}
+});
+
+for (const width of [320, 390, 430]) test(`report categories immediately replace the summary at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  const f = await webFixture(page);
+  f.report.products = [{ itemId: ids.item, name: '卤鸡腿', unitName: '份', gross: '128.00', quantity: '8', quantityComplete: true }];
+  f.report.stocks = [{ storeId: ids.store, storeName: f.store.name, itemId: ids.item, name: '原料鸡腿', unitName: 'kg', quantity: '12.5', value: '187.50' }];
+  let reads = 0;
+  page.on('request', request => { if (new URL(request.url()).pathname.endsWith('/reports')) reads++; });
+  await page.goto('/#/pages/reports/index?orgId=' + ids.org);
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
+  const initialReads = reads;
+  const cases = [
+    { name: '商品销量', value: '已记销售 ¥128.00 · 数量 8 份' },
+    { name: '费用分类', value: '水电费' },
+    { name: '截止库存', value: '12.5 kg · 价值 ¥187.50' },
+  ];
+  for (const item of cases) {
+    await page.getByRole('group', { name: '报表分类' }).getByRole('button', { name: item.name, exact: true }).click();
+    const panel = page.getByRole('region', { name: item.name, exact: true });
+    await expect(panel.getByText(item.value, { exact: true })).toBeVisible();
+    await expect(panel.getByText('仅供参考，尚未核定', { exact: true })).toBeVisible();
+    await expect(page.locator('.reports-summary')).toHaveCount(0);
+    await expect(page.locator('.reports-metrics')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /结账记录/ })).toHaveCount(0);
+    await expect(page.locator('.reports-tab[aria-pressed=true]')).toHaveCount(1);
+    const tabs = (await page.locator('.reports-tabs').boundingBox())!, body = (await panel.boundingBox())!;
+    expect(body.y - (tabs.y + tabs.height)).toBeLessThanOrEqual(20);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(reads).toBe(initialReads);
+    if (width === 390) await page.screenshot({ path: `${evidence}/report-${item.name}-390.png`, fullPage: true });
+  }
+  await page.getByRole('button', { name: '经营汇总', exact: true }).click();
+  await expect(page.locator('.reports-profit-value')).toHaveText('¥1930.80');
+  await expect(page.getByRole('button', { name: /结账记录/ })).toBeVisible();
+  expect(f.unknown).toEqual([]);
+});
+
+test('empty report categories show their own empty state and keyboard selection works', async ({ page }) => {
+  const f = await webFixture(page); f.report.categories = [];
+  await page.goto('/#/pages/reports/index?orgId=' + ids.org);
+  for (const [name, message] of [
+    ['商品销量', '还没有记录到具体商品'],
+    ['费用分类', '这段日期还没有费用记录'], ['截止库存', '还没有库存记录'],
+  ]) {
+    const tab = page.getByRole('group', { name: '报表分类' }).getByRole('button', { name, exact: true });
+    await tab.focus(); await tab.press('Enter');
+    await expect(page.getByRole('region', { name, exact: true }).getByText(message, { exact: true })).toBeVisible();
+    await expect(tab).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.reports-summary')).toHaveCount(0);
+  }
 });

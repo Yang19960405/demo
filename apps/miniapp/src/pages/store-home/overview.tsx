@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { ArrowDownLeft, ArrowUpRight, ChevronRight, Receipt } from 'lucide-react';
 import type { DocumentRecord, ReportResult, StoreAccess } from '@store-ledger/contracts';
 import { documentApi } from '../../services/documents';
+import { reportMonthRange } from '@store-ledger/contracts';
 import { reportsApi } from '../../services/reports';
 import { errorMessage } from '../../services/api';
 import LoadingSkeleton from '../../components/loading-skeleton';
@@ -19,7 +20,7 @@ export default function Overview({ scope, children, summaryOnly = false }: { sco
   useEffect(() => {
     let active = true; setError(''); setLoading(true);
     Promise.all([
-      reportsApi.get(scope.orgId, { start: end.slice(0, 7) + '-01', end, storeIds: [scope.store.id] }),
+      reportsApi.get(scope.orgId, { ...reportMonthRange(end.slice(0,7)), storeIds: [scope.store.id] }),
       documentApi.list(scope.orgId, scope.store.id, { status: 'POSTED' }),
     ]).then(([report, recent]) => { if (active) setData({ report, recent: recent.items.slice(0, 5) }); })
       .catch(failure => { if (active) { setData(null); setError(errorMessage(failure)); } })
