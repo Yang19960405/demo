@@ -8,7 +8,7 @@
     "build": "pnpm build:h5",
     "dev": "pnpm dev:h5",
     "dev:h5": "pnpm theme:generate && vite",
-    "build:h5": "pnpm theme:generate && vite build",
+    "build:h5": "pnpm theme:generate && vite build && node --use-env-proxy scripts/include-android-apk.mjs",
     "typecheck": "pnpm theme:generate && tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
