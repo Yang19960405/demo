@@ -1,0 +1,227 @@
+{
+  "checkedAt": "2026-12-03T08:02:02.806530+00:00",
+  "codeSha": "858f73d37c6ae365f15468f4a47029a1de0bc438",
+  "target": "frontend",
+  "expectedBackendSha": "8d02e29277256a6eeaa70d9f47cda570aba32642",
+  "ciRun": 47060279215,
+  "releaseRunUrl": "https://github.com/Yang19960405/demo/actions/runs/47061093738",
+  "releaseId": "ledger-51-858f73d37c6a",
+  "deploymentId": 8249831841,
+  "requestId": "7bc97a16-34ba-48bd-a8cc-5d6e507ff3eb",
+  "deployment": {
+    "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8249831841",
+    "id": 8249831841,
+    "node_id": "DE_kwDOCdVg588AAAAB67pxoQ",
+    "task": "deploy",
+    "original_environment": "production",
+    "environment": "production",
+    "description": null,
+    "created_at": "2026-12-03T07:49:55Z",
+    "updated_at": "2026-12-03T08:01:48Z",
+    "statuses_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8249831841/statuses",
+    "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+    "creator": {
+      "login": "github-actions[bot]",
+      "id": 41898282,
+      "node_id": "MDM6Qm90NDE4OTgyODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+      "html_url": "https://github.com/apps/github-actions",
+      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "sha": "858f73d37c6ae365f15468f4a47029a1de0bc438",
+    "ref": "858f73d37c6ae365f15468f4a47029a1de0bc438",
+    "payload": {
+      "requestId": "7bc97a16-34ba-48bd-a8cc-5d6e507ff3eb",
+      "sha": "858f73d37c6ae365f15468f4a47029a1de0bc438",
+      "releaseId": "ledger-51-858f73d37c6a",
+      "runUrl": "https://github.com/Yang19960405/demo/actions/runs/47061093738",
+      "target": "frontend",
+      "versions": {
+        "frontend": "858f73d37c6ae365f15468f4a47029a1de0bc438",
+        "backend": "8d02e29277256a6eeaa70d9f47cda570aba32642"
+      },
+      "inputHashes": {
+        "backend": "a3733faf6657f742815854de6f01610f50377c2242ca4dce953a4e326f7dab36",
+        "delivery": "92a657f3ff48b6cc7fed0a63d01d4e3c07221203e1ce2e3231425899ce5fb02e",
+        "frontend": "817447d27ca92bea2ed41bbbd1f1f8d4ade5aff109ab9b06013bb9a326ca8e31"
+      },
+      "splitRelease": 1
+    },
+    "transient_environment": false,
+    "production_environment": true,
+    "performed_via_github_app": null
+  },
+  "deploymentStatus": {
+    "url": "https://api.github.com/repos/Yang19960405/demo/deployments/8249831841/statuses/23815602236",
+    "id": 23815602236,
+    "node_id": "DES_kwDOCdVg588AAAAFi4VAPA",
+    "state": "success",
+    "creator": {
+      "login": "Yang19960405",
+      "id": 27818471,
+      "node_id": "MDQ6VXNlcjI3ODE4NDcx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/27818471?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Yang19960405",
+      "html_url": "https://github.com/Yang19960405",
+      "followers_url": "https://api.github.com/users/Yang19960405/followers",
+      "following_url": "https://api.github.com/users/Yang19960405/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Yang19960405/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Yang19960405/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Yang19960405/subscriptions",
+      "organizations_url": "https://api.github.com/users/Yang19960405/orgs",
+      "repos_url": "https://api.github.com/users/Yang19960405/repos",
+      "events_url": "https://api.github.com/users/Yang19960405/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Yang19960405/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "description": "ledger:ledger-51-858f73d37c6a;sha:858f73d37c6ae365f15468f4a47029a1de0bc438;step:healthy",
+    "environment": "production",
+    "target_url": "",
+    "created_at": "2026-12-03T08:01:48Z",
+    "updated_at": "2026-12-03T08:01:48Z",
+    "deployment_url": "https://api.github.com/repos/Yang19960405/demo/deployments/8249831841",
+    "repository_url": "https://api.github.com/repos/Yang19960405/demo",
+    "environment_url": "http://123.56.156.229",
+    "log_url": "",
+    "performed_via_github_app": null
+  },
+  "public": {
+    "frontend": {
+      "status": 200,
+      "body": {
+        "sha": "858f73d37c6ae365f15468f4a47029a1de0bc438"
+      }
+    },
+    "backend": {
+      "status": 200,
+      "body": {
+        "data": {
+          "sha": "8d02e29277256a6eeaa70d9f47cda570aba32642"
+        },
+        "meta": {
+          "requestId": "755859b9-2e70-40bb-9f00-a127f7320718"
+        }
+      }
+    },
+    "live": {
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        },
+        "meta": {
+          "requestId": "76823cbf-ee69-4ac9-ace4-806834dc869a"
+        }
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ready"
+        },
+        "meta": {
+          "requestId": "5b7013d3-582c-45ad-972d-c0b6a2212a83"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "/assets/index-DvLWFpjL.js",
+      "status": 200,
+      "bytes": 277941
+    },
+    {
+      "path": "/assets/index-Bx93MXZI.css",
+      "status": 200,
+      "bytes": 43485
+    },
+    {
+      "path": "/assets/catalog-list-p8lJsSy2.js",
+      "status": 200,
+      "bytes": 2917
+    },
+    {
+      "path": "/assets/expense-edit-BmmL0HYi.css",
+      "status": 200,
+      "bytes": 2088
+    },
+    {
+      "path": "/assets/expense-edit-CXyrP1bl.js",
+      "status": 200,
+      "bytes": 22687
+    },
+    {
+      "path": "/assets/reports-CFwlaWLn.js",
+      "status": 200,
+      "bytes": 15103
+    },
+    {
+      "path": "/assets/reports-DMYnb4U2.js",
+      "status": 200,
+      "bytes": 356
+    },
+    {
+      "path": "/assets/reports-Dj5_zOwF.css",
+      "status": 200,
+      "bytes": 6835
+    },
+    {
+      "path": "/assets/store-home-B8crHLbi.js",
+      "status": 200,
+      "bytes": 12418
+    },
+    {
+      "path": "/assets/store-home-BfP4oaEb.css",
+      "status": 200,
+      "bytes": 4755
+    },
+    {
+      "path": "/warm/assets/mascot-L@3x.png",
+      "status": 200,
+      "bytes": 138925,
+      "matchesSuppliedOriginal": true
+    },
+    {
+      "path": "/warm/assets/mascot-M@3x.png",
+      "status": 200,
+      "bytes": 34653,
+      "matchesSuppliedOriginal": true
+    },
+    {
+      "path": "/warm/assets/shop-banner.png",
+      "status": 200,
+      "bytes": 1176029,
+      "matchesSuppliedOriginal": true
+    }
+  ],
+  "productionVerified": true,
+  "browser": {
+    "anonymous": true,
+    "viewport": "390x844",
+    "noHorizontalOverflow": true,
+    "bodySize": "14px",
+    "background": "rgb(253, 251, 247)",
+    "scene": 1291,
+    "mascot": 333,
+    "allImagesLoaded": true,
+    "pageErrors": []
+  }
+}

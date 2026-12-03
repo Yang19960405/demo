@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03T15:36:25.840255+08:00",
-  "published": false,
-  "productionRelease": "ledger-48",
+  "published": true,
+  "productionRelease": "ledger-51-858f73d37c6a",
   "referenceFrames": 46,
   "businessRoutes": 36,
   "allRouteChecks": 38,
@@ -66,5 +66,18 @@
     "No claim that all 46 states are pixel-identical.",
     "Full 57 business tests passed; final catalog read-only enrichment additionally covered by route/permission tests and 48 browser tests."
   ],
-  "webBuildArtifact": "dist-h5/assets/index-DvLWFpjL.js"
+  "webBuildArtifact": "dist-h5/assets/index-DvLWFpjL.js",
+  "publication": {
+    "sourceSha": "858f73d37c6ae365f15468f4a47029a1de0bc438",
+    "target": "frontend",
+    "healthyAt": "2026-12-03T16:01:48+08:00",
+    "ciRun": 47060279215,
+    "releaseRun": 47061093738,
+    "deploymentId": 8249831841,
+    "releaseCommandExit": 0,
+    "evidence": "production-status.json",
+    "previousRelease": "ledger-48-5903bc420d24",
+    "backendShaUnchanged": "8d02e29277256a6eeaa70d9f47cda570aba32642",
+    "note": "顶层 date 为本地验证时间；生产验证另见 publication 与 production-status.json。"
+  }
 }

@@ -1,6 +1,6 @@
 # 暖色烟火气 v2 · Web 视觉落地
 
-当前为本地前端版本，尚未提交、推送或发布。生产仍为 ledger-48。新稿替换视觉层，不更改 NestJS/MySQL 的财务规则、权限、接口或数据库结构。
+新版已于北京时间 2026-12-03 16:01:48 仅前端上线（ledger-51）。服务器 healthy、公网版本、实际资源及移动尺寸匿名登录均核验通过，详见 [发布记录](release.md)。新稿替换视觉层，不更改 NestJS/MySQL 的财务规则、权限、接口或数据库结构。
 
 ## 来源与范围
 
@@ -17,7 +17,7 @@
 - [首页](implementation/home-375.png)、[记账](implementation/ledger-375.png)、[货品](implementation/goods-375.png)、[管理](implementation/manage-375.png)、[登录](implementation/login-375.png)。
 - [费用录入](implementation/expense-375.png)、[分类弹层](implementation/category-375.png)、[经营概览](implementation/reports-375.png)。
 
-图片是已运行页面截图，不是新的静态假页面，也不代表现网已更新。画板内的固定日期、店名和金额不写进产品。
+图片是隔离样例下的已运行页面截图；现网上线结果以发布记录与 production-status.json 为准。画板内的固定日期、店名和金额不写进产品。
 
 ## 比较方法
 
@@ -73,4 +73,4 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm test:h5
 PRISMA_SCHEMA_ENGINE_BINARY="$PWD/.cache/delivery/schema-engine" PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium UI_EVIDENCE_ROOT="$PWD/.cache/delivery/warm-ui-v2/final" node scripts/test-auth-database.mjs --frontend-ui
 ```
 
-没有发布动作。需要发布时本轮属于 frontend 范围，无后端重启或迁移需求。
+用户随后授权 frontend 发布，进度见 [发布记录](release.md)。无后端重启或迁移需求。
