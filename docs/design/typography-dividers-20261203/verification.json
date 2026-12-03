@@ -1,8 +1,7 @@
 {
   "date": "2026-12-03",
-  "status": "local_verified_unpublished",
+  "status": "released_frontend_verified",
   "scope": "frontend_styles_only",
-  "productionUnchanged": "ledger-45-575a15524ac2",
   "checks": {
     "frontendTypecheck": "passed",
     "productionBuild": "passed",
@@ -68,7 +67,8 @@
   ],
   "limitations": [
     "System CJK font depends on device; Linux Chromium is not iOS PingFang verification",
-    "WeChat article was inaccessible; no claim is based on its contents",
-    "Not committed, pushed or deployed"
-  ]
+    "WeChat article was inaccessible; no claim is based on its contents"
+  ],
+  "productionRelease": "ledger-48-5903bc420d24",
+  "releaseEvidence": "production-status.json"
 }

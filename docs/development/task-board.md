@@ -4,7 +4,7 @@
 
 - [x] TYPE-DIVIDERS.CODE — 统一字体角色与字重、中心清晰两端渐淡的公共分隔线、移除重复线；保留清晰控件边界，补齐窄屏金额与200%字号导航布局。[交接与效果图](../design/typography-dividers-20261203/README.md)。
 - [x] TYPE-DIVIDERS.VERIFY — 最终前端类型/生产构建、48条浏览器及57条真实MySQL业务浏览器通过；320/390/1280实际截图、200%字体无横向溢出且保存区避让通过。重复回归不累计，微信/iOS真机字体待复验。
-- [ ] TYPE-DIVIDERS.PRODUCTION — 仅本地样式改动，未提交/推送/发布；现网ledger-45保持，后续只选frontend。
+- [x] TYPE-DIVIDERS.PRODUCTION — 用户授权后，仅frontend的ledger-48/Deployment8245930590于12月3日11:51:47北京时间healthy，命令返回0；公网前端5903bc4、后端仍8d02e29，实际字体/渐变/窄屏资源和匿名移动登录通过。188,692字节成品复用，无重复发布。[发布记录](../design/typography-dividers-20261203/release.md)。
 
 ## 明细分组与统一导航（2026-12-02）
 
